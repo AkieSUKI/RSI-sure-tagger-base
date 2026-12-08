@@ -1,0 +1,15 @@
+runs/
+runtime/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.onnx
+*.lock
+.DS_Store
+*.tmp

@@ -1,0 +1,37 @@
+{
+  "profile": "qmmr_3600_read_v1",
+  "rounds": 2,
+  "examples_per_round": 3600,
+  "clusters": 12,
+  "examples_per_cluster": 300,
+  "source_manifest_sha256": [
+    "3c0a11db3afc66385e0caa04d1239988bee4556896a3ab6a8b3b7ce9f4760080",
+    "092df85e33a4bea5ac7d17d6faa1a4199cc01d605b901d13b633c8019dba0791"
+  ],
+  "overlap": 1920,
+  "union": 5280,
+  "selection": "Frozen historical Q-MMR audio IDs and cluster quotas; regenerate labels with this experiment’s ROVER router.",
+  "epochs": 2,
+  "global_batch": 16,
+  "optimizer_steps": 450,
+  "checkpoint_steps": [
+    1,
+    50,
+    100,
+    150,
+    200,
+    225,
+    250,
+    300,
+    350,
+    400,
+    450
+  ],
+  "expert_candidate_initialization": "official base",
+  "checkpoint_selection": "lowest router_validation macro WER, then earliest step",
+  "acceptance": "strict reduction in router_validation macro WER against the incumbent",
+  "audit": "one final blind evaluation",
+  "max_gpus": 8,
+  "stable_gpu_min_percent": 50,
+  "rolling_seconds": 120
+}

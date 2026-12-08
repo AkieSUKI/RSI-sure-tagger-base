@@ -1,0 +1,89 @@
+import hashlib
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from rsi_epoch_trial import run_epoch_trial
+
+
+def digest(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+class EpochTrialTest(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.events = []
+        self.interrupt_at = None
+        self.scores = {1: .4, 2: .3, 4: .31, 5: .32, 6: .3, 8: .31, 10: .4}
+        self.args = dict(output=self.root, contract_sha256='frozen', updates_per_epoch=5, epochs=2,
+                         checkpoint_interval=2, train=self.train, evaluate=self.evaluate, digest=digest)
+
+    def train(self, stop_step, directory, previous, lr_scale):
+        prior_step = int(previous.name.split('_')[-1]) if previous else 0
+        self.events.append(('train', prior_step, stop_step, lr_scale))
+        directory.mkdir()
+        for name in ('adapter.pt', 'optimizer.pt', 'scheduler.pt', 'rng_state.pt'):
+            (directory/name).write_text(f'{stop_step},{name}')
+        (directory/'summary.json').write_text(json.dumps(dict(
+            history=[{'step': i, 'learning_rate': 1e-6} for i in range(1, stop_step + 1)])))
+        files = {path.name: digest(path) for path in directory.iterdir()}
+        (directory/'checkpoint_meta.json').write_text(json.dumps(dict(
+            optimizer_step=stop_step, contract_sha256='frozen', lr_scale=lr_scale, files=files)))
+
+    def evaluate(self, adapter):
+        step = int(adapter.parent.name.split('_')[-1])
+        self.events.append(('dev', step))
+        if step == self.interrupt_at:
+            self.interrupt_at = None
+            raise RuntimeError('interrupted during Dev')
+        prediction = self.root/f'dev_{step}.jsonl.gz'
+        prediction.write_text(str(step))
+        return prediction, {'macro_wer_9_datasets': self.scores[step]}
+
+    def test_full_epoch_boundaries_plateau_feedback_and_selection(self):
+        result = run_epoch_trial(**self.args)
+        self.assertEqual(result['best_step'], 2)
+        self.assertEqual([r['step'] for r in result['history']], list(range(1, 11)))
+        self.assertEqual(Path(result['dev_predictions']), self.root/'dev_2.jsonl.gz')
+        self.assertEqual(self.events, [event for prv, step, factor in
+                         [(0, 1, 1.), (1, 2, 1.), (2, 4, 1.), (4, 5, 1.), (5, 6, .5),
+                          (6, 8, .5), (8, 10, .25)]
+                         for event in [('train', prv, step, factor), ('dev', step)]])
+        ckpts = self.root/'model/checkpoints'
+        self.assertEqual((ckpts/'best_dev').resolve(), ckpts/'step_000002')
+        self.assertEqual((ckpts/'last').resolve(), ckpts/'step_000010')
+
+    def test_interrupted_evaluation_does_not_retrain_and_replays_plateau_state(self):
+        self.interrupt_at = 5
+        with self.assertRaisesRegex(RuntimeError, 'interrupted'):
+            run_epoch_trial(**self.args)
+        self.events.clear()
+        result = run_epoch_trial(**self.args)
+        self.assertEqual(self.events[:2], [('dev', 5), ('train', 5, 6, .5)])
+        self.assertEqual(result['best_step'], 2)
+        self.events.clear()
+        self.assertEqual(run_epoch_trial(**self.args), result)
+        self.assertEqual(self.events, [])
+
+    def test_recovery_rejects_changed_optimizer_dev_and_contract(self):
+        run_epoch_trial(**self.args)
+        for path in (self.root/'model/checkpoints/step_000002/optimizer.pt',
+                     self.root/'model/checkpoints/step_000002/summary.json',
+                     self.root/'model/checkpoints/step_000002/dev_metrics.json',
+                     self.root/'dev_2.jsonl.gz'):
+            with self.subTest(path=path):
+                original = path.read_bytes()
+                path.write_text('modified')
+                with self.assertRaisesRegex(ValueError, 'changed'):
+                    run_epoch_trial(**self.args)
+                path.write_bytes(original)
+        with self.assertRaisesRegex(ValueError, 'changed'):
+            run_epoch_trial(**dict(self.args, contract_sha256='different'))
+
+
+if __name__ == '__main__':
+    unittest.main()

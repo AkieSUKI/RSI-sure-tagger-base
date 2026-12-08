@@ -1,0 +1,1486 @@
+{
+  "cache_precomputation": {},
+  "completed_cpu_read_outputs": {
+    "read_cpu/r1/reference.read.jsonl": {
+      "peak_gpu_allocated_bytes": null,
+      "rows": 464,
+      "seconds": 5.448285957798362,
+      "source": "read_cpu/r1/worker.log"
+    },
+    "read_cpu/r1/router_train.read.jsonl": {
+      "peak_gpu_allocated_bytes": null,
+      "rows": 752,
+      "seconds": 7.958924360573292,
+      "source": "read_cpu/r1/worker.log"
+    },
+    "read_cpu/r1/router_validation.read.jsonl": {
+      "peak_gpu_allocated_bytes": null,
+      "rows": 274,
+      "seconds": 2.9393159598112106,
+      "source": "read_cpu/r1/worker.log"
+    }
+  },
+  "end_to_end": {
+    "audit_finished_utc": "2026-12-04T04:50:33.910321+00:00",
+    "scope": "First recorded controller scoring event or accepted queue submission through final audit. Includes queue waits, overlapping CPU/GPU work and restarts. Excludes earlier preparation.",
+    "start_source": "queue/evidence-read-r1-c8b69a61/submission.json",
+    "start_utc": "2026-12-03T02:39:43.260382+00:00",
+    "wall_seconds": 94250.649939
+  },
+  "formal_gpu_evidence_attempts": [
+    {
+      "allocated_card_seconds": 559.3680171072483,
+      "cards": [
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 0,
+          "host": "job-179627442334855313510-huifei-wang-sx-master-0",
+          "local_rank": 0,
+          "min_120s_mean_pct": null,
+          "missing": 0,
+          "pci": "0000:04:00.0",
+          "samples": 15,
+          "stable_mean_pct": null,
+          "stable_samples": 0,
+          "windows_below_50": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 1,
+          "host": "job-179627442334855313510-huifei-wang-sx-master-0",
+          "local_rank": 1,
+          "min_120s_mean_pct": null,
+          "missing": 0,
+          "pci": "0000:26:00.0",
+          "samples": 15,
+          "stable_mean_pct": null,
+          "stable_samples": 0,
+          "windows_below_50": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 2,
+          "host": "job-179627442334855313510-huifei-wang-sx-master-0",
+          "local_rank": 2,
+          "min_120s_mean_pct": null,
+          "missing": 0,
+          "pci": "0000:43:00.0",
+          "samples": 15,
+          "stable_mean_pct": null,
+          "stable_samples": 0,
+          "windows_below_50": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 3,
+          "host": "job-179627442334855313510-huifei-wang-sx-master-0",
+          "local_rank": 3,
+          "min_120s_mean_pct": null,
+          "missing": 0,
+          "pci": "0000:63:00.0",
+          "samples": 15,
+          "stable_mean_pct": null,
+          "stable_samples": 0,
+          "windows_below_50": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 4,
+          "host": "job-179627442334855313510-huifei-wang-sx-worker-0",
+          "local_rank": 0,
+          "min_120s_mean_pct": null,
+          "missing": 0,
+          "pci": "0000:04:00.0",
+          "samples": 14,
+          "stable_mean_pct": null,
+          "stable_samples": 0,
+          "windows_below_50": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 5,
+          "host": "job-179627442334855313510-huifei-wang-sx-worker-0",
+          "local_rank": 1,
+          "min_120s_mean_pct": null,
+          "missing": 0,
+          "pci": "0000:26:00.0",
+          "samples": 14,
+          "stable_mean_pct": null,
+          "stable_samples": 0,
+          "windows_below_50": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 6,
+          "host": "job-179627442334855313510-huifei-wang-sx-worker-0",
+          "local_rank": 2,
+          "min_120s_mean_pct": null,
+          "missing": 0,
+          "pci": "0000:43:00.0",
+          "samples": 14,
+          "stable_mean_pct": null,
+          "stable_samples": 0,
+          "windows_below_50": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 7,
+          "host": "job-179627442334855313510-huifei-wang-sx-worker-0",
+          "local_rank": 3,
+          "min_120s_mean_pct": null,
+          "missing": 0,
+          "pci": "0000:63:00.0",
+          "samples": 14,
+          "stable_mean_pct": null,
+          "stable_samples": 0,
+          "windows_below_50": 0
+        }
+      ],
+      "job": "job-179627442334855313510-huifei-wang-sx",
+      "node_returncodes": [
+        0,
+        0
+      ],
+      "peak_torch_allocated_bytes": 3412482048,
+      "phase": "confirmed",
+      "round": 1,
+      "source": "queue/evidence-candidate_read-r1-2288789e/submission.json",
+      "stage": "formal_candidate_read",
+      "stop_reasons": [
+        null,
+        null
+      ],
+      "submit_to_guard_start_seconds": 7.492178,
+      "worker_wall_seconds": 71.448296
+    },
+    {
+      "allocated_card_seconds": 258.18626111745834,
+      "cards": [
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 0,
+          "host": "job-179628825539131336048-huifei-wang-sx-master-0",
+          "local_rank": 0,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:04:00.0",
+          "samples": 13,
+          "stable_mean_pct": null,
+          "stable_samples": 0,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 1,
+          "host": "job-179628825539131336048-huifei-wang-sx-master-0",
+          "local_rank": 1,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:26:00.0",
+          "samples": 13,
+          "stable_mean_pct": null,
+          "stable_samples": 0,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 2,
+          "host": "job-179628825539131336048-huifei-wang-sx-master-0",
+          "local_rank": 2,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:43:00.0",
+          "samples": 13,
+          "stable_mean_pct": null,
+          "stable_samples": 0,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 3,
+          "host": "job-179628825539131336048-huifei-wang-sx-master-0",
+          "local_rank": 3,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:63:00.0",
+          "samples": 13,
+          "stable_mean_pct": null,
+          "stable_samples": 0,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        }
+      ],
+      "job": "job-179628825539131336048-huifei-wang-sx",
+      "node_returncodes": [
+        0
+      ],
+      "peak_torch_allocated_bytes": 2685974016,
+      "phase": "confirmed",
+      "round": 2,
+      "source": "queue/evidence-candidate_read-r2-ed564158/submission.json",
+      "stage": "formal_candidate_read",
+      "stop_reasons": [
+        null
+      ],
+      "submit_to_guard_start_seconds": 7.742891,
+      "worker_wall_seconds": 64.546582
+    },
+    {
+      "allocated_card_seconds": 556.0858790427446,
+      "cards": [
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 0,
+          "host": "job-179635972242455561976-huifei-wang-sx-master-0",
+          "local_rank": 0,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:04:00.0",
+          "samples": 14,
+          "stable_mean_pct": null,
+          "stable_samples": 0,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 1,
+          "host": "job-179635972242455561976-huifei-wang-sx-master-0",
+          "local_rank": 1,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:26:00.0",
+          "samples": 14,
+          "stable_mean_pct": null,
+          "stable_samples": 0,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 2,
+          "host": "job-179635972242455561976-huifei-wang-sx-master-0",
+          "local_rank": 2,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:43:00.0",
+          "samples": 14,
+          "stable_mean_pct": null,
+          "stable_samples": 0,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 3,
+          "host": "job-179635972242455561976-huifei-wang-sx-master-0",
+          "local_rank": 3,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:63:00.0",
+          "samples": 14,
+          "stable_mean_pct": null,
+          "stable_samples": 0,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 4,
+          "host": "job-179635972242455561976-huifei-wang-sx-worker-0",
+          "local_rank": 0,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:04:00.0",
+          "samples": 15,
+          "stable_mean_pct": null,
+          "stable_samples": 0,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 5,
+          "host": "job-179635972242455561976-huifei-wang-sx-worker-0",
+          "local_rank": 1,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:26:00.0",
+          "samples": 15,
+          "stable_mean_pct": null,
+          "stable_samples": 0,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 6,
+          "host": "job-179635972242455561976-huifei-wang-sx-worker-0",
+          "local_rank": 2,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:43:00.0",
+          "samples": 15,
+          "stable_mean_pct": null,
+          "stable_samples": 0,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 7,
+          "host": "job-179635972242455561976-huifei-wang-sx-worker-0",
+          "local_rank": 3,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:63:00.0",
+          "samples": 15,
+          "stable_mean_pct": null,
+          "stable_samples": 0,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        }
+      ],
+      "job": "job-179635972242455561976-huifei-wang-sx",
+      "node_returncodes": [
+        0,
+        0
+      ],
+      "peak_torch_allocated_bytes": 3533633536,
+      "phase": "confirmed",
+      "round": 3,
+      "source": "queue/evidence-candidate_read-r3-325c2864/submission.json",
+      "stage": "formal_candidate_read",
+      "stop_reasons": [
+        null,
+        null
+      ],
+      "submit_to_guard_start_seconds": 7.927973,
+      "worker_wall_seconds": 71.185876
+    },
+    {
+      "allocated_card_seconds": 1599.2281001210213,
+      "cards": [
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 0,
+          "host": "job-179627312709173913950-huifei-wang-sx-master-0",
+          "local_rank": 0,
+          "min_120s_mean_pct": null,
+          "missing": 0,
+          "pci": "0000:04:00.0",
+          "samples": 41,
+          "stable_mean_pct": 45.25,
+          "stable_samples": 12,
+          "windows_below_50": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 1,
+          "host": "job-179627312709173913950-huifei-wang-sx-master-0",
+          "local_rank": 1,
+          "min_120s_mean_pct": null,
+          "missing": 0,
+          "pci": "0000:26:00.0",
+          "samples": 41,
+          "stable_mean_pct": 16.583333333333332,
+          "stable_samples": 12,
+          "windows_below_50": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 2,
+          "host": "job-179627312709173913950-huifei-wang-sx-master-0",
+          "local_rank": 2,
+          "min_120s_mean_pct": null,
+          "missing": 0,
+          "pci": "0000:43:00.0",
+          "samples": 41,
+          "stable_mean_pct": 16.666666666666668,
+          "stable_samples": 12,
+          "windows_below_50": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 3,
+          "host": "job-179627312709173913950-huifei-wang-sx-master-0",
+          "local_rank": 3,
+          "min_120s_mean_pct": null,
+          "missing": 0,
+          "pci": "0000:63:00.0",
+          "samples": 41,
+          "stable_mean_pct": 41.583333333333336,
+          "stable_samples": 12,
+          "windows_below_50": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 4,
+          "host": "job-179627312709173913950-huifei-wang-sx-worker-0",
+          "local_rank": 0,
+          "min_120s_mean_pct": null,
+          "missing": 0,
+          "pci": "0000:04:00.0",
+          "samples": 40,
+          "stable_mean_pct": 35.54545454545455,
+          "stable_samples": 11,
+          "windows_below_50": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 5,
+          "host": "job-179627312709173913950-huifei-wang-sx-worker-0",
+          "local_rank": 1,
+          "min_120s_mean_pct": null,
+          "missing": 0,
+          "pci": "0000:26:00.0",
+          "samples": 40,
+          "stable_mean_pct": 27.181818181818183,
+          "stable_samples": 11,
+          "windows_below_50": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 6,
+          "host": "job-179627312709173913950-huifei-wang-sx-worker-0",
+          "local_rank": 2,
+          "min_120s_mean_pct": null,
+          "missing": 0,
+          "pci": "0000:43:00.0",
+          "samples": 40,
+          "stable_mean_pct": 24.454545454545453,
+          "stable_samples": 11,
+          "windows_below_50": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 7,
+          "host": "job-179627312709173913950-huifei-wang-sx-worker-0",
+          "local_rank": 3,
+          "min_120s_mean_pct": null,
+          "missing": 0,
+          "pci": "0000:63:00.0",
+          "samples": 40,
+          "stable_mean_pct": 45.36363636363637,
+          "stable_samples": 11,
+          "windows_below_50": 0
+        }
+      ],
+      "job": "job-179627312709173913950-huifei-wang-sx",
+      "node_returncodes": [
+        0,
+        0
+      ],
+      "peak_torch_allocated_bytes": 6659545088,
+      "phase": "confirmed",
+      "round": 1,
+      "source": "queue/evidence-read-r1-c8b69a61/submission.json",
+      "stage": "formal_read",
+      "stop_reasons": [
+        null,
+        null
+      ],
+      "submit_to_guard_start_seconds": null,
+      "worker_wall_seconds": 201.264408
+    },
+    {
+      "allocated_card_seconds": 715.040870256722,
+      "cards": [
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 0,
+          "host": "job-179628744303985483645-huifei-wang-sx-master-0",
+          "local_rank": 0,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:04:00.0",
+          "samples": 23,
+          "stable_mean_pct": null,
+          "stable_samples": 0,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 1,
+          "host": "job-179628744303985483645-huifei-wang-sx-master-0",
+          "local_rank": 1,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:26:00.0",
+          "samples": 23,
+          "stable_mean_pct": null,
+          "stable_samples": 0,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 2,
+          "host": "job-179628744303985483645-huifei-wang-sx-master-0",
+          "local_rank": 2,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:43:00.0",
+          "samples": 23,
+          "stable_mean_pct": null,
+          "stable_samples": 0,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 3,
+          "host": "job-179628744303985483645-huifei-wang-sx-master-0",
+          "local_rank": 3,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:63:00.0",
+          "samples": 23,
+          "stable_mean_pct": null,
+          "stable_samples": 0,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 4,
+          "host": "job-179628744303985483645-huifei-wang-sx-worker-0",
+          "local_rank": 0,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:04:00.0",
+          "samples": 14,
+          "stable_mean_pct": null,
+          "stable_samples": 0,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 5,
+          "host": "job-179628744303985483645-huifei-wang-sx-worker-0",
+          "local_rank": 1,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:26:00.0",
+          "samples": 14,
+          "stable_mean_pct": null,
+          "stable_samples": 0,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 6,
+          "host": "job-179628744303985483645-huifei-wang-sx-worker-0",
+          "local_rank": 2,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:43:00.0",
+          "samples": 14,
+          "stable_mean_pct": null,
+          "stable_samples": 0,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 7,
+          "host": "job-179628744303985483645-huifei-wang-sx-worker-0",
+          "local_rank": 3,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:63:00.0",
+          "samples": 14,
+          "stable_mean_pct": null,
+          "stable_samples": 0,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        }
+      ],
+      "job": "job-179628744303985483645-huifei-wang-sx",
+      "node_returncodes": [
+        0,
+        0
+      ],
+      "peak_torch_allocated_bytes": 3508060672,
+      "phase": "confirmed",
+      "round": 2,
+      "source": "queue/evidence-read-r2-dbecb3d5/submission.json",
+      "stage": "formal_read",
+      "stop_reasons": [
+        null,
+        null
+      ],
+      "submit_to_guard_start_seconds": 7.25364,
+      "worker_wall_seconds": 112.99207
+    },
+    {
+      "allocated_card_seconds": 798.9357821196318,
+      "cards": [
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 0,
+          "host": "job-179635922473045136420-huifei-wang-sx-master-0",
+          "local_rank": 0,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:04:00.0",
+          "samples": 21,
+          "stable_mean_pct": null,
+          "stable_samples": 0,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 1,
+          "host": "job-179635922473045136420-huifei-wang-sx-master-0",
+          "local_rank": 1,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:26:00.0",
+          "samples": 21,
+          "stable_mean_pct": 0.0,
+          "stable_samples": 1,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 2,
+          "host": "job-179635922473045136420-huifei-wang-sx-master-0",
+          "local_rank": 2,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:43:00.0",
+          "samples": 21,
+          "stable_mean_pct": 0.0,
+          "stable_samples": 1,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 3,
+          "host": "job-179635922473045136420-huifei-wang-sx-master-0",
+          "local_rank": 3,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:63:00.0",
+          "samples": 21,
+          "stable_mean_pct": null,
+          "stable_samples": 0,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 4,
+          "host": "job-179635922473045136420-huifei-wang-sx-worker-0",
+          "local_rank": 0,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:04:00.0",
+          "samples": 20,
+          "stable_mean_pct": 0.0,
+          "stable_samples": 1,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 5,
+          "host": "job-179635922473045136420-huifei-wang-sx-worker-0",
+          "local_rank": 1,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:26:00.0",
+          "samples": 20,
+          "stable_mean_pct": 0.0,
+          "stable_samples": 1,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 6,
+          "host": "job-179635922473045136420-huifei-wang-sx-worker-0",
+          "local_rank": 2,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:43:00.0",
+          "samples": 20,
+          "stable_mean_pct": 0.0,
+          "stable_samples": 1,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 7,
+          "host": "job-179635922473045136420-huifei-wang-sx-worker-0",
+          "local_rank": 3,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:63:00.0",
+          "samples": 20,
+          "stable_mean_pct": 0.0,
+          "stable_samples": 1,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        }
+      ],
+      "job": "job-179635922473045136420-huifei-wang-sx",
+      "node_returncodes": [
+        0,
+        0
+      ],
+      "peak_torch_allocated_bytes": 4694326784,
+      "phase": "confirmed",
+      "round": 3,
+      "source": "queue/evidence-read-r3-783da955/submission.json",
+      "stage": "formal_read",
+      "stop_reasons": [
+        null,
+        null
+      ],
+      "submit_to_guard_start_seconds": 7.67089,
+      "worker_wall_seconds": 103.604723
+    },
+    {
+      "allocated_card_seconds": 982.6541205868125,
+      "cards": [
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 0,
+          "host": "job-179627382620889876984-huifei-wang-sx-master-0",
+          "local_rank": 0,
+          "min_120s_mean_pct": null,
+          "missing": 0,
+          "pci": "0000:04:00.0",
+          "samples": 25,
+          "stable_mean_pct": 49.9,
+          "stable_samples": 10,
+          "windows_below_50": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 1,
+          "host": "job-179627382620889876984-huifei-wang-sx-master-0",
+          "local_rank": 1,
+          "min_120s_mean_pct": null,
+          "missing": 0,
+          "pci": "0000:26:00.0",
+          "samples": 25,
+          "stable_mean_pct": 50.0,
+          "stable_samples": 10,
+          "windows_below_50": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 2,
+          "host": "job-179627382620889876984-huifei-wang-sx-master-0",
+          "local_rank": 2,
+          "min_120s_mean_pct": null,
+          "missing": 0,
+          "pci": "0000:43:00.0",
+          "samples": 25,
+          "stable_mean_pct": 50.0,
+          "stable_samples": 10,
+          "windows_below_50": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 3,
+          "host": "job-179627382620889876984-huifei-wang-sx-master-0",
+          "local_rank": 3,
+          "min_120s_mean_pct": null,
+          "missing": 0,
+          "pci": "0000:63:00.0",
+          "samples": 25,
+          "stable_mean_pct": 40.0,
+          "stable_samples": 10,
+          "windows_below_50": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 4,
+          "host": "job-179627382620889876984-huifei-wang-sx-worker-0",
+          "local_rank": 0,
+          "min_120s_mean_pct": null,
+          "missing": 0,
+          "pci": "0000:04:00.0",
+          "samples": 25,
+          "stable_mean_pct": 44.44444444444444,
+          "stable_samples": 9,
+          "windows_below_50": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 5,
+          "host": "job-179627382620889876984-huifei-wang-sx-worker-0",
+          "local_rank": 1,
+          "min_120s_mean_pct": null,
+          "missing": 0,
+          "pci": "0000:26:00.0",
+          "samples": 25,
+          "stable_mean_pct": 55.44444444444444,
+          "stable_samples": 9,
+          "windows_below_50": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 6,
+          "host": "job-179627382620889876984-huifei-wang-sx-worker-0",
+          "local_rank": 2,
+          "min_120s_mean_pct": null,
+          "missing": 0,
+          "pci": "0000:43:00.0",
+          "samples": 25,
+          "stable_mean_pct": 55.55555555555556,
+          "stable_samples": 9,
+          "windows_below_50": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 7,
+          "host": "job-179627382620889876984-huifei-wang-sx-worker-0",
+          "local_rank": 3,
+          "min_120s_mean_pct": null,
+          "missing": 0,
+          "pci": "0000:63:00.0",
+          "samples": 25,
+          "stable_mean_pct": 55.55555555555556,
+          "stable_samples": 9,
+          "windows_below_50": 0
+        }
+      ],
+      "job": "job-179627382620889876984-huifei-wang-sx",
+      "node_returncodes": [
+        0,
+        0
+      ],
+      "peak_torch_allocated_bytes": 3730689024,
+      "phase": "confirmed",
+      "round": 1,
+      "source": "queue/evidence-sonar-r1-59d7219e/submission.json",
+      "stage": "formal_sonar",
+      "stop_reasons": [
+        null,
+        null
+      ],
+      "submit_to_guard_start_seconds": 6.468787,
+      "worker_wall_seconds": 124.951519
+    },
+    {
+      "allocated_card_seconds": 516.5537845864892,
+      "cards": [
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 0,
+          "host": "job-179628770651430836714-huifei-wang-sx-master-0",
+          "local_rank": 0,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:04:00.0",
+          "samples": 14,
+          "stable_mean_pct": null,
+          "stable_samples": 0,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 1,
+          "host": "job-179628770651430836714-huifei-wang-sx-master-0",
+          "local_rank": 1,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:26:00.0",
+          "samples": 14,
+          "stable_mean_pct": null,
+          "stable_samples": 0,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 2,
+          "host": "job-179628770651430836714-huifei-wang-sx-master-0",
+          "local_rank": 2,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:43:00.0",
+          "samples": 14,
+          "stable_mean_pct": null,
+          "stable_samples": 0,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 3,
+          "host": "job-179628770651430836714-huifei-wang-sx-master-0",
+          "local_rank": 3,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:63:00.0",
+          "samples": 14,
+          "stable_mean_pct": null,
+          "stable_samples": 0,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 4,
+          "host": "job-179628770651430836714-huifei-wang-sx-worker-0",
+          "local_rank": 0,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:04:00.0",
+          "samples": 13,
+          "stable_mean_pct": null,
+          "stable_samples": 0,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 5,
+          "host": "job-179628770651430836714-huifei-wang-sx-worker-0",
+          "local_rank": 1,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:26:00.0",
+          "samples": 13,
+          "stable_mean_pct": null,
+          "stable_samples": 0,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 6,
+          "host": "job-179628770651430836714-huifei-wang-sx-worker-0",
+          "local_rank": 2,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:43:00.0",
+          "samples": 13,
+          "stable_mean_pct": null,
+          "stable_samples": 0,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 7,
+          "host": "job-179628770651430836714-huifei-wang-sx-worker-0",
+          "local_rank": 3,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:63:00.0",
+          "samples": 13,
+          "stable_mean_pct": null,
+          "stable_samples": 0,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        }
+      ],
+      "job": "job-179628770651430836714-huifei-wang-sx",
+      "node_returncodes": [
+        0,
+        0
+      ],
+      "peak_torch_allocated_bytes": 3402045952,
+      "phase": "confirmed",
+      "round": 2,
+      "source": "queue/evidence-sonar-r2-474e2ce7/submission.json",
+      "stage": "formal_sonar",
+      "stop_reasons": [
+        null,
+        null
+      ],
+      "submit_to_guard_start_seconds": 6.913925,
+      "worker_wall_seconds": 68.247168
+    },
+    {
+      "allocated_card_seconds": 762.9177002981305,
+      "cards": [
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 0,
+          "host": "job-179635956191687591057-huifei-wang-sx-master-0",
+          "local_rank": 0,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:04:00.0",
+          "samples": 20,
+          "stable_mean_pct": 0.0,
+          "stable_samples": 4,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 1,
+          "host": "job-179635956191687591057-huifei-wang-sx-master-0",
+          "local_rank": 1,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:26:00.0",
+          "samples": 20,
+          "stable_mean_pct": 0.0,
+          "stable_samples": 4,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 2,
+          "host": "job-179635956191687591057-huifei-wang-sx-master-0",
+          "local_rank": 2,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:43:00.0",
+          "samples": 20,
+          "stable_mean_pct": 0.0,
+          "stable_samples": 4,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 3,
+          "host": "job-179635956191687591057-huifei-wang-sx-master-0",
+          "local_rank": 3,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:63:00.0",
+          "samples": 20,
+          "stable_mean_pct": 0.0,
+          "stable_samples": 4,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 4,
+          "host": "job-179635956191687591057-huifei-wang-sx-worker-0",
+          "local_rank": 0,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:04:00.0",
+          "samples": 19,
+          "stable_mean_pct": 0.0,
+          "stable_samples": 3,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 5,
+          "host": "job-179635956191687591057-huifei-wang-sx-worker-0",
+          "local_rank": 1,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:26:00.0",
+          "samples": 19,
+          "stable_mean_pct": 0.0,
+          "stable_samples": 3,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 6,
+          "host": "job-179635956191687591057-huifei-wang-sx-worker-0",
+          "local_rank": 2,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:43:00.0",
+          "samples": 19,
+          "stable_mean_pct": 0.6666666666666666,
+          "stable_samples": 3,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        },
+        {
+          "evidence": "no_full_120s_window",
+          "full_window_count": 0,
+          "global_rank": 7,
+          "host": "job-179635956191687591057-huifei-wang-sx-worker-0",
+          "local_rank": 3,
+          "min_120s_mean_pct": null,
+          "min_stable_utilization_pct": 30.0,
+          "missing": 0,
+          "pci": "0000:63:00.0",
+          "samples": 19,
+          "stable_mean_pct": 0.0,
+          "stable_samples": 3,
+          "windows_below_50": 0,
+          "windows_below_threshold": 0
+        }
+      ],
+      "job": "job-179635956191687591057-huifei-wang-sx",
+      "node_returncodes": [
+        0,
+        0
+      ],
+      "peak_torch_allocated_bytes": 3639260672,
+      "phase": "confirmed",
+      "round": 3,
+      "source": "queue/evidence-sonar-r3-e4807a20/submission.json",
+      "stage": "formal_sonar",
+      "stop_reasons": [
+        null,
+        null
+      ],
+      "submit_to_guard_start_seconds": 6.578439,
+      "worker_wall_seconds": 95.489053
+    }
+  ],
+  "measurement_notes": [
+    "Formal GPU workers shard all requested splits together. Their observed node wall times, physical utilization and rank memory peaks are reported by allocation; individual split GPU times cannot be inferred. gpu_cache uses earlier exact GPU results without a new allocation. An empty full-window count does not demonstrate that stable utilization met its applied threshold.",
+    "Split seconds come from finalized scorer outputs and include cache hits and split I/O. SONAR initializes its models before timing a split. READ may load lazily inside its first timed split.",
+    "Published READ timings use only the winning stage. Queue worker wall seconds include initialization and all its splits. Candidate scorer time is contained within the candidate stage total.",
+    "CPU cache precomputation wall times overlap GPU training and other concurrent work. Later scoring of the same exact inputs can reuse those values.",
+    "Batched TabM/TabICLv2 predictions are timed during prefetch. The selected model's prefetch is part of the shared batch_model_prefetch_seconds for all policies. The per-row router_inference_seconds then includes lookups or direct inference and weight calculation.",
+    "CPU memory uses process high-water RSS. TabM/TabICLv2 worker RSS is separate from the evaluator. The same worker may serve multiple policies. GPU memory uses PyTorch peak allocated bytes over the process lifetime at split completion. Cache-only, CPU and unmeasured fields are null.",
+    "Completed CPU outputs include losing or resumed producers if their split timing was logged. The same output may appear under the selected stage. Parallel and nested timings overlap.",
+    "The audit replay times one fusion under each weight vector. The separate original audit timer includes the candidate pool. Both are included in end-to-end wall time."
+  ],
+  "paired_audit_rover": {
+    "base_seconds": 0.5239605456590652,
+    "mean_extra_ms_per_recording": 0.018169634320117808,
+    "rows": 270,
+    "scope": "Replayed single-utterance fuse() on the final expert texts, alternating the timing order. Fixed weights. Excludes feature extraction, routing and setup.",
+    "selected_minus_base_seconds": 0.0049058012664318085,
+    "selected_seconds": 0.528866346925497
+  },
+  "read_gpu_attempts": [],
+  "stages": {
+    "audit": {
+      "audit_precompute_coordination": {},
+      "candidate_read": {
+        "device": "cuda",
+        "job": "job-179635972242455561976-huifei-wang-sx",
+        "peak_gpu_bytes": null,
+        "producer": "gpu",
+        "scorer_log": null,
+        "scorer_seconds_within_stage": null,
+        "stage_seconds": 130.7480698544532
+      },
+      "expert_read": {
+        "audit": {
+          "peak_gpu_allocated_bytes": null,
+          "rows": 270,
+          "seconds": null,
+          "source": null
+        }
+      },
+      "read_job": "job-179635922473045136420-huifei-wang-sx",
+      "read_producer": "gpu",
+      "rover": {
+        "acoustic_and_features_seconds": 0.11774086393415928,
+        "batch_model_prefetch_seconds": 3.356859087944031e-05,
+        "candidate_pool_and_selected_seconds": 9.331099443137646,
+        "evaluation_process_peak_rss_kib": 208080,
+        "frozen_comparisons_seconds": 3.657463574782014,
+        "peak_gpu_bytes": null,
+        "predictor_peak_rss_kib_by_policy": {},
+        "router_inference_seconds": 0.11838338896632195,
+        "selected_model_prefetch_seconds": 7.955357432365417e-06,
+        "single_pass_extra_seconds_vs_base": 0.0049058012664318085
+      },
+      "sonar": {
+        "audit": {
+          "peak_gpu_bytes": null,
+          "rows": 270,
+          "seconds": null,
+          "source": "round2/next/audit.sonar.receipt.json"
+        }
+      },
+      "sonar_job": "job-179635956191687591057-huifei-wang-sx",
+      "sonar_producer": "gpu"
+    },
+    "round1": {
+      "audit_precompute_coordination": null,
+      "candidate_read": {
+        "device": "cuda",
+        "job": "job-179627442334855313510-huifei-wang-sx",
+        "peak_gpu_bytes": null,
+        "producer": "gpu",
+        "scorer_log": null,
+        "scorer_seconds_within_stage": null,
+        "stage_seconds": 148.62212129682302
+      },
+      "expert_read": {
+        "reference": {
+          "peak_gpu_allocated_bytes": null,
+          "rows": 464,
+          "seconds": null,
+          "source": null
+        },
+        "router_train": {
+          "peak_gpu_allocated_bytes": null,
+          "rows": 752,
+          "seconds": null,
+          "source": null
+        },
+        "router_validation": {
+          "peak_gpu_allocated_bytes": null,
+          "rows": 274,
+          "seconds": null,
+          "source": null
+        },
+        "unlabeled": {
+          "peak_gpu_allocated_bytes": null,
+          "rows": 5280,
+          "seconds": null,
+          "source": null
+        }
+      },
+      "read_job": "job-179627312709173913950-huifei-wang-sx",
+      "read_producer": "gpu",
+      "rover": {
+        "acoustic_and_features_seconds": 0.10074018314480782,
+        "batch_model_prefetch_seconds": 0.08166709914803505,
+        "candidate_pool_and_selected_seconds": 9.054662972688675,
+        "evaluation_process_peak_rss_kib": 247056,
+        "frozen_comparisons_seconds": 3.42380877956748,
+        "peak_gpu_bytes": null,
+        "predictor_peak_rss_kib_by_policy": {
+          "read": null
+        },
+        "router_inference_seconds": 0.1317747589200735,
+        "selected_model_prefetch_seconds": 3.909692168235779e-06,
+        "single_pass_extra_seconds_vs_base": null
+      },
+      "sonar": {
+        "reference": {
+          "peak_gpu_bytes": null,
+          "rows": 464,
+          "seconds": null,
+          "source": "data/reference.sonar.receipt.json"
+        },
+        "router_train": {
+          "peak_gpu_bytes": null,
+          "rows": 752,
+          "seconds": null,
+          "source": "data/router_train.sonar.receipt.json"
+        },
+        "router_validation": {
+          "peak_gpu_bytes": null,
+          "rows": 274,
+          "seconds": null,
+          "source": "data/router_validation.sonar.receipt.json"
+        },
+        "unlabeled": {
+          "peak_gpu_bytes": null,
+          "rows": 5280,
+          "seconds": null,
+          "source": "data/unlabeled.sonar.receipt.json"
+        }
+      },
+      "sonar_job": "job-179627382620889876984-huifei-wang-sx",
+      "sonar_producer": "gpu"
+    },
+    "round2": {
+      "audit_precompute_coordination": null,
+      "candidate_read": {
+        "device": "cuda",
+        "job": "job-179628825539131336048-huifei-wang-sx",
+        "peak_gpu_bytes": null,
+        "producer": "gpu",
+        "scorer_log": null,
+        "scorer_seconds_within_stage": null,
+        "stage_seconds": 118.7158237323165
+      },
+      "expert_read": {
+        "reference": {
+          "peak_gpu_allocated_bytes": null,
+          "rows": 464,
+          "seconds": null,
+          "source": null
+        },
+        "router_train": {
+          "peak_gpu_allocated_bytes": null,
+          "rows": 752,
+          "seconds": null,
+          "source": null
+        },
+        "router_validation": {
+          "peak_gpu_allocated_bytes": null,
+          "rows": 274,
+          "seconds": null,
+          "source": null
+        },
+        "unlabeled": {
+          "peak_gpu_allocated_bytes": null,
+          "rows": 3600,
+          "seconds": null,
+          "source": null
+        }
+      },
+      "read_job": "job-179628744303985483645-huifei-wang-sx",
+      "read_producer": "gpu",
+      "rover": {
+        "acoustic_and_features_seconds": 0.1501541119068861,
+        "batch_model_prefetch_seconds": 1.4580786228179932e-05,
+        "candidate_pool_and_selected_seconds": 9.542916355654597,
+        "evaluation_process_peak_rss_kib": 208080,
+        "frozen_comparisons_seconds": 3.7319350633770227,
+        "peak_gpu_bytes": null,
+        "predictor_peak_rss_kib_by_policy": {},
+        "router_inference_seconds": 0.12330308184027672,
+        "selected_model_prefetch_seconds": 3.200024366378784e-06,
+        "single_pass_extra_seconds_vs_base": null
+      },
+      "sonar": {
+        "reference": {
+          "peak_gpu_bytes": null,
+          "rows": 464,
+          "seconds": null,
+          "source": "round1/next/reference.sonar.receipt.json"
+        },
+        "router_train": {
+          "peak_gpu_bytes": null,
+          "rows": 752,
+          "seconds": null,
+          "source": "round1/next/router_train.sonar.receipt.json"
+        },
+        "router_validation": {
+          "peak_gpu_bytes": null,
+          "rows": 274,
+          "seconds": null,
+          "source": "round1/next/router_validation.sonar.receipt.json"
+        },
+        "unlabeled": {
+          "peak_gpu_bytes": null,
+          "rows": 3600,
+          "seconds": null,
+          "source": "round1/next/unlabeled.sonar.receipt.json"
+        }
+      },
+      "sonar_job": "job-179628770651430836714-huifei-wang-sx",
+      "sonar_producer": "gpu"
+    }
+  }
+}

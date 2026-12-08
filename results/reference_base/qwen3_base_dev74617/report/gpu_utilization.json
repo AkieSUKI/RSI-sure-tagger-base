@@ -1,0 +1,214 @@
+{
+  "expected": 74617,
+  "decoded": 74617,
+  "cards": {
+    "pod0:0": {
+      "phase": "done",
+      "all_monitored": {
+        "samples": 289,
+        "missing": 0,
+        "mean_pct": 74.99,
+        "min_pct": 0.0,
+        "samples_below_50": 63
+      },
+      "decode": {
+        "samples": 238,
+        "missing": 0,
+        "mean_pct": 91.06,
+        "min_pct": 0.0,
+        "samples_below_50": 12
+      },
+      "last_60s_decode": {
+        "samples": 20,
+        "missing": 0,
+        "mean_pct": 92.75,
+        "min_pct": 17.0,
+        "samples_below_50": 1
+      },
+      "full_windows": 11,
+      "windows_below_50": 0
+    },
+    "pod0:1": {
+      "phase": "done",
+      "all_monitored": {
+        "samples": 289,
+        "missing": 0,
+        "mean_pct": 76.07,
+        "min_pct": 0.0,
+        "samples_below_50": 63
+      },
+      "decode": {
+        "samples": 240,
+        "missing": 0,
+        "mean_pct": 91.6,
+        "min_pct": 0.0,
+        "samples_below_50": 14
+      },
+      "last_60s_decode": {
+        "samples": 20,
+        "missing": 0,
+        "mean_pct": 80.9,
+        "min_pct": 0.0,
+        "samples_below_50": 3
+      },
+      "full_windows": 11,
+      "windows_below_50": 0
+    },
+    "pod0:2": {
+      "phase": "done",
+      "all_monitored": {
+        "samples": 289,
+        "missing": 0,
+        "mean_pct": 75.84,
+        "min_pct": 0.0,
+        "samples_below_50": 59
+      },
+      "decode": {
+        "samples": 243,
+        "missing": 0,
+        "mean_pct": 90.19,
+        "min_pct": 0.0,
+        "samples_below_50": 13
+      },
+      "last_60s_decode": {
+        "samples": 20,
+        "missing": 0,
+        "mean_pct": 94.3,
+        "min_pct": 43.0,
+        "samples_below_50": 1
+      },
+      "full_windows": 11,
+      "windows_below_50": 0
+    },
+    "pod0:3": {
+      "phase": "done",
+      "all_monitored": {
+        "samples": 289,
+        "missing": 0,
+        "mean_pct": 77.67,
+        "min_pct": 0.0,
+        "samples_below_50": 55
+      },
+      "decode": {
+        "samples": 238,
+        "missing": 0,
+        "mean_pct": 94.32,
+        "min_pct": 0.0,
+        "samples_below_50": 4
+      },
+      "last_60s_decode": {
+        "samples": 20,
+        "missing": 0,
+        "mean_pct": 97.8,
+        "min_pct": 61.0,
+        "samples_below_50": 0
+      },
+      "full_windows": 11,
+      "windows_below_50": 0
+    },
+    "pod1:0": {
+      "phase": "done",
+      "all_monitored": {
+        "samples": 308,
+        "missing": 0,
+        "mean_pct": 72.97,
+        "min_pct": 0.0,
+        "samples_below_50": 74
+      },
+      "decode": {
+        "samples": 262,
+        "missing": 0,
+        "mean_pct": 85.78,
+        "min_pct": 0.0,
+        "samples_below_50": 28
+      },
+      "last_60s_decode": {
+        "samples": 20,
+        "missing": 0,
+        "mean_pct": 74.9,
+        "min_pct": 0.0,
+        "samples_below_50": 4
+      },
+      "full_windows": 12,
+      "windows_below_50": 0
+    },
+    "pod1:1": {
+      "phase": "done",
+      "all_monitored": {
+        "samples": 308,
+        "missing": 0,
+        "mean_pct": 70.89,
+        "min_pct": 0.0,
+        "samples_below_50": 78
+      },
+      "decode": {
+        "samples": 245,
+        "missing": 0,
+        "mean_pct": 89.12,
+        "min_pct": 0.0,
+        "samples_below_50": 15
+      },
+      "last_60s_decode": {
+        "samples": 20,
+        "missing": 0,
+        "mean_pct": 99.1,
+        "min_pct": 94.0,
+        "samples_below_50": 0
+      },
+      "full_windows": 11,
+      "windows_below_50": 0
+    },
+    "pod1:2": {
+      "phase": "done",
+      "all_monitored": {
+        "samples": 308,
+        "missing": 0,
+        "mean_pct": 69.85,
+        "min_pct": 0.0,
+        "samples_below_50": 80
+      },
+      "decode": {
+        "samples": 243,
+        "missing": 0,
+        "mean_pct": 88.53,
+        "min_pct": 0.0,
+        "samples_below_50": 15
+      },
+      "last_60s_decode": {
+        "samples": 20,
+        "missing": 0,
+        "mean_pct": 95.2,
+        "min_pct": 51.0,
+        "samples_below_50": 0
+      },
+      "full_windows": 11,
+      "windows_below_50": 0
+    },
+    "pod1:3": {
+      "phase": "done",
+      "all_monitored": {
+        "samples": 308,
+        "missing": 0,
+        "mean_pct": 73.01,
+        "min_pct": 0.0,
+        "samples_below_50": 68
+      },
+      "decode": {
+        "samples": 260,
+        "missing": 0,
+        "mean_pct": 86.48,
+        "min_pct": 0.0,
+        "samples_below_50": 20
+      },
+      "last_60s_decode": {
+        "samples": 20,
+        "missing": 0,
+        "mean_pct": 72.25,
+        "min_pct": 0.0,
+        "samples_below_50": 5
+      },
+      "full_windows": 12,
+      "windows_below_50": 0
+    }
+  }
+}

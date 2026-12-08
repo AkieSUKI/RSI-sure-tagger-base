@@ -1,0 +1,52 @@
+{
+  "canary_qwen_2_5b": {
+    "adapter": null,
+    "audit_score": 0.045331761034087696,
+    "rover_audit_score": 0.03817653579702612,
+    "dev_predictions": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/routes/lambda07_1m_low/decode_cache/canary_qwen_2_5b/bc431bb4c84638cbf126855272bf66ecaf67e2160aba99875aa8b4f98d1d9b42/predictions.jsonl.gz",
+    "dev_prediction_sha256": "83a8bd05ff8ed5fcfe5f729cf38d4fc4030681586e08b6751125db18f624c5af",
+    "predictions": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/routes/lambda07_1m_low/decode_cache/canary_qwen_2_5b/bc431bb4c84638cbf126855272bf66ecaf67e2160aba99875aa8b4f98d1d9b42/predictions.jsonl.gz",
+    "prediction_sha256": "83a8bd05ff8ed5fcfe5f729cf38d4fc4030681586e08b6751125db18f624c5af",
+    "checkpoint": "base"
+  },
+  "hojo_asr_v1": {
+    "adapter": null,
+    "audit_score": 0.04454354722040313,
+    "rover_audit_score": 0.03817653579702612,
+    "dev_predictions": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/routes/lambda07_1m_low/decode_cache/hojo_asr_v1/b9c88741542ff5d9d26a304b18fa8257d5472d7df277f3fb5019ab7cfea64d77/predictions.jsonl.gz",
+    "dev_prediction_sha256": "d4a4b100ca780157965a78d8ef6e8d4e66474210cc8a8fd7badeb4f79903baa0",
+    "predictions": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/routes/lambda07_1m_low/decode_cache/hojo_asr_v1/b9c88741542ff5d9d26a304b18fa8257d5472d7df277f3fb5019ab7cfea64d77/predictions.jsonl.gz",
+    "prediction_sha256": "d4a4b100ca780157965a78d8ef6e8d4e66474210cc8a8fd7badeb4f79903baa0",
+    "checkpoint": "base"
+  },
+  "ark_asr_3b": {
+    "adapter": null,
+    "audit_score": 0.0427954765555619,
+    "rover_audit_score": 0.03817653579702612,
+    "dev_predictions": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/routes/lambda07_1m_low/decode_cache/ark_asr_3b/7bf51a919c199d48904ea928026abb8b7cf8c6f90d71b715a7444f4592b8c5ac/predictions.jsonl.gz",
+    "dev_prediction_sha256": "057b3a90cd97fce96379d1d3e199ecbd214a43f6cd6858aa57ee634705838acf",
+    "predictions": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/routes/lambda07_1m_low/decode_cache/ark_asr_3b/7bf51a919c199d48904ea928026abb8b7cf8c6f90d71b715a7444f4592b8c5ac/predictions.jsonl.gz",
+    "prediction_sha256": "057b3a90cd97fce96379d1d3e199ecbd214a43f6cd6858aa57ee634705838acf",
+    "checkpoint": "base"
+  },
+  "parakeet_tdt_0_6b_v2": {
+    "adapter": null,
+    "audit_score": 0.04778094224045429,
+    "rover_audit_score": 0.03817653579702612,
+    "dev_predictions": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/routes/lambda07_1m_low/decode_cache/parakeet_tdt_0_6b_v2/f3cb0740e82f1f4feccd6fdaf43e68489f041552c32502700952ea1eb0ff91cd/predictions.jsonl.gz",
+    "dev_prediction_sha256": "7e118c7362d9dd9a6e1bfd3e4c91fe24a890cc57c8176fb579ed1bc966d40e50",
+    "predictions": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/routes/lambda07_1m_low/decode_cache/parakeet_tdt_0_6b_v2/f3cb0740e82f1f4feccd6fdaf43e68489f041552c32502700952ea1eb0ff91cd/predictions.jsonl.gz",
+    "prediction_sha256": "7e118c7362d9dd9a6e1bfd3e4c91fe24a890cc57c8176fb579ed1bc966d40e50",
+    "checkpoint": "base"
+  },
+  "qwen3_asr_1_7b_hf": {
+    "adapter": null,
+    "audit_score": 0.04091527726925871,
+    "rover_audit_score": 0.03817653579702612,
+    "dev_predictions": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/routes/lambda07_1m_low/decode_cache/qwen3_asr_1_7b_hf/a2790d6761fce04c30852248cc2d073a464dffd72d4dcf7f29d58506f7c810d0/predictions.jsonl.gz",
+    "dev_prediction_sha256": "ce7dbad7005a7c0657080f8a140356c9430be31164a8fd17954264916a500b8e",
+    "predictions": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/routes/lambda07_1m_low/decode_cache/qwen3_asr_1_7b_hf/a2790d6761fce04c30852248cc2d073a464dffd72d4dcf7f29d58506f7c810d0/predictions.jsonl.gz",
+    "prediction_sha256": "ce7dbad7005a7c0657080f8a140356c9430be31164a8fd17954264916a500b8e",
+    "checkpoint": "base"
+  }
+}

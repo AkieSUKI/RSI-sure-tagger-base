@@ -1,0 +1,571 @@
+{
+  "overall": {
+    "items": 74617,
+    "units": 74282,
+    "reference_words": 1648771,
+    "edits": 64062,
+    "bins": {
+      "0%": 44097,
+      "(0%,5%]": 10038,
+      "(5%,10%]": 10483,
+      "(10%,20%]": 6546,
+      "(20%,50%]": 2917,
+      "(50%,100%]": 191,
+      ">100%": 10,
+      "undefined": 0
+    },
+    "micro_wer_fraction": 0.038854395182836184
+  },
+  "per_dataset": {
+    "ami_cleaned": {
+      "items": 7320,
+      "units": 7320,
+      "reference_words": 81036,
+      "edits": 5990,
+      "bins": {
+        "0%": 4204,
+        "(0%,5%]": 289,
+        "(5%,10%]": 816,
+        "(10%,20%]": 1054,
+        "(20%,50%]": 834,
+        "(50%,100%]": 115,
+        ">100%": 8,
+        "undefined": 0
+      },
+      "micro_wer_fraction": 0.07391776494397552
+    },
+    "earnings22_cleaned_aa_chunked": {
+      "items": 341,
+      "units": 6,
+      "reference_words": 15396,
+      "edits": 923,
+      "bins": {
+        "0%": 0,
+        "(0%,5%]": 2,
+        "(5%,10%]": 4,
+        "(10%,20%]": 0,
+        "(20%,50%]": 0,
+        "(50%,100%]": 0,
+        ">100%": 0,
+        "undefined": 0
+      },
+      "micro_wer_fraction": 0.059950636528968565
+    },
+    "gigaspeech_cleaned": {
+      "items": 18386,
+      "units": 18386,
+      "reference_words": 393529,
+      "edits": 26462,
+      "bins": {
+        "0%": 8963,
+        "(0%,5%]": 2177,
+        "(5%,10%]": 2863,
+        "(10%,20%]": 2636,
+        "(20%,50%]": 1689,
+        "(50%,100%]": 57,
+        ">100%": 1,
+        "undefined": 0
+      },
+      "micro_wer_fraction": 0.06724282073239837
+    },
+    "librispeech_test_clean": {
+      "items": 2616,
+      "units": 2616,
+      "reference_words": 52985,
+      "edits": 653,
+      "bins": {
+        "0%": 2175,
+        "(0%,5%]": 189,
+        "(5%,10%]": 134,
+        "(10%,20%]": 93,
+        "(20%,50%]": 25,
+        "(50%,100%]": 0,
+        ">100%": 0,
+        "undefined": 0
+      },
+      "micro_wer_fraction": 0.012324242710201
+    },
+    "librispeech_test_other": {
+      "items": 2928,
+      "units": 2928,
+      "reference_words": 52765,
+      "edits": 1526,
+      "bins": {
+        "0%": 2013,
+        "(0%,5%]": 271,
+        "(5%,10%]": 313,
+        "(10%,20%]": 236,
+        "(20%,50%]": 87,
+        "(50%,100%]": 7,
+        ">100%": 1,
+        "undefined": 0
+      },
+      "micro_wer_fraction": 0.028920686060835782
+    },
+    "monsoon_en_in": {
+      "items": 2101,
+      "units": 2101,
+      "reference_words": 48864,
+      "edits": 1695,
+      "bins": {
+        "0%": 1121,
+        "(0%,5%]": 440,
+        "(5%,10%]": 362,
+        "(10%,20%]": 143,
+        "(20%,50%]": 30,
+        "(50%,100%]": 5,
+        ">100%": 0,
+        "undefined": 0
+      },
+      "micro_wer_fraction": 0.03468811394891945
+    },
+    "spgispeech": {
+      "items": 39338,
+      "units": 39338,
+      "reference_words": 968557,
+      "edits": 24971,
+      "bins": {
+        "0%": 24819,
+        "(0%,5%]": 6438,
+        "(5%,10%]": 5727,
+        "(10%,20%]": 2195,
+        "(20%,50%]": 158,
+        "(50%,100%]": 1,
+        ">100%": 0,
+        "undefined": 0
+      },
+      "micro_wer_fraction": 0.025781652499543135
+    },
+    "urgent2024": {
+      "items": 959,
+      "units": 959,
+      "reference_words": 17858,
+      "edits": 1305,
+      "bins": {
+        "0%": 484,
+        "(0%,5%]": 79,
+        "(5%,10%]": 147,
+        "(10%,20%]": 149,
+        "(20%,50%]": 94,
+        "(50%,100%]": 6,
+        ">100%": 0,
+        "undefined": 0
+      },
+      "micro_wer_fraction": 0.07307649232836824
+    },
+    "voxpopuli_cleaned_aa": {
+      "items": 628,
+      "units": 628,
+      "reference_words": 17781,
+      "edits": 537,
+      "bins": {
+        "0%": 318,
+        "(0%,5%]": 153,
+        "(5%,10%]": 117,
+        "(10%,20%]": 40,
+        "(20%,50%]": 0,
+        "(50%,100%]": 0,
+        ">100%": 0,
+        "undefined": 0
+      },
+      "micro_wer_fraction": 0.030200776109330182
+    }
+  },
+  "per_cluster": {
+    "0": {
+      "items": 7082,
+      "units": 7069.126002697031,
+      "reference_words": 194217.6831303103,
+      "edits": 6329.573629877177,
+      "bins": {
+        "0%": 3894,
+        "(0%,5%]": 1468.06372060492,
+        "(5%,10%]": 1132.0622820921114,
+        "(10%,20%]": 487,
+        "(20%,50%]": 87,
+        "(50%,100%]": 1,
+        ">100%": 0,
+        "undefined": 0
+      },
+      "micro_wer_fraction": 0.03259009956179094
+    },
+    "1": {
+      "items": 14033,
+      "units": 14014.089996226292,
+      "reference_words": 292012.8526005872,
+      "edits": 8703.564340710342,
+      "bins": {
+        "0%": 9099,
+        "(0%,5%]": 1738.010849086802,
+        "(5%,10%]": 1906.0791471394914,
+        "(10%,20%]": 1040,
+        "(20%,50%]": 213,
+        "(50%,100%]": 17,
+        ">100%": 1,
+        "undefined": 0
+      },
+      "micro_wer_fraction": 0.0298054152863436
+    },
+    "2": {
+      "items": 1199,
+      "units": 1199,
+      "reference_words": 13740,
+      "edits": 1737,
+      "bins": {
+        "0%": 598,
+        "(0%,5%]": 46,
+        "(5%,10%]": 96,
+        "(10%,20%]": 187,
+        "(20%,50%]": 241,
+        "(50%,100%]": 29,
+        ">100%": 2,
+        "undefined": 0
+      },
+      "micro_wer_fraction": 0.12641921397379913
+    },
+    "3": {
+      "items": 4557,
+      "units": 4555.007084482864,
+      "reference_words": 79616.75225947291,
+      "edits": 4485.674657532127,
+      "bins": {
+        "0%": 2642,
+        "(0%,5%]": 367.0042598663067,
+        "(5%,10%]": 613.0028246165571,
+        "(10%,20%]": 570,
+        "(20%,50%]": 350,
+        "(50%,100%]": 12,
+        ">100%": 1,
+        "undefined": 0
+      },
+      "micro_wer_fraction": 0.05634083946194144
+    },
+    "4": {
+      "items": 4810,
+      "units": 4803.025908678853,
+      "reference_words": 59850.059793225286,
+      "edits": 3303.0373190781174,
+      "bins": {
+        "0%": 3070,
+        "(0%,5%]": 258.0125893940165,
+        "(5%,10%]": 437.01331928483626,
+        "(10%,20%]": 487,
+        "(20%,50%]": 473,
+        "(50%,100%]": 74,
+        ">100%": 4,
+        "undefined": 0
+      },
+      "micro_wer_fraction": 0.0551885383321205
+    },
+    "5": {
+      "items": 3802,
+      "units": 3685.453251875168,
+      "reference_words": 117744.9792601677,
+      "edits": 3724.7494123529896,
+      "bins": {
+        "0%": 2084,
+        "(0%,5%]": 749.0096013710797,
+        "(5%,10%]": 564.4436505040883,
+        "(10%,20%]": 230,
+        "(20%,50%]": 56,
+        "(50%,100%]": 2,
+        ">100%": 0,
+        "undefined": 0
+      },
+      "micro_wer_fraction": 0.031634040243217795
+    },
+    "6": {
+      "items": 12193,
+      "units": 12181.119966887967,
+      "reference_words": 323241.99913147406,
+      "edits": 14591.009859311984,
+      "bins": {
+        "0%": 6477,
+        "(0%,5%]": 2164.008587222008,
+        "(5%,10%]": 1987.11137966596,
+        "(10%,20%]": 1168,
+        "(20%,50%]": 380,
+        "(50%,100%]": 5,
+        ">100%": 0,
+        "undefined": 0
+      },
+      "micro_wer_fraction": 0.04513958550719549
+    },
+    "7": {
+      "items": 7927,
+      "units": 7788.055423839003,
+      "reference_words": 243902.03969635352,
+      "edits": 6228.477495848176,
+      "bins": {
+        "0%": 4645,
+        "(0%,5%]": 1707.8539851403025,
+        "(5%,10%]": 1075.2014386987003,
+        "(10%,20%]": 335,
+        "(20%,50%]": 25,
+        "(50%,100%]": 0,
+        ">100%": 0,
+        "undefined": 0
+      },
+      "micro_wer_fraction": 0.025536799542973627
+    },
+    "8": {
+      "items": 7321,
+      "units": 7318.009845417149,
+      "reference_words": 94054.36464680551,
+      "edits": 4807.423352937396,
+      "bins": {
+        "0%": 4728,
+        "(0%,5%]": 262.00984541714877,
+        "(5%,10%]": 929,
+        "(10%,20%]": 888,
+        "(20%,50%]": 483,
+        "(50%,100%]": 27,
+        ">100%": 1,
+        "undefined": 0
+      },
+      "micro_wer_fraction": 0.051113240422071965
+    },
+    "9": {
+      "items": 6904,
+      "units": 6880.1125198956715,
+      "reference_words": 139940.26948160352,
+      "edits": 4655.489932351692,
+      "bins": {
+        "0%": 4300,
+        "(0%,5%]": 794.0265618974161,
+        "(5%,10%]": 1055.0859579982553,
+        "(10%,20%]": 564,
+        "(20%,50%]": 161,
+        "(50%,100%]": 6,
+        ">100%": 0,
+        "undefined": 0
+      },
+      "micro_wer_fraction": 0.03326769306360169
+    },
+    "10": {
+      "items": 957,
+      "units": 957,
+      "reference_words": 18183,
+      "edits": 1530,
+      "bins": {
+        "0%": 442,
+        "(0%,5%]": 92,
+        "(5%,10%]": 146,
+        "(10%,20%]": 117,
+        "(20%,50%]": 155,
+        "(50%,100%]": 5,
+        ">100%": 0,
+        "undefined": 0
+      },
+      "micro_wer_fraction": 0.08414453060551064
+    },
+    "11": {
+      "items": 3832,
+      "units": 3832,
+      "reference_words": 72267,
+      "edits": 3966,
+      "bins": {
+        "0%": 2118,
+        "(0%,5%]": 392,
+        "(5%,10%]": 542,
+        "(10%,20%]": 473,
+        "(20%,50%]": 293,
+        "(50%,100%]": 13,
+        ">100%": 1,
+        "undefined": 0
+      },
+      "micro_wer_fraction": 0.054879820665033836
+    }
+  },
+  "per_wer_bin": {
+    "0%": {
+      "items": 44097,
+      "units": 44097,
+      "reference_words": 881974,
+      "edits": 0,
+      "micro_wer_fraction": 0.0,
+      "unit_share_fraction": 0.5936431436956463,
+      "edit_share_fraction": 0.0
+    },
+    "(0%,5%]": {
+      "items": 10141,
+      "units": 10038,
+      "reference_words": 311416,
+      "edits": 10886,
+      "micro_wer_fraction": 0.03495645695789555,
+      "unit_share_fraction": 0.13513367976091112,
+      "edit_share_fraction": 0.16992913115419436
+    },
+    "(5%,10%]": {
+      "items": 10715,
+      "units": 10483,
+      "reference_words": 268564,
+      "edits": 19513,
+      "micro_wer_fraction": 0.07265679689012675,
+      "unit_share_fraction": 0.14112436391050323,
+      "edit_share_fraction": 0.30459554806281414
+    },
+    "(10%,20%]": {
+      "items": 6546,
+      "units": 6546,
+      "reference_words": 140286,
+      "edits": 19579,
+      "micro_wer_fraction": 0.1395648888698801,
+      "unit_share_fraction": 0.08812363695107832,
+      "edit_share_fraction": 0.30562580000624395
+    },
+    "(20%,50%]": {
+      "items": 2917,
+      "units": 2917,
+      "reference_words": 45252,
+      "edits": 13228,
+      "micro_wer_fraction": 0.2923185715548484,
+      "unit_share_fraction": 0.03926927115586549,
+      "edit_share_fraction": 0.2064874652680216
+    },
+    "(50%,100%]": {
+      "items": 191,
+      "units": 191,
+      "reference_words": 1250,
+      "edits": 809,
+      "micro_wer_fraction": 0.6472,
+      "unit_share_fraction": 0.00257128241027436,
+      "edit_share_fraction": 0.012628391245980456
+    },
+    ">100%": {
+      "items": 10,
+      "units": 10,
+      "reference_words": 29,
+      "edits": 47,
+      "micro_wer_fraction": 1.6206896551724137,
+      "unit_share_fraction": 0.00013462211572117067,
+      "edit_share_fraction": 0.0007336642627454653
+    },
+    "undefined": {
+      "items": 0,
+      "units": 0,
+      "reference_words": 0,
+      "edits": 0,
+      "micro_wer_fraction": null,
+      "unit_share_fraction": 0.0,
+      "edit_share_fraction": 0.0
+    }
+  },
+  "macro_wer_9_datasets_fraction": 0.045122576206948914,
+  "mean_defined_unit_wer_fraction": 0.04228941180798238,
+  "quantiles_defined_unit_wer_fraction": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.05555555555555555,
+    "p90": 0.125,
+    "p95": 0.19047619047619047,
+    "p99": 0.4,
+    "p100": 2.5
+  },
+  "model": "Qwen3-ASR-1.7B base",
+  "normalization": "frozen hf_open_asr EnglishTextNormalizer; kaldialign merge_compounds=True",
+  "earnings22": "parent-level WER; allocate counts by chunk duration within each parent",
+  "prediction_status": {
+    "ok": 74617
+  },
+  "files": [
+    {
+      "path": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/data/dev.jsonl",
+      "sha256": "abc223cdad3a0a10f9853895b511e1d5c52c67f71272af43dcb91b0a07f27690"
+    },
+    {
+      "path": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/data/test_metadata.jsonl",
+      "sha256": "b610cc57cc02a2446c48aa1c0c9021940eae9a627ab5b3d63b23d36f81233188"
+    },
+    {
+      "path": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/reference/dev_fit_k12_v2/dev_assignments.jsonl",
+      "sha256": "bf8cf610203c7f90fe20cb7776f4dbe8b067e84d33d579fa397602cee677022a"
+    },
+    {
+      "path": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank0.jsonl",
+      "sha256": "3bc8cd4a28114f18191fdcf50720f25fec72c8c2f9a463aa9e31b3a690a37f40"
+    },
+    {
+      "path": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank1.jsonl",
+      "sha256": "125d7c478e4f1a30f951977363492ec83131cd379f9346cf86bc77b4a16fde53"
+    },
+    {
+      "path": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank2.jsonl",
+      "sha256": "c9ebfb730b56eac86b5a67c463e4bcaab697848ad565e7920e8873c63ed20329"
+    },
+    {
+      "path": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank3.jsonl",
+      "sha256": "5c56801743b83ff57360e7d8693ea70e9b519f1612e876d5a6a86a58ad98cbc3"
+    },
+    {
+      "path": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank4.jsonl",
+      "sha256": "241e9f1755b55a0e99ade28c660125b8aabf9b4ebba7d90b3db11520c76715a0"
+    },
+    {
+      "path": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank5.jsonl",
+      "sha256": "f8d7231e7c975dc4143b24adc0b7219f6aa4e1531deb8ee8bf6800d78e14f550"
+    },
+    {
+      "path": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank6.jsonl",
+      "sha256": "ef7ddfac045469e911dee536ef6f19c260d93177d9da2292e93a9593f2d2c2c4"
+    },
+    {
+      "path": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank7.jsonl",
+      "sha256": "528f9c3f9889a1d1a150164228b6ef50306c592a2518ccd6aee613614b3973cc"
+    },
+    {
+      "path": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank8.jsonl",
+      "sha256": "d40c81a58e74e53abaeebed677d4219d13a1ed194475ad792b9ab7d33c0696b4"
+    },
+    {
+      "path": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank9.jsonl",
+      "sha256": "6fce77b0ea224c0d55a22ec3b9ca6391b0141a805771f44b494609d4ac1cfee8"
+    },
+    {
+      "path": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank10.jsonl",
+      "sha256": "ef290b1573f8a51b409081e3421d7c945106385497c101edb855342e14dfe00a"
+    },
+    {
+      "path": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank11.jsonl",
+      "sha256": "cd1e670719d41e70c59d012ac5af0e02e5ea1a171b5f9144885220013182536f"
+    },
+    {
+      "path": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank12.jsonl",
+      "sha256": "d8ca5ccbb6f5fe48723c124a453d453bd952017d3fa1b385f2ad51d239707f02"
+    },
+    {
+      "path": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank13.jsonl",
+      "sha256": "14ef324baf826cd4d1a228a1f33a33395f5741cf42b4766c59d8389f17f14ca1"
+    },
+    {
+      "path": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank14.jsonl",
+      "sha256": "4baa7cd015c50759833dc5886e3c9681d05bf90f10c35e1c49248a068a818e59"
+    },
+    {
+      "path": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank15.jsonl",
+      "sha256": "7f80aee6f443fb40c995bdb604a3d491bee217cb2bfdaceb8ab5306469f4a83f"
+    }
+  ],
+  "manifest": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/data/dev.jsonl",
+  "assignments": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/reference/dev_fit_k12_v2/dev_assignments.jsonl",
+  "metadata": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/data/test_metadata.jsonl",
+  "prediction_files": [
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank0.jsonl",
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank1.jsonl",
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank2.jsonl",
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank3.jsonl",
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank4.jsonl",
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank5.jsonl",
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank6.jsonl",
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank7.jsonl",
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank8.jsonl",
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank9.jsonl",
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank10.jsonl",
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank11.jsonl",
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank12.jsonl",
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank13.jsonl",
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank14.jsonl",
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank15.jsonl"
+  ],
+  "fraction_convention": "all *_fraction values are ratios: 0.05 means 5 percent"
+}

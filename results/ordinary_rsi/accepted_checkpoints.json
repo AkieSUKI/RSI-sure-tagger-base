@@ -1,0 +1,52 @@
+{
+  "canary_qwen_2_5b": {
+    "adapter": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/routes/lambda07_1m_low_recovery_20261128/rounds/iteration_02/experts/canary_qwen_2_5b/candidates/train_02/model/checkpoints/step_000300/adapter.pt",
+    "audit_score": 0.044975336496324216,
+    "rover_audit_score": 0.03810591590410231,
+    "dev_predictions": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/routes/lambda07_1m_low/decode_cache/canary_qwen_2_5b/06545ec7a8f2fdc3bccf7c198bcbca3509a0d1657f69ac39129274bb6bdc4b39/predictions.jsonl.gz",
+    "dev_prediction_sha256": "2345c393b92695a034bbd8f15fc13e36917748a4597e8eb9ef15559f482024df",
+    "predictions": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/routes/lambda07_1m_low/decode_cache/canary_qwen_2_5b/06545ec7a8f2fdc3bccf7c198bcbca3509a0d1657f69ac39129274bb6bdc4b39/predictions.jsonl.gz",
+    "prediction_sha256": "2345c393b92695a034bbd8f15fc13e36917748a4597e8eb9ef15559f482024df",
+    "checkpoint": "iteration_02/canary_qwen_2_5b/train_02"
+  },
+  "hojo_asr_v1": {
+    "adapter": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/routes/lambda07_1m_low_recovery_20261128/rounds/iteration_02/experts/hojo_asr_v1/candidates/train_02/model/checkpoints/step_000001/adapter.pt",
+    "audit_score": 0.044416277971830946,
+    "rover_audit_score": 0.03794826757204714,
+    "dev_predictions": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/routes/lambda07_1m_low/decode_cache/hojo_asr_v1/226dc034019dcc0d844a3202b04c9fff47e4cc92a6bfb02c7db8f6d3cba569c7/predictions.jsonl.gz",
+    "dev_prediction_sha256": "767281765406dd77f90d9cc18ad3d92e92138cab3ea5c51fa6626ec4537cb534",
+    "predictions": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/routes/lambda07_1m_low/decode_cache/hojo_asr_v1/226dc034019dcc0d844a3202b04c9fff47e4cc92a6bfb02c7db8f6d3cba569c7/predictions.jsonl.gz",
+    "prediction_sha256": "767281765406dd77f90d9cc18ad3d92e92138cab3ea5c51fa6626ec4537cb534",
+    "checkpoint": "iteration_02/hojo_asr_v1/train_02"
+  },
+  "ark_asr_3b": {
+    "adapter": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/routes/lambda07_1m_low_recovery_20261128/rounds/iteration_01/experts/ark_asr_3b/candidates/train_02/model/checkpoints/step_000450/adapter.pt",
+    "audit_score": 0.04218765779629624,
+    "rover_audit_score": 0.03817126907374211,
+    "dev_predictions": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/routes/lambda07_1m_low/decode_cache/ark_asr_3b/2d53442c13c553fa1250f42b4def49681f5717f5f6088e50539816a4971f9015/predictions.jsonl.gz",
+    "dev_prediction_sha256": "43fb4e139fe39366071a44763758b269338afaeb9c8a43d7c2fcc35c24846abc",
+    "predictions": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/routes/lambda07_1m_low/decode_cache/ark_asr_3b/2d53442c13c553fa1250f42b4def49681f5717f5f6088e50539816a4971f9015/predictions.jsonl.gz",
+    "prediction_sha256": "43fb4e139fe39366071a44763758b269338afaeb9c8a43d7c2fcc35c24846abc",
+    "checkpoint": "iteration_01/ark_asr_3b/train_02"
+  },
+  "parakeet_tdt_0_6b_v2": {
+    "adapter": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/routes/lambda07_1m_low_recovery_20261128/rounds/iteration_01/experts/parakeet_tdt_0_6b_v2/candidates/train_02/model/checkpoints/step_000200/adapter.pt",
+    "audit_score": 0.047770831119232054,
+    "rover_audit_score": 0.03817653579702612,
+    "dev_predictions": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/routes/lambda07_1m_low/decode_cache/parakeet_tdt_0_6b_v2/883d60533a79e959dc2f2bcec973cee458211b19df6aa2406bc2af2dcc3a3157/predictions.jsonl.gz",
+    "dev_prediction_sha256": "9e5c37598387ccfddbd1c9dd8d31b82fc4568205d6ac3f3e0e7108bf9310bf25",
+    "predictions": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/routes/lambda07_1m_low/decode_cache/parakeet_tdt_0_6b_v2/883d60533a79e959dc2f2bcec973cee458211b19df6aa2406bc2af2dcc3a3157/predictions.jsonl.gz",
+    "prediction_sha256": "9e5c37598387ccfddbd1c9dd8d31b82fc4568205d6ac3f3e0e7108bf9310bf25",
+    "checkpoint": "iteration_01/parakeet_tdt_0_6b_v2/train_02"
+  },
+  "qwen3_asr_1_7b_hf": {
+    "adapter": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/routes/lambda07_1m_low_recovery_20261128/rounds/iteration_01/experts/qwen3_asr_1_7b_hf/candidates/train_02/model/checkpoints/step_000300/adapter.pt",
+    "audit_score": 0.038201822870902846,
+    "rover_audit_score": 0.0381254813206078,
+    "dev_predictions": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/routes/lambda07_1m_low/decode_cache/qwen3_asr_1_7b_hf/483de3f694ab2a689629a3fd34c0c3ef02593921b579b8f2da007c52fccc3ff9/predictions.jsonl.gz",
+    "dev_prediction_sha256": "3e2c27e135bfacdab1a39536299ecd8b7a64aca9741160e9cc27f6e4a8e1cc07",
+    "predictions": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/routes/lambda07_1m_low/decode_cache/qwen3_asr_1_7b_hf/483de3f694ab2a689629a3fd34c0c3ef02593921b579b8f2da007c52fccc3ff9/predictions.jsonl.gz",
+    "prediction_sha256": "3e2c27e135bfacdab1a39536299ecd8b7a64aca9741160e9cc27f6e4a8e1cc07",
+    "checkpoint": "iteration_01/qwen3_asr_1_7b_hf/train_02"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "canary_qwen_2_5b": {
+    "adapter": null,
+    "audit_score": 0.053071970053241185,
+    "rover_audit_score": 0.0455363112323533,
+    "dev_predictions": "runs/openasr_rsi_upstream_train_v1/routes/lambda07_filtered_dev/decode_cache/canary_qwen_2_5b/4028325e19f9fedbc72de7dba49949f4e623db381cd81287a7422646dc95fd17/predictions.jsonl.gz",
+    "dev_prediction_sha256": "80e540be49913a8ea3af3ed055c8a895a9f4557e1f4a78b4616e8eabd115e7f9",
+    "predictions": "runs/openasr_rsi_upstream_train_v1/routes/lambda07_filtered_dev/decode_cache/canary_qwen_2_5b/43fc7b629d72fb5ab339432e2aaf99bbc9787778316665d344e22d6205e9516b/predictions.jsonl.gz",
+    "prediction_sha256": "16198b6743ecb57cb4170174898da9ac60530fc0ce27a675e5172761b845d99a",
+    "checkpoint": "base"
+  },
+  "hojo_asr_v1": {
+    "adapter": null,
+    "audit_score": 0.05217451054218855,
+    "rover_audit_score": 0.0455363112323533,
+    "dev_predictions": "runs/openasr_rsi_upstream_train_v1/routes/lambda07_filtered_dev/decode_cache/hojo_asr_v1/faea7d70a43cb58b29d1fd4bb69cd8c6a4f13cf8316617a9d1065b27f76b7f41/predictions.jsonl.gz",
+    "dev_prediction_sha256": "d63efdfb6850437df84a9fbd34906a1397ce1d8170f6ee96c05c97da46ea9c2a",
+    "predictions": "runs/openasr_rsi_upstream_train_v1/routes/lambda07_filtered_dev/decode_cache/hojo_asr_v1/b6c4abc16c51e8704ad0c7c5c01a2002a0f7cc19d5980aeb318b347466161c51/predictions.jsonl.gz",
+    "prediction_sha256": "47ed35e0c72dbb36ddb74eaa67fc5d9f53e09372ab19512e6e7b1ccb33ee3642",
+    "checkpoint": "base"
+  },
+  "ark_asr_3b": {
+    "adapter": null,
+    "audit_score": 0.056660802878109706,
+    "rover_audit_score": 0.0455363112323533,
+    "dev_predictions": "runs/openasr_rsi_upstream_train_v1/routes/lambda07_filtered_dev/decode_cache/ark_asr_3b/404b9f0f3f3cbc116246e1863cdef90c78bc8fb78bf68616872c7db81911e28d/predictions.jsonl.gz",
+    "dev_prediction_sha256": "8d03609599f28096950f461ce3f1fcee9be83281f0d1d6ae3e8a902d1eefe6f1",
+    "predictions": "runs/openasr_rsi_upstream_train_v1/routes/lambda07_filtered_dev/decode_cache/ark_asr_3b/77771e6497e8e0bc9e718a2e4a195e6e536db3204cbbbf804ab02bf1a8b64f38/predictions.jsonl.gz",
+    "prediction_sha256": "439441a94058517864654ab8192ca58b42fdb648c4265399b2a11e995411f76b",
+    "checkpoint": "base"
+  },
+  "parakeet_tdt_0_6b_v2": {
+    "adapter": null,
+    "audit_score": 0.05474526457325015,
+    "rover_audit_score": 0.0455363112323533,
+    "dev_predictions": "runs/openasr_rsi_upstream_train_v1/routes/lambda07_filtered_dev/decode_cache/parakeet_tdt_0_6b_v2/4d63f895a7220d2e12faa2a3b082f097487ef70b162bc8ccc243de9cca7beb3f/predictions.jsonl.gz",
+    "dev_prediction_sha256": "2cf3d1766bbb646b9572fa45efc5310e98752bb492eb08d5926111aaca90a0fb",
+    "predictions": "runs/openasr_rsi_upstream_train_v1/routes/lambda07_filtered_dev/decode_cache/parakeet_tdt_0_6b_v2/9e4287991eb48c49eebc4bbe595e7db9de451f1dd5b3b649d59cd7c34fbdf822/predictions.jsonl.gz",
+    "prediction_sha256": "046592ddf98928bb789a4bdcc90c357b1464af12d4055d0798ee65d445ecd5f2",
+    "checkpoint": "base"
+  },
+  "qwen3_asr_1_7b_hf": {
+    "adapter": null,
+    "audit_score": 0.04927848963766034,
+    "rover_audit_score": 0.0455363112323533,
+    "dev_predictions": "runs/openasr_rsi_upstream_train_v1/routes/lambda07_filtered_dev/decode_cache/qwen3_asr_1_7b_hf/c6a39fb75c7d511a71d957c501f6f649644587820de72fc96bb11c4ae6c6e4fb/predictions.jsonl.gz",
+    "dev_prediction_sha256": "9d9c15053ff5ff075e4a297d4ea97f68e32296b6340ed85cf3068c97137bbbb2",
+    "predictions": "runs/openasr_rsi_upstream_train_v1/routes/lambda07_filtered_dev/decode_cache/qwen3_asr_1_7b_hf/6195f5f4e9e8438ff37b7328840b92054f207da510b2440d094413e5b767f2ff/predictions.jsonl.gz",
+    "prediction_sha256": "6727a05d12d5f66301fe643b0ba6d093c8614a5451b3f4788c8e2023ad88aeee",
+    "checkpoint": "base"
+  }
+}

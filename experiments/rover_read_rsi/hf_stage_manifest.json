@@ -1,0 +1,120 @@
+{
+  "ARK-ASR-3B": {
+    "added_tokens.json": {
+      "bytes": 760,
+      "sha256": "586b3fa4bf3feefb10232df1b1ddf76d01e1d45481384343fbe22b8632da3350"
+    },
+    "chat_template.jinja": {
+      "bytes": 334,
+      "sha256": "b65159f329e94704814031bb882de38ae9d0ac8955e520044e37ab49b2252ada"
+    },
+    "config.json": {
+      "bytes": 3119,
+      "sha256": "caeca44885fbb11f61d5fd7ee9d6e2ac4551a0b38a4fdb4401c8d2bc6103423f"
+    },
+    "configuration_arkasr.py": {
+      "bytes": 1619,
+      "sha256": "f7dc852c604f985b675c866e352ce81dfbc69f3a6c69646d0863adf9dd6e3aed"
+    },
+    "generation_config.json": {
+      "bytes": 147,
+      "sha256": "ade5316c0962ced5772ab4317c0430758648e1993cd5c8386df03c0983d2f376"
+    },
+    "merges.txt": {
+      "bytes": 1671853,
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+    },
+    "model-00001-of-00002.safetensors": {
+      "bytes": 4996098432,
+      "sha256": "b0f93d36c42c3487d95532c7d54952c7810bf629ee2a2265ed4e2f9e988e5342"
+    },
+    "model-00002-of-00002.safetensors": {
+      "bytes": 3130890232,
+      "sha256": "db6d540d2b230e322efc17176d7f67ae44a25705bd85c5caccdf5d8c426c072c"
+    },
+    "model.safetensors.index.json": {
+      "bytes": 82157,
+      "sha256": "cca15b058f9ce515b2cab5521b7ebb932d2600f06ffb5c65350ea86bcd754dcf"
+    },
+    "modeling_arkasr.py": {
+      "bytes": 9402,
+      "sha256": "b15aa7f98fc3de644ad68df2ebee3b16229763a0988a273cca92a1bf0ec33333"
+    },
+    "modeling_audio.py": {
+      "bytes": 11834,
+      "sha256": "645093b34975a9556503384bb10ad9cf23d8b137bbe0cad1cc50715cf0d21fd3"
+    },
+    "preprocessor_config.json": {
+      "bytes": 434,
+      "sha256": "1e180caf7382179f67c7ffe0ac585d1d639ee9032dadae6868968ffb2e65dd77"
+    },
+    "processing_arkasr.py": {
+      "bytes": 19160,
+      "sha256": "1db5338f55e714f97eb5d8ed076568897dda7339cb585e3b13fc7d8782c1a94e"
+    },
+    "processor_config.json": {
+      "bytes": 201,
+      "sha256": "d637206d91054c242bea3f2ab25210582161f0c135cc1aa97c3b068d5e0fbd57"
+    },
+    "special_tokens_map.json": {
+      "bytes": 434,
+      "sha256": "1c6f70185b3b9ba0cb0ffede543c9a153e27e1d9e2fcc90c50bdfaf13fee2167"
+    },
+    "tokenizer.json": {
+      "bytes": 11422866,
+      "sha256": "bc63972a406328b950c3dea5f64994846a95e444609657d440f0f2ecc4721b32"
+    },
+    "tokenizer_config.json": {
+      "bytes": 5427,
+      "sha256": "d6ef48bad22668f57a44db107dbbaf15adb8253e77e3012129dbf53c32558bd4"
+    },
+    "vocab.json": {
+      "bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    }
+  },
+  "Parakeet-TDT-0.6B-V2": {
+    "D14_ASSETS.json": {
+      "bytes": 800,
+      "sha256": "8792ef57a70f60d93423f7ef34292f929cb93988b449a52de3e7dd325377abe1"
+    },
+    "TRANSFER_VERIFIED.json": {
+      "bytes": 1414,
+      "sha256": "a4d5a4b5eacb1ef5668e096f6c4d2ac83c0828bd523d1c899230dc50fb0a8424"
+    },
+    "parakeet-tdt-0.6b-v2.nemo": {
+      "bytes": 2472222720,
+      "sha256": "d99e39955c9d3d0350d8fb7c75e40c64a2b2eaeb003883d7c941fd2e8747b28c"
+    }
+  },
+  "Qwen3-ASR-1.7B-hf": {
+    "chat_template.jinja": {
+      "bytes": 1434,
+      "sha256": "f50e6b694fbf4a683206e37869990d68333fe95d285730f084c838a34b0d98c2"
+    },
+    "config.json": {
+      "bytes": 2399,
+      "sha256": "117ac8e63e2af7cae3665e5a632d6eb03f5f384915519ceb6403c15ec6533f63"
+    },
+    "generation_config.json": {
+      "bytes": 165,
+      "sha256": "9939fc9388b79bd70757f938b87381e817173d6a6158f5af6506c0b73e775c3c"
+    },
+    "model.safetensors": {
+      "bytes": 4076193080,
+      "sha256": "2db53c7d81bd9b8cbc6a074e89be2c968a0d373fb4ee68bb1b1e14f7042dfee1"
+    },
+    "processor_config.json": {
+      "bytes": 487,
+      "sha256": "bc0b230081b44e629dd5b9045b78495615c1831b4b9f4cffe97bd37e82a6156a"
+    },
+    "tokenizer.json": {
+      "bytes": 11429653,
+      "sha256": "fe1fad59be22a41ee293363fcf95fdedbc7c93f3b49270b1d2e18bd1399a7a05"
+    },
+    "tokenizer_config.json": {
+      "bytes": 998,
+      "sha256": "945e980986de2ca7768f3326bfdbb4fbea3406f972b8ae0be233089f2b253c11"
+    }
+  }
+}

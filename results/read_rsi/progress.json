@@ -1,0 +1,10 @@
+{
+  "utc": "2026-12-04T04:50:36.073077+00:00",
+  "phase": "complete",
+  "completed_rounds": [
+    1,
+    2
+  ],
+  "rounds": 2,
+  "report": "/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/rover_read_rsi_3600_20261203/final_report.json"
+}

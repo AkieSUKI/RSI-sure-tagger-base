@@ -1,0 +1,312 @@
+{
+  "split": "router_validation",
+  "mode": "normalized words, 16 seeded weight sets, real fuse for each",
+  "recordings": 274,
+  "distinct_texts_per_utterance": 2.072992700729927,
+  "metrics": {
+    "base": {
+      "S": 145,
+      "D": 36,
+      "I": 26,
+      "reference_words": 5761,
+      "edits": 207,
+      "wer": 0.03593126193369207,
+      "corpus_wer": 0.03593126193369207,
+      "macro_wer": 0.0480467626198419,
+      "per_dataset": {
+        "spgispeech": {
+          "S": 57,
+          "D": 5,
+          "I": 10,
+          "reference_words": 3443,
+          "edits": 72,
+          "wer": 0.02091199535288992
+        },
+        "ami_cleaned": {
+          "S": 19,
+          "D": 7,
+          "I": 2,
+          "reference_words": 331,
+          "edits": 28,
+          "wer": 0.08459214501510574
+        },
+        "gigaspeech_cleaned": {
+          "S": 54,
+          "D": 20,
+          "I": 7,
+          "reference_words": 1318,
+          "edits": 81,
+          "wer": 0.061456752655538696
+        },
+        "urgent2024": {
+          "S": 2,
+          "D": 1,
+          "I": 1,
+          "reference_words": 81,
+          "edits": 4,
+          "wer": 0.04938271604938271
+        },
+        "voxpopuli_cleaned_aa": {
+          "S": 3,
+          "D": 0,
+          "I": 2,
+          "reference_words": 60,
+          "edits": 5,
+          "wer": 0.08333333333333333
+        },
+        "monsoon_en_in": {
+          "S": 1,
+          "D": 1,
+          "I": 3,
+          "reference_words": 194,
+          "edits": 5,
+          "wer": 0.02577319587628866
+        },
+        "librispeech_test_clean": {
+          "S": 1,
+          "D": 0,
+          "I": 0,
+          "reference_words": 115,
+          "edits": 1,
+          "wer": 0.008695652173913044
+        },
+        "librispeech_test_other": {
+          "S": 8,
+          "D": 2,
+          "I": 1,
+          "reference_words": 219,
+          "edits": 11,
+          "wer": 0.0502283105022831
+        }
+      }
+    },
+    "equal": {
+      "S": 147,
+      "D": 38,
+      "I": 24,
+      "reference_words": 5761,
+      "edits": 209,
+      "wer": 0.036278423884742235,
+      "corpus_wer": 0.036278423884742235,
+      "macro_wer": 0.048043311204022464,
+      "per_dataset": {
+        "spgispeech": {
+          "S": 58,
+          "D": 5,
+          "I": 9,
+          "reference_words": 3443,
+          "edits": 72,
+          "wer": 0.02091199535288992
+        },
+        "ami_cleaned": {
+          "S": 21,
+          "D": 7,
+          "I": 1,
+          "reference_words": 331,
+          "edits": 29,
+          "wer": 0.08761329305135952
+        },
+        "gigaspeech_cleaned": {
+          "S": 55,
+          "D": 21,
+          "I": 7,
+          "reference_words": 1318,
+          "edits": 83,
+          "wer": 0.0629742033383915
+        },
+        "urgent2024": {
+          "S": 2,
+          "D": 1,
+          "I": 1,
+          "reference_words": 81,
+          "edits": 4,
+          "wer": 0.04938271604938271
+        },
+        "voxpopuli_cleaned_aa": {
+          "S": 3,
+          "D": 0,
+          "I": 2,
+          "reference_words": 60,
+          "edits": 5,
+          "wer": 0.08333333333333333
+        },
+        "monsoon_en_in": {
+          "S": 1,
+          "D": 1,
+          "I": 3,
+          "reference_words": 194,
+          "edits": 5,
+          "wer": 0.02577319587628866
+        },
+        "librispeech_test_clean": {
+          "S": 1,
+          "D": 0,
+          "I": 0,
+          "reference_words": 115,
+          "edits": 1,
+          "wer": 0.008695652173913044
+        },
+        "librispeech_test_other": {
+          "S": 6,
+          "D": 3,
+          "I": 1,
+          "reference_words": 219,
+          "edits": 10,
+          "wer": 0.045662100456621
+        }
+      }
+    },
+    "best_single_expert": {
+      "S": 83,
+      "D": 22,
+      "I": 13,
+      "reference_words": 5761,
+      "edits": 118,
+      "wer": 0.02048255511195973,
+      "corpus_wer": 0.02048255511195973,
+      "macro_wer": 0.027643875731768023,
+      "per_dataset": {
+        "spgispeech": {
+          "S": 31,
+          "D": 4,
+          "I": 5,
+          "reference_words": 3443,
+          "edits": 40,
+          "wer": 0.011617775196049956
+        },
+        "ami_cleaned": {
+          "S": 14,
+          "D": 6,
+          "I": 1,
+          "reference_words": 331,
+          "edits": 21,
+          "wer": 0.0634441087613293
+        },
+        "gigaspeech_cleaned": {
+          "S": 27,
+          "D": 9,
+          "I": 5,
+          "reference_words": 1318,
+          "edits": 41,
+          "wer": 0.03110773899848255
+        },
+        "urgent2024": {
+          "S": 2,
+          "D": 1,
+          "I": 0,
+          "reference_words": 81,
+          "edits": 3,
+          "wer": 0.037037037037037035
+        },
+        "voxpopuli_cleaned_aa": {
+          "S": 1,
+          "D": 0,
+          "I": 0,
+          "reference_words": 60,
+          "edits": 1,
+          "wer": 0.016666666666666666
+        },
+        "monsoon_en_in": {
+          "S": 2,
+          "D": 1,
+          "I": 1,
+          "reference_words": 194,
+          "edits": 4,
+          "wer": 0.020618556701030927
+        },
+        "librispeech_test_clean": {
+          "S": 1,
+          "D": 0,
+          "I": 0,
+          "reference_words": 115,
+          "edits": 1,
+          "wer": 0.008695652173913044
+        },
+        "librispeech_test_other": {
+          "S": 5,
+          "D": 1,
+          "I": 1,
+          "reference_words": 219,
+          "edits": 7,
+          "wer": 0.0319634703196347
+        }
+      }
+    },
+    "best_of_16": {
+      "S": 82,
+      "D": 24,
+      "I": 11,
+      "reference_words": 5761,
+      "edits": 117,
+      "wer": 0.020308974136434645,
+      "corpus_wer": 0.020308974136434645,
+      "macro_wer": 0.0272662322272363,
+      "per_dataset": {
+        "spgispeech": {
+          "S": 31,
+          "D": 5,
+          "I": 4,
+          "reference_words": 3443,
+          "edits": 40,
+          "wer": 0.011617775196049956
+        },
+        "ami_cleaned": {
+          "S": 13,
+          "D": 7,
+          "I": 0,
+          "reference_words": 331,
+          "edits": 20,
+          "wer": 0.06042296072507553
+        },
+        "gigaspeech_cleaned": {
+          "S": 27,
+          "D": 9,
+          "I": 5,
+          "reference_words": 1318,
+          "edits": 41,
+          "wer": 0.03110773899848255
+        },
+        "urgent2024": {
+          "S": 2,
+          "D": 1,
+          "I": 0,
+          "reference_words": 81,
+          "edits": 3,
+          "wer": 0.037037037037037035
+        },
+        "voxpopuli_cleaned_aa": {
+          "S": 1,
+          "D": 0,
+          "I": 0,
+          "reference_words": 60,
+          "edits": 1,
+          "wer": 0.016666666666666666
+        },
+        "monsoon_en_in": {
+          "S": 2,
+          "D": 1,
+          "I": 1,
+          "reference_words": 194,
+          "edits": 4,
+          "wer": 0.020618556701030927
+        },
+        "librispeech_test_clean": {
+          "S": 1,
+          "D": 0,
+          "I": 0,
+          "reference_words": 115,
+          "edits": 1,
+          "wer": 0.008695652173913044
+        },
+        "librispeech_test_other": {
+          "S": 5,
+          "D": 1,
+          "I": 1,
+          "reference_words": 219,
+          "edits": 7,
+          "wer": 0.0319634703196347
+        }
+      }
+    }
+  }
+}

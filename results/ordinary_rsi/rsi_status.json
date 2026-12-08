@@ -1,0 +1,149 @@
+{
+  "status": "max_rounds",
+  "completed_rounds": 2,
+  "max_rounds": 2,
+  "accepted_checkpoints": {
+    "canary_qwen_2_5b": {
+      "adapter": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/routes/lambda07_1m_low_recovery_20261128/rounds/iteration_02/experts/canary_qwen_2_5b/candidates/train_02/model/checkpoints/step_000300/adapter.pt",
+      "audit_score": 0.044975336496324216,
+      "rover_audit_score": 0.03810591590410231,
+      "dev_predictions": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/routes/lambda07_1m_low/decode_cache/canary_qwen_2_5b/06545ec7a8f2fdc3bccf7c198bcbca3509a0d1657f69ac39129274bb6bdc4b39/predictions.jsonl.gz",
+      "dev_prediction_sha256": "2345c393b92695a034bbd8f15fc13e36917748a4597e8eb9ef15559f482024df",
+      "predictions": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/routes/lambda07_1m_low/decode_cache/canary_qwen_2_5b/06545ec7a8f2fdc3bccf7c198bcbca3509a0d1657f69ac39129274bb6bdc4b39/predictions.jsonl.gz",
+      "prediction_sha256": "2345c393b92695a034bbd8f15fc13e36917748a4597e8eb9ef15559f482024df",
+      "checkpoint": "iteration_02/canary_qwen_2_5b/train_02"
+    },
+    "hojo_asr_v1": {
+      "adapter": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/routes/lambda07_1m_low_recovery_20261128/rounds/iteration_02/experts/hojo_asr_v1/candidates/train_02/model/checkpoints/step_000001/adapter.pt",
+      "audit_score": 0.044416277971830946,
+      "rover_audit_score": 0.03794826757204714,
+      "dev_predictions": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/routes/lambda07_1m_low/decode_cache/hojo_asr_v1/226dc034019dcc0d844a3202b04c9fff47e4cc92a6bfb02c7db8f6d3cba569c7/predictions.jsonl.gz",
+      "dev_prediction_sha256": "767281765406dd77f90d9cc18ad3d92e92138cab3ea5c51fa6626ec4537cb534",
+      "predictions": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/routes/lambda07_1m_low/decode_cache/hojo_asr_v1/226dc034019dcc0d844a3202b04c9fff47e4cc92a6bfb02c7db8f6d3cba569c7/predictions.jsonl.gz",
+      "prediction_sha256": "767281765406dd77f90d9cc18ad3d92e92138cab3ea5c51fa6626ec4537cb534",
+      "checkpoint": "iteration_02/hojo_asr_v1/train_02"
+    },
+    "ark_asr_3b": {
+      "adapter": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/routes/lambda07_1m_low_recovery_20261128/rounds/iteration_01/experts/ark_asr_3b/candidates/train_02/model/checkpoints/step_000450/adapter.pt",
+      "audit_score": 0.04218765779629624,
+      "rover_audit_score": 0.03817126907374211,
+      "dev_predictions": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/routes/lambda07_1m_low/decode_cache/ark_asr_3b/2d53442c13c553fa1250f42b4def49681f5717f5f6088e50539816a4971f9015/predictions.jsonl.gz",
+      "dev_prediction_sha256": "43fb4e139fe39366071a44763758b269338afaeb9c8a43d7c2fcc35c24846abc",
+      "predictions": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/routes/lambda07_1m_low/decode_cache/ark_asr_3b/2d53442c13c553fa1250f42b4def49681f5717f5f6088e50539816a4971f9015/predictions.jsonl.gz",
+      "prediction_sha256": "43fb4e139fe39366071a44763758b269338afaeb9c8a43d7c2fcc35c24846abc",
+      "checkpoint": "iteration_01/ark_asr_3b/train_02"
+    },
+    "parakeet_tdt_0_6b_v2": {
+      "adapter": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/routes/lambda07_1m_low_recovery_20261128/rounds/iteration_01/experts/parakeet_tdt_0_6b_v2/candidates/train_02/model/checkpoints/step_000200/adapter.pt",
+      "audit_score": 0.047770831119232054,
+      "rover_audit_score": 0.03817653579702612,
+      "dev_predictions": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/routes/lambda07_1m_low/decode_cache/parakeet_tdt_0_6b_v2/883d60533a79e959dc2f2bcec973cee458211b19df6aa2406bc2af2dcc3a3157/predictions.jsonl.gz",
+      "dev_prediction_sha256": "9e5c37598387ccfddbd1c9dd8d31b82fc4568205d6ac3f3e0e7108bf9310bf25",
+      "predictions": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/routes/lambda07_1m_low/decode_cache/parakeet_tdt_0_6b_v2/883d60533a79e959dc2f2bcec973cee458211b19df6aa2406bc2af2dcc3a3157/predictions.jsonl.gz",
+      "prediction_sha256": "9e5c37598387ccfddbd1c9dd8d31b82fc4568205d6ac3f3e0e7108bf9310bf25",
+      "checkpoint": "iteration_01/parakeet_tdt_0_6b_v2/train_02"
+    },
+    "qwen3_asr_1_7b_hf": {
+      "adapter": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/routes/lambda07_1m_low_recovery_20261128/rounds/iteration_01/experts/qwen3_asr_1_7b_hf/candidates/train_02/model/checkpoints/step_000300/adapter.pt",
+      "audit_score": 0.038201822870902846,
+      "rover_audit_score": 0.0381254813206078,
+      "dev_predictions": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/routes/lambda07_1m_low/decode_cache/qwen3_asr_1_7b_hf/483de3f694ab2a689629a3fd34c0c3ef02593921b579b8f2da007c52fccc3ff9/predictions.jsonl.gz",
+      "dev_prediction_sha256": "3e2c27e135bfacdab1a39536299ecd8b7a64aca9741160e9cc27f6e4a8e1cc07",
+      "predictions": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/routes/lambda07_1m_low/decode_cache/qwen3_asr_1_7b_hf/483de3f694ab2a689629a3fd34c0c3ef02593921b579b8f2da007c52fccc3ff9/predictions.jsonl.gz",
+      "prediction_sha256": "3e2c27e135bfacdab1a39536299ecd8b7a64aca9741160e9cc27f6e4a8e1cc07",
+      "checkpoint": "iteration_01/qwen3_asr_1_7b_hf/train_02"
+    }
+  },
+  "selection": "per-expert audit_score (standalone Audit macro WER)",
+  "selection_metric": "macro_wer_9_datasets",
+  "selection_lambda": 0.7,
+  "trainable_experts": [
+    "canary_qwen_2_5b",
+    "hojo_asr_v1",
+    "ark_asr_3b",
+    "parakeet_tdt_0_6b_v2",
+    "qwen3_asr_1_7b_hf"
+  ],
+  "frozen_base_experts": [],
+  "selection_method": "q_mmr",
+  "selection_alpha": 1.0,
+  "final_rover_report": {
+    "items": 2000,
+    "edits": 1776,
+    "reference_words": 49760,
+    "corpus_wer": 0.03569131832797428,
+    "micro_wer": 0.03569131832797428,
+    "macro_wer_9_datasets": 0.03796848981449161,
+    "per_dataset": {
+      "earnings22_cleaned_aa_chunked": {
+        "edits": 607,
+        "reference_words": 10989,
+        "units": 4,
+        "items": 240,
+        "wer": 0.05523705523705524
+      },
+      "monsoon_en_in": {
+        "edits": 31,
+        "reference_words": 1181,
+        "units": 49,
+        "items": 49,
+        "wer": 0.026248941574936496
+      },
+      "voxpopuli_cleaned_aa": {
+        "edits": 16,
+        "reference_words": 444,
+        "units": 15,
+        "items": 15,
+        "wer": 0.036036036036036036
+      },
+      "librispeech_test_clean": {
+        "edits": 18,
+        "reference_words": 1190,
+        "units": 62,
+        "items": 62,
+        "wer": 0.015126050420168067
+      },
+      "librispeech_test_other": {
+        "edits": 22,
+        "reference_words": 1242,
+        "units": 70,
+        "items": 70,
+        "wer": 0.017713365539452495
+      },
+      "ami_cleaned": {
+        "edits": 129,
+        "reference_words": 2025,
+        "units": 173,
+        "items": 173,
+        "wer": 0.0637037037037037
+      },
+      "gigaspeech_cleaned": {
+        "edits": 565,
+        "reference_words": 9302,
+        "units": 436,
+        "items": 436,
+        "wer": 0.06073962588690604
+      },
+      "spgispeech": {
+        "edits": 365,
+        "reference_words": 22936,
+        "units": 932,
+        "items": 932,
+        "wer": 0.01591384722706662
+      },
+      "urgent2024": {
+        "edits": 23,
+        "reference_words": 451,
+        "units": 23,
+        "items": 23,
+        "wer": 0.050997782705099776
+      }
+    },
+    "dataset_count": 9,
+    "normalization": "frozen hf_open_asr EnglishTextNormalizer; kaldialign merge_compounds=True",
+    "earnings22": "concatenate by parent_id/chunk_index; count official parent GT once"
+  },
+  "protocol": "small Dev/Audit calibration and evaluation; target-domain overfitting allowed",
+  "dev_manifest_sha256": "ad2279a63a41a479ac69dda805485bb6c9c39e02201a866c7a375b2757ceb4da",
+  "audit_manifest_sha256": "ad2279a63a41a479ac69dda805485bb6c9c39e02201a866c7a375b2757ceb4da"
+}

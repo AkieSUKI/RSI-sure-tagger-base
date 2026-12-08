@@ -1,0 +1,148 @@
+"""Exercise the normal RSI runner with tiny manifests and synthetic expert outputs."""
+from contextlib import redirect_stdout
+import io
+import json
+import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+import rsi_metrics
+import run_openasr_rsi_v1 as runner
+
+
+class EpochRouteTest(unittest.TestCase):
+    def test_selected_lr_modes_can_send_epoch_one_checkpoint_to_audit(self):
+        low = {'train_02': 1e-6}
+        high = {'train_03': 3e-6}
+        for configured, cli, expected in (
+            (None, None, {**low, **high}),
+            ('low', None, low),
+            ('low', 'high', high),
+            ('high', 'both', {**low, **high}),
+        ):
+            with self.subTest(configured=configured, cli=cli):
+                self._run_mode(configured, cli, expected)
+
+    def test_legacy_first_only_applies_only_without_a_mode_on_small_runs(self):
+        legacy = dict(small_iteration=True, small_iteration_parameter_policy='first_only')
+        for overrides, levels in (({}, ['low']), ({'train_lr_mode': 'both'}, ['low', 'high']),
+                                  ({'small_iteration': False}, ['low', 'high'])):
+            with self.subTest(overrides=overrides):
+                selected = runner.active_parameters({**legacy, **overrides})
+                self.assertEqual([(level, epochs) for _, level, epochs in selected],
+                                 [(level, 2) for level in levels])
+        with self.assertRaises(ValueError):
+            runner.active_parameters({'train_lr_mode': 'medium'})
+
+    def _run_mode(self, configured, cli, expected):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            iteration = root / 'rounds/iteration_01'
+            expert = runner.EXPERTS[0]
+            config = dict(run_root=tmp, selection_lambda=1.0, max_rounds=1,
+                          trainable_experts=[expert], train_batch_size=1, train_grad_accum=1,
+                          train_checkpoint_interval=50)
+            if configured is not None:
+                config['train_lr_mode'] = configured
+            for key in ('train_candidates', 'train_assignments', 'dev_manifest', 'audit_manifest',
+                        'dev_assignments', 'audit_assignments', 'test_metadata', 'cluster_contract',
+                        'medoids', 'candidate_receipt'):
+                config[key] = str(root/key)
+                (root/key).touch()
+            template = ['train', '--manifest', '{manifest}', '--output', '{output}',
+                        '--steps', '{steps}', '--lr', '{lr}']
+            config['experts'] = {e: dict(model=config['medoids'], decode=['fake'], train=template)
+                                 for e in runner.EXPERTS}
+            config['experts'][expert]['model'] = config['cluster_contract']
+            metadata = []
+            for split in ('dev', 'audit'):
+                rows = [dict(sample_id=f'{split}_{i}', dataset=name, reference='right',
+                             parent_id=f'{split}_{i}', chunk_index=0)
+                        for i, name in enumerate(rsi_metrics.DATASETS)]
+                runner.write_rows(config[split + '_manifest'], rows)
+                runner.write_rows(config[split + '_assignments'], [
+                    dict(sample_id=r['sample_id'], cluster=0, distances=[0] * 12) for r in rows])
+                metadata.extend(rows)
+            runner.write_rows(config['test_metadata'], metadata)
+            labels = iteration/'train_rsi.jsonl'
+            runner.write_rows(labels, [{'sample_id': 'train0'}, {'sample_id': 'train1'}])
+            for name in ('train.jsonl', 'selection_contract.json',
+                         'candidate_quality.jsonl.gz', 'train_selection.jsonl.gz'):
+                runner.write_rows(iteration/'selection'/name, [])
+
+            calls, train_calls = [], []
+            def worker(argv, **kwargs):
+                self.assertEqual(argv[0], 'train')
+                opts = dict(zip(argv[1::2], argv[2::2]))
+                self.assertEqual(Path(opts['--manifest']), labels)
+                path = Path(opts['--output'])
+                path.mkdir()
+                step = int(opts['--stop-step'])
+                name = path.parents[2].name
+                lr = float(opts['--lr'])
+                train_calls.append((name, int(opts['--epochs']), int(opts['--steps']), lr, step))
+                for name in ('adapter.pt', 'optimizer.pt', 'scheduler.pt', 'rng_state.pt'):
+                    (path/name).write_text(str(step))
+                runner.write_json(path/'summary.json', dict(history=[
+                    dict(step=i, learning_rate=lr) for i in range(1, step + 1)]))
+                runner.write_json(path/'checkpoint_meta.json', dict(
+                    files={p.name: runner.digest(p) for p in path.iterdir()},
+                    contract_sha256=opts['--contract-sha256'], optimizer_step=step,
+                    lr_scale=float(opts['--lr-scale'])))
+
+            def decode(config, current_expert, manifest, adapter, cache, model_hash, device=0):
+                split = Path(manifest).name
+                if adapter:
+                    directory = Path(adapter).parent
+                    step = int(directory.name.split('_')[-1])
+                    parameter_id = directory.parents[2].name
+                    calls.append((parameter_id, split, step))
+                    output = directory/f'{split}.jsonl'
+                else:
+                    output = root/'base'/current_expert/f'{split}.jsonl'
+                    step = None
+                runner.write_rows(output, [dict(sample_id=row['sample_id'], status='ok',
+                                                prediction='right' if step == 2 else 'wrong')
+                                           for row in runner.read_rows(manifest)])
+                return output
+
+            def decode_bases(config, manifest, adapters, cache, models):
+                return {e: decode(config, e, manifest, None, cache, models[e]) for e in runner.EXPERTS}
+
+            # Isolate external datasets/models. Exercise real scoring, the segment controller,
+            # trial selection, accepted checkpoints, and the persisted round/Audit receipts.
+            align = lambda reference, hypothesis: (int(reference != hypothesis), 1)
+            config_path = root/'config.json'
+            config_path.write_text(json.dumps(config))
+            argv = ['run_openasr_rsi_v1', '--config', str(config_path)]
+            if cli is not None:
+                argv.extend(['--lr-mode', cli])
+            with patch.object(sys, 'argv', argv), redirect_stdout(io.StringIO()), \
+                 patch.object(runner, 'validate_config'), patch.object(runner.subprocess, 'run', side_effect=worker), \
+                 patch.dict('os.environ', {'RSI_EXECUTION_MODE': 'local'}), \
+                 patch.object(runner, 'cached_decode', decode), patch.object(runner, 'cached_decode_experts', decode_bases), \
+                 patch.object(rsi_metrics, 'official_aligner', return_value=align):
+                runner.main()
+
+            status = json.loads((root/'final_report.json').read_text())
+            candidates = json.loads((iteration/'iteration_receipt.json').read_text())['candidates']
+            self.assertCountEqual([r['parameter_id'] for r in candidates], expected)
+            self.assertCountEqual(train_calls, [
+                (param, 2, 4, lr, step) for param, lr in expected.items() for step in (1, 2, 4)])
+            for candidate in candidates:
+                param = candidate['parameter_id']
+                self.assertEqual([(split, step) for name, split, step in calls if name == param],
+                                 [('dev_manifest', 1), ('dev_manifest', 2), ('dev_manifest', 4),
+                                  ('audit_manifest', 2)])
+                self.assertEqual((candidate['epochs'], candidate['steps'], candidate['best_step']), (2, 4, 2))
+                checkpoint = Path(candidate['adapter']).parent
+                self.assertEqual(checkpoint.name, 'step_000002')
+                self.assertEqual((checkpoint.parent/'last').resolve().name, 'step_000004')
+            self.assertEqual(Path(status['accepted_checkpoints'][expert]['adapter']).parent.name,
+                             'step_000002')
+
+
+if __name__ == '__main__':
+    unittest.main()
