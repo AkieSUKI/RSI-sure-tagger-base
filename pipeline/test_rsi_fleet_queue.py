@@ -28,6 +28,8 @@ class FleetTests(unittest.TestCase):
         self.client.signal_shutdown()
         for worker in self.workers:
             worker.result(timeout=10)
+        if hasattr(self, 'server_task'):
+            self.server_task.result(timeout=5)
 
     def background(self, fn, *args, **kwargs):
         result = Future()
@@ -62,6 +64,83 @@ class FleetTests(unittest.TestCase):
     def record(self, name, **kwargs):
         code = f"with open({str(self.root / 'executed')!r}, 'a') as f: print({name!r}, file=f)"
         return self.submit(name, code, **kwargs)
+
+    def start_http(self):
+        with patch.dict(os.environ, MASTER_ADDR='127.0.0.1'):
+            server = fleet.FleetHTTPServer(self.root)
+        def serve():
+            with server:
+                server.serve_forever(poll_interval=.02)
+        self.server_task = self.background(serve)
+        self.request = fleet._http_transport(self.root)
+
+    def claim(self, worker, gpu='n0_g0'):
+        return self.request('/claim', dict(worker_id=worker, gpu_key=gpu))['job']
+
+    def test_http_concurrent_claims(self):
+        self.start_http()
+        names = [f'http{i}' for i in range(20)]
+        for i in range(8):
+            self.worker(i)
+        jobs = [self.record(name) for name in names]
+        for job in jobs:
+            job.result(15)
+        self.assertEqual(self.request('/stats'), dict(pending=0, claimed=0, done=20, failed=0, workers=8))
+        self.stop_workers()
+        self.assertCountEqual((self.root / 'executed').read_text().splitlines(), names)
+        self.assertFalse((self.root / '.sequence').exists())
+
+    def test_http_gpu_capacity_and_exclusivity(self):
+        self.start_http()
+        def submit(jid, priority):
+            self.request('/submit', dict(job_id=jid, priority=priority))
+        def finish(jid, worker):
+            self.request('/finish', dict(job_id=jid, worker_id=worker, returncode=0))
+
+        for jid in ['d1', 'd2', 'd3']:
+            submit(jid, 10)
+        self.assertEqual(self.claim('w1')['job_id'], 'd1')
+        self.assertEqual(self.claim('w2')['job_id'], 'd2')
+        self.assertIsNone(self.claim('w3'))  # third decode cannot start
+        submit('train', 0)
+        finish('d1', 'w1')
+        self.assertEqual(self.claim('w3')['job_id'], 'd3')  # train still cannot start
+        finish('d2', 'w2')
+        self.assertIsNone(self.claim('w2'))
+        finish('d3', 'w3')
+        submit('d4', 10)
+        self.assertEqual(self.claim('w2')['job_id'], 'train')
+        self.assertIsNone(self.claim('w1'))  # train blocks decode on its GPU only
+        self.assertEqual(self.claim('w4', 'n1_g0')['job_id'], 'd4')
+        submit('d5', 10)
+        finish('train', 'w2')
+        self.assertEqual(self.claim('w1')['job_id'], 'd5')
+
+    def test_http_stale_heartbeat(self):
+        self.start_http()
+        job = self.record('lost', stale_worker_sec=.2)
+        deadline = time.monotonic() + 5
+        while self.claim('gone') is None:
+            self.assertLess(time.monotonic(), deadline)
+            time.sleep(.005)
+        self.request('/heartbeat', dict(job_id='lost', worker_id='gone'))
+        with self.assertRaisesRegex(RuntimeError, 'lost: stale worker heartbeat .*gone'):
+            job.result(5)
+        self.assertEqual(self.request('/status/lost')['state'], 'claimed')
+
+    def test_http_clean_shutdown(self):
+        self.start_http()
+        worker = self.worker(0)
+        self.client.signal_shutdown()
+        self.assertTrue((self.root / 'shutdown.flag').is_file())
+        self.assertIsNone(worker.result(5))
+        self.assertIsNone(self.server_task.result(5))
+
+    def test_http_flag_shutdown(self):
+        self.start_http()
+        (self.root / 'shutdown.flag').touch()
+        self.assertIsNone(self.server_task.result(5))
+        self.client.signal_shutdown()  # Server is unreachable, but signaling is idempotent.
 
     def test_priority(self):
         decode = self.record('decode')

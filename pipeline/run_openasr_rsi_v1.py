@@ -1017,6 +1017,11 @@ def _run_locked(config, run_root):
         labels = iteration/'train_rsi.jsonl'
         if not (selection/'selection_contract.json').exists():
             method = config.get('selection_method', 'quality_top' if float(config['selection_lambda']) == 1.0 else 'q_mmr')
+            select_env = os.environ.copy()
+            cpu_runtime = REPO_ROOT / 'runtime' / 'rsi_cpu_py311'
+            if cpu_runtime.is_dir():
+                select_env['PYTHONPATH'] = os.pathsep.join(filter(None, (
+                    str(cpu_runtime), select_env.get('PYTHONPATH'))))
             subprocess.run([sys.executable, str(PIPELINE/'select_rsi_train.py'), '--candidates', str(merged),
                 '--reliability', str(iteration/'rover_policy.json'), '--output-dir', str(selection),
                 '--method', method, '--lambda', str(config['selection_lambda']), '--per-cluster', '300',
@@ -1026,7 +1031,7 @@ def _run_locked(config, run_root):
                 '--batch-size', str(config.get('selection_batch_size', 256)),
                 '--compress-audit',
                 *(['--work-dir', config['selection_work_dir']] if config.get('selection_work_dir') else []),
-                *(['--target-embeddings', config['target_embeddings']] if method == 'hybrid_mmr' and float(config.get('selection_alpha', 1.0)) < 1 else [])], check=True)
+                *(['--target-embeddings', config['target_embeddings']] if method == 'hybrid_mmr' and float(config.get('selection_alpha', 1.0)) < 1 else [])], env=select_env, check=True)
         if not labels.exists():
             subprocess.run([sys.executable, str(PIPELINE/'finalize_rsi_train_labels.py'), '--selection', str(selection/'train.jsonl'),
                 '--reliability', str(iteration/'rover_policy.json'), '--output', str(labels)], check=True)

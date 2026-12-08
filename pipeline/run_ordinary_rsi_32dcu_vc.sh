@@ -3,14 +3,13 @@ set -euo pipefail
 export PYTHONUNBUFFERED=1
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 export PYTHONPATH="$PWD/pipeline${PYTHONPATH:+:$PYTHONPATH}"
-if [[ -d "$PWD/runtime/rsi_cpu_py311" ]]; then
-  export PYTHONPATH="$PWD/runtime/rsi_cpu_py311${PYTHONPATH:+:$PYTHONPATH}"
-fi
 export OPENBLAS_NUM_THREADS=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 CONFIG=${CONFIG:-pipeline/configs/ordinary_rsi_dev74k_fulltest_32dcu.json}
 RUN_ROOT=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["run_root"])' "$CONFIG")
 [[ $RUN_ROOT == /* && $RUN_ROOT != / ]] || { echo 'Expected absolute run_root' >&2; exit 2; }
 GPUS_PER_NODE=${GPUS_PER_NODE:-4}
+WORKERS_PER_GPU=${WORKERS_PER_GPU:-2}
+[[ $WORKERS_PER_GPU =~ ^[1-9][0-9]*$ ]] || { echo 'Invalid workers per GPU' >&2; exit 2; }
 host=$(hostname -s)
 NODE_RANK=${NODE_RANK:-${RANK:-}}
 if [[ -z $NODE_RANK ]]; then
@@ -54,6 +53,14 @@ if [[ $NODE_RANK == 0 ]]; then
   mkdir "$QUEUE_DIR"  # Refuse to reuse a previous attempt.
   owns_lock=1
   python3 -B -c 'from rsi_metrics import official_aligner; assert official_aligner()("one cat", "one dog") == (1, 2); print("Official OpenASR scorer ready", flush=True)'
+  python3 -B pipeline/fleet_queue.py server --queue-dir "$QUEUE_DIR" &
+  server_pid=$!
+  pids+=("$server_pid")
+  deadline=$((SECONDS + 15))
+  until [[ -s $QUEUE_DIR/queue_url.txt ]]; do
+    kill -0 "$server_pid" && (( SECONDS < deadline )) || { echo 'Fleet server failed to start' >&2; exit 1; }
+    sleep 0.1
+  done
   printf '%s\n' "$attempt" > "$QUEUE_DIR/ready.tmp"
   mv "$QUEUE_DIR/ready.tmp" "$QUEUE_DIR/ready.flag"
 else
@@ -64,8 +71,10 @@ else
   done
 fi
 for ((g=0; g<GPUS_PER_NODE; g++)); do
-  python3 -B pipeline/fleet_queue.py worker --queue-dir "$QUEUE_DIR" --worker-id "n${NODE_RANK}_g${g}" --gpu-device "$g" &
-  pids+=("$!")
+  for ((s=0; s<WORKERS_PER_GPU; s++)); do
+    python3 -B pipeline/fleet_queue.py worker --queue-dir "$QUEUE_DIR" --worker-id "n${NODE_RANK}_g${g}_s${s}" --gpu-device "$g" --gpu-key "n${NODE_RANK}_g${g}" &
+    pids+=("$!")
+  done
 done
 python3 -B pipeline/fleet_queue.py monitor --output-jsonl "$RUN_ROOT/gpu_monitor/node_${NODE_RANK}.jsonl" \
   --summary-json "$RUN_ROOT/gpu_monitor/node_${NODE_RANK}_summary.json" --interval-sec 30 \

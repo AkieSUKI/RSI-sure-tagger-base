@@ -1,18 +1,24 @@
-"""Trusted shared-filesystem queue. Use a fresh queue and unique job IDs per run.
+"""Trusted fleet queue (HTTP, or filesystem fallback). Use a fresh queue and unique job IDs per run.
 
-All nodes need the same shared paths, POSIX rename and advisory flock support.
+All nodes need shared paths. The filesystem fallback also needs rename and flock.
+HTTP is for a trusted cluster network; the shared directory grants command submission.
 A worker lost mid-command leaves a claim for manual inspection, not automatic retry.
 """
 import argparse
 import fcntl
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
 from pathlib import Path
 import re
+import secrets
 import shutil
+import socket
 import subprocess
 import tempfile
+import threading
 import time
+from urllib.request import build_opener, ProxyHandler, Request
 from urllib.parse import quote, unquote
 
 
@@ -56,6 +62,150 @@ def _tail(path):
         return str(exc)
 
 
+class _FleetHandler(BaseHTTPRequestHandler):
+    def log_message(self, *args):
+        pass  # Idle workers poll frequently.
+
+    def handle_request(self):
+        if not secrets.compare_digest(self.headers.get('Authorization', ''), self.server.auth):
+            self.send_error(403)
+            return
+        try:
+            data = json.loads(self.rfile.read(int(self.headers['Content-Length']))) if self.command == 'POST' else {}
+            with self.server.lock:
+                result = self.server.dispatch(self.command, self.path, data)
+            body = json.dumps(result).encode()
+        except (KeyError, TypeError, ValueError) as exc:
+            self.send_error(400, str(exc))
+            return
+        self.send_response(200)
+        self.send_header('Content-Type', 'application/json')
+        self.send_header('Content-Length', str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    do_GET = do_POST = handle_request
+
+
+class FleetHTTPServer(ThreadingHTTPServer):
+    request_queue_size = 128
+
+    def __init__(self, queue_dir):
+        self.root = Path(queue_dir)
+        self.root.mkdir(parents=True, exist_ok=True)
+        self.lock = threading.Lock()
+        self.pending = {}
+        self.next_seq = 0
+        self.active = {}
+        self.claimed = {}
+        self.done = {}
+        self.failed = {}
+        self.heartbeats = {}
+        self.stopping = False
+        self.auth = 'Bearer ' + secrets.token_urlsafe(32)
+        try:
+            host = os.environ.get('MASTER_ADDR') or socket.gethostbyname(socket.gethostname())
+        except OSError:
+            host = '127.0.0.1'
+        super().__init__(('0.0.0.0', 0), _FleetHandler)
+        try:
+            _atomic(self.root / 'queue_auth.json', self.auth)
+            with tempfile.NamedTemporaryFile(dir=self.root, mode='w', delete=False) as tmp:
+                tmp.write(f'http://{host}:{self.server_port}\n')
+            os.replace(tmp.name, self.root / 'queue_url.txt')
+        except BaseException:
+            self.server_close()
+            raise
+
+    def service_actions(self):
+        # serve_forever calls this between polls; shutdown must run on another thread.
+        if (self.root / 'shutdown.flag').exists():
+            with self.lock:
+                self.stopping = True
+            threading.Thread(target=self.shutdown).start()
+
+    def dispatch(self, method, path, data):
+        # Called under lock. Never requeue a stale claim: its process may still run.
+        if method == 'GET' and path.startswith('/status/'):
+            jid = unquote(path[len('/status/'):])
+            for state, results in [('done', self.done), ('failed', self.failed)]:
+                if jid in results:
+                    return dict(state=state, result=results[jid])
+            if jid in self.claimed:
+                worker = self.claimed[jid]['worker_id']
+                return dict(state='claimed', worker_id=worker,
+                            age=time.monotonic() - self.heartbeats[worker])
+            if jid in self.pending:
+                return dict(state='pending')
+            raise KeyError(jid)
+        if method == 'GET' and path == '/stats':
+            return dict(pending=len(self.pending), claimed=len(self.claimed), done=len(self.done),
+                        failed=len(self.failed), workers=len(self.heartbeats))
+        if method != 'POST':
+            raise ValueError('unknown endpoint')
+        if path == '/shutdown':
+            _atomic(self.root / 'shutdown.flag', True)
+            self.stopping = True
+            return {}
+        if path == '/submit':
+            jid = data['job_id']
+            if self.stopping or any(jid in jobs for jobs in (self.pending, self.claimed, self.done, self.failed)):
+                raise ValueError('queue stopped or duplicate job ID')
+            data['seq'] = self.next_seq
+            self.next_seq += 1
+            data['exclusive'] = data['priority'] == 0
+            self.pending[jid] = data
+            return {}
+        worker = data['worker_id']
+        if path == '/claim':
+            gpu = data['gpu_key']
+            active = self.active.get(gpu, ())
+            self.heartbeats[worker] = time.monotonic()
+            job = None
+            if (not self.stopping and len(active) < 2 and not any(self.claimed[j]['exclusive'] for j in active)
+                    and not any(c['worker_id'] == worker for c in self.claimed.values())):
+                eligible = (j for j in self.pending.values() if not active or not j['exclusive'])
+                job = min(eligible, key=lambda j: (j['priority'], j['seq']), default=None)
+                if job:
+                    jid = job['job_id']
+                    del self.pending[jid]
+                    self.claimed[jid] = dict(worker_id=worker, gpu_key=gpu, exclusive=job['exclusive'])
+                    self.active.setdefault(gpu, []).append(jid)
+            return dict(job=job, shutdown=self.stopping)
+        jid = data['job_id']
+        if self.claimed[jid]['worker_id'] != worker:
+            raise ValueError('not the claim owner')
+        if path == '/heartbeat':
+            self.heartbeats[worker] = time.monotonic()
+        elif path == '/finish':
+            results = self.failed if data['returncode'] else self.done
+            results[jid] = data
+            gpu = self.claimed[jid]['gpu_key']
+            self.active[gpu].remove(jid)
+            if not self.active[gpu]:
+                del self.active[gpu]
+            del self.claimed[jid]
+        else:
+            raise ValueError('unknown endpoint')
+        return {}
+
+
+def _http_transport(root):
+    try:
+        url = (root / 'queue_url.txt').read_text().strip()
+    except FileNotFoundError:
+        return None
+    auth = json.loads((root / 'queue_auth.json').read_text())
+    opener = build_opener(ProxyHandler({}))
+
+    def request(path, payload=None):
+        body = None if payload is None else json.dumps(payload).encode()
+        req = Request(url + path, body, headers={'Authorization': auth, 'Content-Type': 'application/json'})
+        with opener.open(req, timeout=15) as response:
+            return json.load(response)
+    return request
+
+
 class FleetClient:
     def __init__(self, queue_dir):
         self.queue_dir = _queue(queue_dir)
@@ -71,6 +221,21 @@ class FleetClient:
                        log_path=os.path.abspath(log_path), append_log=append_log,
                        env={k: v for k, v in env.items() if k not in
                             ('HIP_VISIBLE_DEVICES', 'CUDA_VISIBLE_DEVICES')})
+        request = _http_transport(root)
+        if request:
+            request('/submit', dict(payload, priority=priority))
+            while not (root / 'shutdown.flag').exists():
+                status = request('/status/' + quote(job_id, safe=''))
+                if status['state'] == 'done':
+                    return status['result']
+                if status['state'] == 'failed':
+                    result = status['result']
+                    raise RuntimeError(f"{job_id}: returncode={result['returncode']} "
+                                       f"{result.get('error', '')}\n{_tail(payload['log_path'])}")
+                if status['state'] == 'claimed' and status['age'] > stale_worker_sec:
+                    raise RuntimeError(f"{job_id}: stale worker heartbeat ({status['worker_id']})")
+                time.sleep(poll_interval)
+            raise RuntimeError(f'{job_id}: fleet shutdown while waiting')
         seq = _sequence(root)
         _atomic(root / 'pending' / f'{priority:02d}_{seq:08d}_{quote(job_id, safe="")}.json', payload)
         done = root / 'done' / f'{job_id}.json'
@@ -106,7 +271,15 @@ class FleetClient:
             time.sleep(poll_interval)
 
     def signal_shutdown(self):
-        _atomic(self.queue_dir / 'shutdown.flag', True)
+        flag = self.queue_dir / 'shutdown.flag'
+        try:
+            request = _http_transport(self.queue_dir)
+            if request:
+                request('/shutdown', {})
+        except (OSError, ValueError):
+            pass  # Already stopped or unreachable; the shared flag still signals peers.
+        finally:
+            _atomic(flag, True)
 
 
 def _heartbeat(root, worker_id, job_id=None):
@@ -119,6 +292,13 @@ def _execute(root, claim, worker_id, gpu_device):
     _heartbeat(root, worker_id, job['job_id'])
     job['worker_id'] = worker_id
     _atomic(claim, job)
+    result = _run_job(job, worker_id, gpu_device, lambda: _heartbeat(root, worker_id, job['job_id']))
+    rc = result['returncode']
+    _atomic(root / ('failed' if rc else 'done') / (job['job_id'] + '.json'), result)
+    claim.unlink()
+
+
+def _run_job(job, worker_id, gpu_device, heartbeat):
     env = {**os.environ, **job['env'], 'HIP_VISIBLE_DEVICES': str(gpu_device),
            'PYTHONUNBUFFERED': '1'}
     env.pop('CUDA_VISIBLE_DEVICES', None)
@@ -134,17 +314,35 @@ def _execute(root, claim, worker_id, gpu_device):
                         rc = proc.wait(timeout=_HEARTBEAT_SEC)
                         break
                     except subprocess.TimeoutExpired:
-                        _heartbeat(root, worker_id, job['job_id'])
+                        heartbeat()
     except (OSError, ValueError) as exc:
         rc = 127
         result['error'] = str(exc)
     result['returncode'] = rc
-    _atomic(root / ('failed' if rc else 'done') / (job['job_id'] + '.json'), result)
-    claim.unlink()
+    return result
 
 
-def run_worker_loop(queue_dir, worker_id, gpu_device, poll_interval=0.5):
+def run_worker_loop(queue_dir, worker_id, gpu_device, poll_interval=0.5, gpu_key=None):
     root = _queue(queue_dir)
+    request = _http_transport(root)
+    if request:
+        identity = dict(worker_id=worker_id, gpu_key=gpu_key or f'{socket.gethostname()}:{gpu_device}')
+        while not (root / 'shutdown.flag').exists():
+            try:
+                claim = request('/claim', identity)
+                if claim['shutdown']:
+                    break
+                job = claim['job']
+                if job is None:
+                    time.sleep(poll_interval)
+                    continue
+                owner = dict(worker_id=worker_id, job_id=job['job_id'])
+                result = _run_job(job, worker_id, gpu_device, lambda: request('/heartbeat', owner))
+                request('/finish', result)
+            except OSError:
+                if not (root / 'shutdown.flag').exists():
+                    raise
+        return
     (root / 'heartbeats').mkdir(exist_ok=True)
     next_beat = 0
     while True:
@@ -248,6 +446,8 @@ def main():
     worker.add_argument('--worker-id', required=True)
     worker.add_argument('--gpu-device', required=True)
     worker.add_argument('--poll-interval', type=float, default=0.5)
+    worker.add_argument('--gpu-key')
+    subs.add_parser('server').add_argument('--queue-dir', required=True)
     monitor = subs.add_parser('monitor')
     monitor.add_argument('--output-jsonl', required=True)
     monitor.add_argument('--summary-json', required=True)
@@ -260,6 +460,9 @@ def main():
     action = args.pop('action')
     if action == 'worker':
         run_worker_loop(**args)
+    elif action == 'server':
+        with FleetHTTPServer(**args) as server:
+            server.serve_forever()
     elif action == 'monitor':
         run_gpu_monitor(**args)
     else:
