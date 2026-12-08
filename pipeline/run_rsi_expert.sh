@@ -14,7 +14,7 @@ case "$expert" in
 esac
 site="$TAO/runtime/$runtime/lib/python3.11/site-packages"
 export RSI_RUNTIME_SITE="$site"
-export PYTHONPATH="$ROOT/pipeline:$ROOT/../dataset/test/rover_v1/code/vendor_py${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH="$ROOT/../dataset/test/rover_v1/code/vendor_py${PYTHONPATH:+:$PYTHONPATH}"
 # Decode is dispatched to the length-bucketed v2 worker.  Keeping the action
 # switch in this wrapper preserves the coordinator's single command contract,
 # while train and smoke continue to use the worker that owns their training
@@ -31,12 +31,33 @@ for ((index = 0; index < ${#args[@]}; index++)); do
     break
   fi
 done
+worker="$ROOT/pipeline/rsi_expert_worker.py"
 if [[ "$action" == "decode" ]]; then
-  export PYTHONPATH="$ROOT/experiments/decode_v2:$PYTHONPATH"
-  exec python3 -u -c 'import os,sys,site,runpy; p=os.environ["RSI_RUNTIME_SITE"]; site.addsitedir(p); sys.path.insert(0,p); sys.argv=sys.argv[1:]; runpy.run_path(sys.argv[0],run_name="__main__")' \
-    "$ROOT/experiments/decode_v2/rsi_expert_worker_batched.py" --expert "$expert" "$@"
+  worker="$ROOT/experiments/decode_v2/rsi_expert_worker_batched.py"
 fi
-# site.addsitedir also loads Canary's parakeet_base.pth. Accelerator torch is
-# inherited from the verified DCU image; the matching model package tree is
-# put first, as in the successful five-lane inference jobs.
-exec python3 -u -c 'import os,sys,site,runpy; p=os.environ["RSI_RUNTIME_SITE"]; site.addsitedir(p); sys.path.insert(0,p); sys.argv=sys.argv[1:]; runpy.run_path(sys.argv[0],run_name="__main__")' "$ROOT/pipeline/rsi_expert_worker.py" --expert "$expert" "$@"
+# Hojo's runtime omits librosa. Search the shared audio SDK after both
+# Hojo's own packages and the image, so its installed dependencies win.
+audio_fallback=""
+if [[ "$runtime" == hojo ]]; then
+  audio_fallback="$TAO/runtime/parakeet/lib/python3.11/site-packages"
+fi
+exec python3 -u -c '
+import os
+import runpy
+import site
+import sys
+
+pipeline, audio_fallback = sys.argv[1:3]
+sys.argv = sys.argv[3:]
+runtime = os.environ["RSI_RUNTIME_SITE"]
+# The coordinator may already have put pipeline (or a mount alias) on
+# PYTHONPATH. Move it behind the runtime, its .pth entries and the image.
+sys.path[:] = [p for p in sys.path if os.path.realpath(p) != os.path.realpath(pipeline)]
+site.addsitedir(runtime)
+sys.path.remove(runtime)
+sys.path.insert(0, runtime)
+if audio_fallback:
+    sys.path.append(audio_fallback)
+sys.path.append(pipeline)
+runpy.run_path(sys.argv[0], run_name="__main__")
+' "$ROOT/pipeline" "$audio_fallback" "$worker" --expert "$expert" "$@"

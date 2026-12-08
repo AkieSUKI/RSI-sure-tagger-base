@@ -16,7 +16,10 @@ from typing import Any, Sequence
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 PIPELINE = ROOT / "pipeline"
-sys.path[:0] = [str(HERE), str(PIPELINE)]
+sys.path.insert(0, str(HERE))
+# Preserve expert runtime precedence for dependencies such as librosa.filters.
+if str(PIPELINE) not in sys.path:
+    sys.path.append(str(PIPELINE))
 
 from backends import ExpertDecoder
 from rsi_audio import read_wave
