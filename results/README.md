@@ -17,6 +17,7 @@
 3. **官方 Base 与五专家零样本基准（[`reference_base/`](./reference_base/)）**：
    - 过滤版 `74,617` Dev 与全量 `75,443` Test 上五专家及 Base ROVER 的官方 OpenASR 评测报告（`baseline_scores.json`、各专家 `audit_report.json`）及 `Qwen3-ASR-1.7B` 官方 `Qwen3ASRModel` 在 `74,617` Dev 上的 WER 分布与推理统计。
 4. **普通 RSI 有效结果（[`ordinary_rsi/`](./ordinary_rsi/)）**：
+   - [2026-12-08 普通 RSI 全量重跑记录](./ordinary_rsi/dev74k_fulltest_20261208.md)（74,617 条 Dev 选模，75,443 条 Test 评测，32 张 K100）。
    - 对应 `lambda07_1m_low_recovery_20261128`（12 声学簇均衡 + Q-MMR `λ=0.7` + 静态簇可靠度加权 ROVER，每轮 3,600 条，`Qwen3-ASR-1.7B` 训 `multi_modal_projector` `LR=1e-6`）：包含 `final_report.json`、`accepted_checkpoints.json`、`baseline_scores.json`、`audit_submission_history.jsonl`、`rsi_status.json`、`run_contract.json`。
    - *注：当前为 2,000 条 / 9 域子集结果（`Qwen3-ASR-1.7B` Macro `4.092% → 3.820%` [`-0.271 pp`]），待补跑 75,443 全量测试集推理。*
 5. **READ RSI 有效结果（[`read_rsi/`](./read_rsi/)）**：
