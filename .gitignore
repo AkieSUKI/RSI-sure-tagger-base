@@ -1,5 +1,5 @@
-runs/
-runtime/
+/runs/
+/runtime/
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -10,6 +10,7 @@ __pycache__/
 *.ckpt
 *.bin
 *.onnx
-*.lock
+*.jsonl.lock
+submit.lock
 .DS_Store
 *.tmp

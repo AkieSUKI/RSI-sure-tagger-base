@@ -1,6 +1,6 @@
 # RSI-sure-tagger-base
 
-围绕 **`Qwen3-ASR-1.7B`** 推进 OpenASR 刷榜的核心实验与代码仓库，统一维护 **两个监督微调 Baseline** 与 **多专家迭代自改进（RSI）** 的代码、当前有效结果与必要代码说明。
+围绕 **`Qwen3-ASR-1.7B`** 推进 OpenASR 刷榜的核心实验与代码仓库，统一维护 **上游结构化语音理解与声学标注工具链（`sure-tagger-upstream`）**、**两个真值监督微调 Baseline（`baselines`）** 以及 **多专家迭代自改进流水线（`pipeline` / `experiments` / `results`）** 的代码、有效实验结果与必要代码说明。
 
 ---
 
@@ -8,7 +8,13 @@
 
 ```text
 RSI-sure-tagger-base/
-├── baselines/                  # 两个监督微调 Baseline（代码 + 评测结果 + 逐条压缩预测分片）
+├── sure-tagger-upstream/       # 上游 SURE-Tagger 结构化语音标注、声学聚类、评测基准与合成数据工具链
+│   ├── README.md / README.zh-CN.md
+│   ├── sure-tagger-main/       # 多维半结构化语音标注核心工具包（基础声学/声场事件/说话人/语种/描述与交互 Demo）
+│   ├── clustering/             # 面向语音标注特征的无监督声学聚类与分布分析脚本
+│   ├── compare/                # Tag-Bench 真实录音 T1–T3 评测子集（650 条）及通用评测脚本、提示词与对比基准
+│   └── LayeredSpeech-500/      # Tag-Bench 合成语音子集（500 条，与 compare 共同构成 1,150 条 Tag-Bench）生成代码、真值清单与测试
+├── baselines/                  # 两个监督微调 Baseline（代码 + 评测结果 + 75,443 条逐句压缩预测分片）
 │   ├── README.md               # 两个 Baseline 设置与全量测试集（75,443 条）对比总览
 │   ├── upperbound/             # 全量测试集（75,443 条 / 9 域真 GT）同集拟合上限 Baseline
 │   └── full_train_baseline/    # 全量训练集（四域 9,465,602 条真 GT）监督微调 Baseline
@@ -24,12 +30,29 @@ RSI-sure-tagger-base/
 │   ├── ordinary_rsi/           # 普通 RSI（静态簇可靠度 ROVER + Q-MMR）有效结果
 │   └── read_rsi/               # READ RSI（动态奖励路由 + READ/SONAR）有效结果与实验报告
 ├── docs/                       # 必要的 RSI 脚本使用说明、正式四集合协议与数据/检查点规范
-└── .gitignore                  # 忽略 runs/ 大体积权重与原始数据清单、runtime/ 虚拟环境及字节码缓存
+└── .gitignore                  # 忽略 /runs/ 大体积权重与原始数据清单、/runtime/ 虚拟环境及字节码缓存
 ```
 
 > **大体积产物与历史归档说明**：
-> - `runs/` 下保留当前有效运行所需的原始大体积数据清单、软链依赖与模型 Checkpoint（已由 `.gitignore` 忽略，不入 Git 库）。
+> - `/runs/` 下保留当前有效运行所需的原始大体积数据清单、软链依赖与模型 Checkpoint（已由 `.gitignore` 忽略，不入 Git 库）。
 > - 早期过时的 `smoke` / `probe` / 小集探针结果、废弃脚本以及外部文献调研文档已安全迁出至仓库外备份目录 `/hpc_stor01/home/huifei.wang_sx/rsi_legacy_archive/`（详见该目录下 `ARCHIVE_MANIFEST.json`）。
+
+---
+
+## 上游工具链说明与 RSI 衔接机制（[`sure-tagger-upstream/`](./sure-tagger-upstream/)）
+
+[`sure-tagger-upstream/`](./sure-tagger-upstream/README.zh-CN.md) 是本项目的上游结构化语音理解与声学特征工程模块（SURE-Tagger），将原始语音转化为可查询、可聚类的显式声学与场景证据表征，并为下游 OpenASR RSI 迭代训练提供**零文本泄漏**的声学分簇与选样依据：
+
+1. **内部四大子模块**：
+   - [`sure-tagger-main/`](./sure-tagger-upstream/sure-tagger-main/README.md)：整合基础波形声学统计（时长、非语音/静音占比、削顶、幅值、SNR、DNSMOS）、声场与声音事件检测（FireRed AED）、说话人分离与重叠检测、语种识别及证据校验桥接层，输出有类型约束的半结构化 JSON 标签。
+   - [`clustering/`](./sure-tagger-upstream/clustering/README.md)：针对 SURE-Tagger 输出的结构化声学标签执行特征标准化、聚类划分与簇内声学属性诊断。
+   - [`compare/`](./sure-tagger-upstream/compare/)：Tag-Bench 真实录音 T1–T3 子集（650 条）评测套件、提示词与多模型打分脚本。
+   - [`LayeredSpeech-500/`](./sure-tagger-upstream/LayeredSpeech-500/)：可控多声学层合成语音评测子集（500 条，与 `compare/` 共同组成 1,150 条 Tag-Bench 基准），含场景配置、生成流水线、真值清单与测试。
+2. **与下游 OpenASR RSI 流水线的衔接闭环**：
+   - **第 1 步（纯声学标签复用与缺失特征补提）**：目标集与上游候选池先复用 SURE-Tagger 既有声学标注（[`pipeline/run_openasr_acoustic_cpu_stages.py`](./pipeline/run_openasr_acoustic_cpu_stages.py)），对缺失声学证据的候选波形通过 [`pipeline/extract_openasr_acoustic.py`](./pipeline/extract_openasr_acoustic.py) 调用上游专项声学模型补提特征（可通过 `--upstream ./sure-tagger-upstream` 指定本仓库内置的上游工具包，并配置本地模型权重路径；全过程严禁引入任何 ASR 假说、参考文本、GT 或 WER）。
+   - **第 2 步（冻结 `K=12` 声学簇契约）**：由 [`pipeline/build_openasr_reference.py`](./pipeline/build_openasr_reference.py) 将结构化声学标签向量化为 96 维纯声学特征并在目标域分布上拟合 `K=12` 个真实声学代表中心（Medoids），再把 9.47M–10.13M 训练候选池映射至同一冻结声学空间。
+   - **第 3 步（簇条件可靠度校准、Q-MMR 选样与多专家 RSI）**：下游普通 RSI（[`pipeline/run_openasr_rsi_v1.py`](./pipeline/run_openasr_rsi_v1.py)）与 READ RSI（[`experiments/rover_read_rsi/`](./experiments/rover_read_rsi/README.md)）利用过滤版 `74,617` Dev 集校准 `5 专家 × 12 声学簇` 可靠度或边际奖励路由器，按声学簇均衡执行 Q-MMR（`λ=0.7`）选样与伪标签融合，驱动目标模型 **`Qwen3-ASR-1.7B`** 低漂移迭代微调。
+3. **代码整理说明**：`sure-tagger-upstream/` 已统一规范了全部文件可执行权限位（修复 179 个非脚本文件的误标 `+x` 权限）、清理了 `LayeredSpeech-500/` 中无引用的字节级重复清单副本，并通过全部 5 套内置单元测试（共 457 项用例）。
 
 ---
 
@@ -45,6 +68,7 @@ RSI-sure-tagger-base/
 
 ## 快速导航
 
+- **上游 SURE-Tagger 工具链**：[`sure-tagger-upstream/README.zh-CN.md`](./sure-tagger-upstream/README.zh-CN.md) · [`sure-tagger-upstream/README.md`](./sure-tagger-upstream/README.md)
 - **两个 Baseline 代码与结果**：[`baselines/README.md`](./baselines/README.md)
 - **当前有效实验汇总大表**：[`results/Qwen3-ASR-1.7B_OpenASR四组实验汇总大表_20261208.md`](./results/Qwen3-ASR-1.7B_OpenASR四组实验汇总大表_20261208.md)
 - **RSI 主流水线与脚本手册**：[`pipeline/README.md`](./pipeline/README.md) · [`docs/RSI脚本使用文档.md`](./docs/RSI脚本使用文档.md)
