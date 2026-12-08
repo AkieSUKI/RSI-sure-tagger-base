@@ -1,0 +1,31 @@
+{
+  "optimizer_step": 225,
+  "contract_sha256": "67a126738412f171cf292d3efbac1c4baac6c01da6d1cb89f5862bdd4454335c",
+  "samples_seen": 3600,
+  "epoch": 1,
+  "lr_scale": 1.0,
+  "learning_rate": 5.880289257497775e-08,
+  "training": {
+    "contract_sha256": "67a126738412f171cf292d3efbac1c4baac6c01da6d1cb89f5862bdd4454335c",
+    "expert": "hojo_asr_v1",
+    "seed": 20261119,
+    "rows": 3600,
+    "ordered_rows_sha256": "23b8a96c52f1ef2f6ae1aee70496dd296655daaa83124886fa1bfc36590d5bd8",
+    "epochs": 2,
+    "total_steps": 450,
+    "batch_size": 4,
+    "grad_accum": 4,
+    "peak_lr": 1e-07,
+    "weight_decay": 0.0,
+    "warmup_steps": 23,
+    "scheduler": "cosine",
+    "min_lr_scale": 0.1
+  },
+  "files": {
+    "scheduler.pt": "c85d1685cc2fa2f69ff094004862395b2c985f2ae14b967a51bab2f8a665575b",
+    "adapter.pt": "a01fdb986058c19d54a7795e09df5765a57f08aec7addc92084b46d8d083838b",
+    "optimizer.pt": "e61c2952d553aa804487bd37958e71527283ced7161a5de071ab7c707233eade",
+    "rng_state.pt": "549b9148545fc9ede5dd8804756ac9979f9693707929ae9fb1ee4c6f4decf54c",
+    "summary.json": "692c70a63d2c38121f3f10d0997d406156ba775e5adf07820250b4a02701ce4a"
+  }
+}

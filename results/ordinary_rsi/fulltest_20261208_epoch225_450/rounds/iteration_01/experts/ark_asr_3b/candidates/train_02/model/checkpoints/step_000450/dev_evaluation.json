@@ -1,0 +1,10 @@
+{
+  "binding": {
+    "step": 450,
+    "contract_sha256": "c212d3d5497bb8f1cf2c1543eb405f9821dddcf67509286e3f4ea3ac850b13ff",
+    "adapter_sha256": "7534c16ebeccca016d2e80fcb6033b9b49f3ce2e1a7cc61f1042c5e3feb4341f"
+  },
+  "metrics_sha256": "d84960610b4963428a6fd8a518f355da74f1339687f2bcdd337b8fac2756afe2",
+  "dev_predictions": "/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/routes/ordinary_rsi_dev74k_fulltest_20261208_epoch225_450/decode_cache/ark_asr_3b/6556d55da88b4b86f91fe6f62a91024937fa6bd8d6d65352e0f9dc716d6da47e/predictions.jsonl.gz",
+  "dev_predictions_sha256": "fcaf61a3d423df8380b04af4286f1b8a5a306f6bb9851b804d99b96c1cfed101"
+}

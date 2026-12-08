@@ -1,0 +1,272 @@
+{
+  "version": "openasr-rsi-streaming-mmr-v4",
+  "method": "q_mmr",
+  "lambda": 0.7,
+  "alpha": 1.0,
+  "tau": 1.0,
+  "per_cluster": 300,
+  "k": 12,
+  "seed": 20261118,
+  "quality_formula": "A_valid * (0.5 * R_dev + 0.2 * D_cluster + 0.3 * C_rover)",
+  "r_dev_formula": "sum_e normalized_valid_vote_weight_e * effective_reliability_e",
+  "c_rover_formula": "0.5 * label_confidence + 0.5 * label_margin",
+  "routing_formula": "softmax(-(distance-min_distance)/tau)",
+  "normalization": {
+    "0": {
+      "method": "linear_5_95_quantile_clip_v1",
+      "lower_quantile": 0.05,
+      "upper_quantile": 0.95,
+      "q_low": 0.7482700992398814,
+      "q_high": 0.7745106628306363,
+      "constant_quality_utility": 0.0
+    },
+    "1": {
+      "method": "linear_5_95_quantile_clip_v1",
+      "lower_quantile": 0.05,
+      "upper_quantile": 0.95,
+      "q_low": 0.7379126985586165,
+      "q_high": 0.7886049622895803,
+      "constant_quality_utility": 0.0
+    },
+    "2": {
+      "method": "linear_5_95_quantile_clip_v1",
+      "lower_quantile": 0.05,
+      "upper_quantile": 0.95,
+      "q_low": 0.6519607980445459,
+      "q_high": 0.795221837099864,
+      "constant_quality_utility": 0.0
+    },
+    "3": {
+      "method": "linear_5_95_quantile_clip_v1",
+      "lower_quantile": 0.05,
+      "upper_quantile": 0.95,
+      "q_low": 0.7281190971309085,
+      "q_high": 0.7799205024341572,
+      "constant_quality_utility": 0.0
+    },
+    "4": {
+      "method": "linear_5_95_quantile_clip_v1",
+      "lower_quantile": 0.05,
+      "upper_quantile": 0.95,
+      "q_low": 0.7049203079196291,
+      "q_high": 0.7942058367935034,
+      "constant_quality_utility": 0.0
+    },
+    "5": {
+      "method": "linear_5_95_quantile_clip_v1",
+      "lower_quantile": 0.05,
+      "upper_quantile": 0.95,
+      "q_low": 0.7618513206383235,
+      "q_high": 0.8010889866784588,
+      "constant_quality_utility": 0.0
+    },
+    "6": {
+      "method": "linear_5_95_quantile_clip_v1",
+      "lower_quantile": 0.05,
+      "upper_quantile": 0.95,
+      "q_low": 0.752084241897201,
+      "q_high": 0.7829129289440628,
+      "constant_quality_utility": 0.0
+    },
+    "7": {
+      "method": "linear_5_95_quantile_clip_v1",
+      "lower_quantile": 0.05,
+      "upper_quantile": 0.95,
+      "q_low": 0.756989004370539,
+      "q_high": 0.785762541144079,
+      "constant_quality_utility": 0.0
+    },
+    "8": {
+      "method": "linear_5_95_quantile_clip_v1",
+      "lower_quantile": 0.05,
+      "upper_quantile": 0.95,
+      "q_low": 0.7418680901817407,
+      "q_high": 0.7907112972644501,
+      "constant_quality_utility": 0.0
+    },
+    "9": {
+      "method": "linear_5_95_quantile_clip_v1",
+      "lower_quantile": 0.05,
+      "upper_quantile": 0.95,
+      "q_low": 0.7430565729984326,
+      "q_high": 0.7771068394867023,
+      "constant_quality_utility": 0.0
+    },
+    "10": {
+      "method": "linear_5_95_quantile_clip_v1",
+      "lower_quantile": 0.05,
+      "upper_quantile": 0.95,
+      "q_low": 0.6985502533528922,
+      "q_high": 0.8219215758176375,
+      "constant_quality_utility": 0.0
+    },
+    "11": {
+      "method": "linear_5_95_quantile_clip_v1",
+      "lower_quantile": 0.05,
+      "upper_quantile": 0.95,
+      "q_low": 0.7177873538434315,
+      "q_high": 0.8037056066541794,
+      "constant_quality_utility": 0.0
+    }
+  },
+  "embedding_source": "row.embedding or row.audio_embedding",
+  "embedding_dimension": 256,
+  "target_prototype_source": null,
+  "target_prototype_sha256": null,
+  "target_prototype_contract": null,
+  "embedding_storage": "normalized float32 memmap",
+  "missing_embeddings_allowed": false,
+  "utility_formula": "normalize(rover_quality_score)",
+  "selection_algorithm": "exact incremental maximum cosine; O(N * quota * dimension)",
+  "block_size": 8192,
+  "candidate_manifest": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/upstream_teachers/stratified_1m/train_predictions_1m.jsonl.gz",
+  "candidate_manifest_sha256": "6ef85a4ffd5393ad1fa0d6be8ac443c3f23d4651125ec0e70597cdf8d9b23407",
+  "reliability_manifest": "/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/routes/ordinary_rsi_dev74k_fulltest_20261208_epoch225_450/rounds/iteration_02/rover_policy.json",
+  "reliability_manifest_sha256": "17ab35a0bc70f7145a48ee9931ee28f2b27ea5850693b6da7550fb99ebab6689",
+  "assignment_manifest_sha256": "744e64b6a02ed9d10e4a655df3b8bc193d1be58edcab389334d2d83bfd3b1ec2",
+  "candidate_rows": 1000000,
+  "eligible_rows": 1000000,
+  "excluded_by_reason": {},
+  "selected_rows": 3600,
+  "candidate_by_cluster": {
+    "0": 35630,
+    "1": 165165,
+    "2": 22842,
+    "3": 67353,
+    "4": 64289,
+    "5": 21642,
+    "6": 154857,
+    "7": 40554,
+    "8": 316839,
+    "9": 44125,
+    "10": 11589,
+    "11": 55115
+  },
+  "eligible_by_cluster": {
+    "0": 35630,
+    "1": 165165,
+    "2": 22842,
+    "3": 67353,
+    "4": 64289,
+    "5": 21642,
+    "6": 154857,
+    "7": 40554,
+    "8": 316839,
+    "9": 44125,
+    "10": 11589,
+    "11": 55115
+  },
+  "selected_by_cluster": {
+    "0": 300,
+    "1": 300,
+    "2": 300,
+    "3": 300,
+    "4": 300,
+    "5": 300,
+    "6": 300,
+    "7": 300,
+    "8": 300,
+    "9": 300,
+    "10": 300,
+    "11": 300
+  },
+  "shortage_by_cluster": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0
+  },
+  "cutoff_by_cluster": {
+    "0": {
+      "last_selected_quality": 0.7758515095364197,
+      "last_selected_score": 0.5589387208223342
+    },
+    "1": {
+      "last_selected_quality": 0.7890977934404197,
+      "last_selected_score": 0.5823154956102371
+    },
+    "2": {
+      "last_selected_quality": 0.7972040820033353,
+      "last_selected_score": 0.5478205442428588
+    },
+    "3": {
+      "last_selected_quality": 0.7821180243704855,
+      "last_selected_score": 0.5743272513151169
+    },
+    "4": {
+      "last_selected_quality": 0.7969936371505506,
+      "last_selected_score": 0.5719756782054901
+    },
+    "5": {
+      "last_selected_quality": 0.8016897806047365,
+      "last_selected_score": 0.506628930568695
+    },
+    "6": {
+      "last_selected_quality": 0.7834887815083964,
+      "last_selected_score": 0.5599689662456512
+    },
+    "7": {
+      "last_selected_quality": 0.7856115346675465,
+      "last_selected_score": 0.5520850666155322
+    },
+    "8": {
+      "last_selected_quality": 0.7908417825873402,
+      "last_selected_score": 0.5737003564834594
+    },
+    "9": {
+      "last_selected_quality": 0.7787585410474354,
+      "last_selected_score": 0.5696344405412673
+    },
+    "10": {
+      "last_selected_quality": 0.8323803099789419,
+      "last_selected_score": 0.5179783225059509
+    },
+    "11": {
+      "last_selected_quality": 0.8043221469960198,
+      "last_selected_score": 0.5547100126743316
+    }
+  },
+  "source_share": [
+    {
+      "family": "gigaspeech",
+      "source_id": "unknown",
+      "rows": 2746
+    },
+    {
+      "family": "librispeech",
+      "source_id": "unknown",
+      "rows": 215
+    },
+    {
+      "family": "spgispeech",
+      "source_id": "unknown",
+      "rows": 604
+    },
+    {
+      "family": "voxpopuli",
+      "source_id": "unknown",
+      "rows": 35
+    }
+  ],
+  "tie_break": [
+    "MMR score descending",
+    "label_disagreement ascending",
+    "duration_sec ascending",
+    "sample_id ascending"
+  ],
+  "train_labels_are_pseudo_labels": true,
+  "train_gt_fields_removed": true,
+  "full_audit_files": [
+    "candidate_quality.jsonl.gz",
+    "train_selection.jsonl.gz"
+  ],
+  "train_manifest_sha256": "d611c6d7540eb74dff6ce34ad46a4eeb3fd272bc2563e58d3f81ef64a476ca2f"
+}

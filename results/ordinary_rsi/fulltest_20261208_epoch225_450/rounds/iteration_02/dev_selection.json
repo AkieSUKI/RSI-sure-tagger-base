@@ -1,0 +1,5 @@
+{
+  "selection": "per-expert dev_score (standalone Dev macro WER)",
+  "dev_manifest_sha256": "abc223cdad3a0a10f9853895b511e1d5c52c67f71272af43dcb91b0a07f27690",
+  "accepted_updates": {}
+}

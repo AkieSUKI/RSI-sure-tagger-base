@@ -1,0 +1,31 @@
+{
+  "optimizer_step": 450,
+  "contract_sha256": "362bca67cb83476287ffd2de04b6e7b915a451a2371523591b40b750f9a17520",
+  "samples_seen": 7200,
+  "epoch": 2,
+  "lr_scale": 1.0,
+  "learning_rate": 3e-08,
+  "training": {
+    "contract_sha256": "362bca67cb83476287ffd2de04b6e7b915a451a2371523591b40b750f9a17520",
+    "expert": "ark_asr_3b",
+    "seed": 20261120,
+    "rows": 3600,
+    "ordered_rows_sha256": "0ba0ea555477e873c5dda694f6e6b5ab27b042cb877fab03cc30cf8620ec99cb",
+    "epochs": 2,
+    "total_steps": 450,
+    "batch_size": 4,
+    "grad_accum": 4,
+    "peak_lr": 3e-07,
+    "weight_decay": 0.0,
+    "warmup_steps": 23,
+    "scheduler": "cosine",
+    "min_lr_scale": 0.1
+  },
+  "files": {
+    "adapter.pt": "475e97ddc82c3e9b187df4afe75ee6ec2ea76295a5be10121b95511d67c88f1e",
+    "optimizer.pt": "36187b0ab6e1252c2e6c40094cd5a7c2b9b537c3a476723661c2528c3d8dc8a9",
+    "scheduler.pt": "027b243d1c5c7295b27ce655ee0bd627112659f32531766330531d5587f0519c",
+    "rng_state.pt": "c34984574f14dc8ef225c808b663102248dee64dfb3e7b7db2438a2dcad331c3",
+    "summary.json": "000dd6510799ff7d675cfd0a3bfb28c837d02a36b9ba2f6b0156eea99fa06241"
+  }
+}

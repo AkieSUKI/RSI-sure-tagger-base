@@ -1,0 +1,31 @@
+{
+  "optimizer_step": 450,
+  "contract_sha256": "231ea6d05f1ee162c2a090629d1ac99cb8ccc2c59fb746804d9de7004af789bd",
+  "samples_seen": 7200,
+  "epoch": 2,
+  "lr_scale": 1.0,
+  "learning_rate": 1e-07,
+  "training": {
+    "contract_sha256": "231ea6d05f1ee162c2a090629d1ac99cb8ccc2c59fb746804d9de7004af789bd",
+    "expert": "canary_qwen_2_5b",
+    "seed": 20261119,
+    "rows": 3600,
+    "ordered_rows_sha256": "23b8a96c52f1ef2f6ae1aee70496dd296655daaa83124886fa1bfc36590d5bd8",
+    "epochs": 2,
+    "total_steps": 450,
+    "batch_size": 4,
+    "grad_accum": 4,
+    "peak_lr": 1e-06,
+    "weight_decay": 0.0,
+    "warmup_steps": 23,
+    "scheduler": "cosine",
+    "min_lr_scale": 0.1
+  },
+  "files": {
+    "rng_state.pt": "26e050c7fb3576cf7a52684cfe3061e828225c999f886591cc5c3a5331be3f23",
+    "adapter.pt": "cad9dd552290ac1ba0dafe3ca8f60eb2b349af8aec0e5f7bfc67e84a6bc13020",
+    "optimizer.pt": "ad2a4ce7591cb80ed51da1b571128d50084c1e4458b5a23ad1ddb32c376c95a5",
+    "scheduler.pt": "72956d5bdacf0a5dd1a93ef8a0040463d86bc1593411cdece0734fdf122abf74",
+    "summary.json": "8424e2b34fc3981788aab17f1b21e932ed874f66dd88f69a09fe5252c79c2927"
+  }
+}

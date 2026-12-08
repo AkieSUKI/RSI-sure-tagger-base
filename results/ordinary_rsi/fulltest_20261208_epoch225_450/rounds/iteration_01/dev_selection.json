@@ -1,0 +1,21 @@
+{
+  "selection": "per-expert dev_score (standalone Dev macro WER)",
+  "dev_manifest_sha256": "abc223cdad3a0a10f9853895b511e1d5c52c67f71272af43dcb91b0a07f27690",
+  "accepted_updates": {
+    "canary_qwen_2_5b": {
+      "checkpoint": "iteration_01/canary_qwen_2_5b/train_02",
+      "adapter_sha256": "cad9dd552290ac1ba0dafe3ca8f60eb2b349af8aec0e5f7bfc67e84a6bc13020",
+      "dev_score": 0.04847667166358713
+    },
+    "ark_asr_3b": {
+      "checkpoint": "iteration_01/ark_asr_3b/train_02",
+      "adapter_sha256": "7534c16ebeccca016d2e80fcb6033b9b49f3ce2e1a7cc61f1042c5e3feb4341f",
+      "dev_score": 0.050633838026203
+    },
+    "qwen3_asr_1_7b_hf": {
+      "checkpoint": "iteration_01/qwen3_asr_1_7b_hf/train_02",
+      "adapter_sha256": "933b2a1e2dde7746827ded4e77aa23959eaf84e3ca57fd53a2d35b2bd2ee8934",
+      "dev_score": 0.04485583441034016
+    }
+  }
+}
