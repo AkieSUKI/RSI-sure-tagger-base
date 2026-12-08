@@ -25,6 +25,12 @@ class EpochRouteTest(unittest.TestCase):
             with self.subTest(configured=configured, cli=cli):
                 self._run_mode(configured, cli, expected)
 
+    def test_dev_gate_freezes_winner_before_full_test_even_when_test_gets_worse(self):
+        self._run_mode('both', None, {'train_02': 1e-6, 'train_03': 3e-6}, dev_gate=True)
+
+    def test_no_dev_improvement_stops_at_round_one_and_reports_base_on_full_test(self):
+        self._run_mode('low', None, {'train_02': 1e-6}, dev_gate=True, unchanged=True)
+
     def test_legacy_first_only_applies_only_without_a_mode_on_small_runs(self):
         legacy = dict(small_iteration=True, small_iteration_parameter_policy='first_only')
         for overrides, levels in (({}, ['low']), ({'train_lr_mode': 'both'}, ['low', 'high']),
@@ -36,14 +42,16 @@ class EpochRouteTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             runner.active_parameters({'train_lr_mode': 'medium'})
 
-    def _run_mode(self, configured, cli, expected):
+    def _run_mode(self, configured, cli, expected, dev_gate=False, unchanged=False):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
             iteration = root / 'rounds/iteration_01'
             expert = runner.EXPERTS[0]
-            config = dict(run_root=tmp, selection_lambda=1.0, max_rounds=1,
+            config = dict(run_root=tmp, selection_lambda=1.0, max_rounds=2 if unchanged else 1,
                           trainable_experts=[expert], train_batch_size=1, train_grad_accum=1,
                           train_checkpoint_interval=50)
+            if dev_gate:
+                config['checkpoint_selection_split'] = 'dev'
             if configured is not None:
                 config['train_lr_mode'] = configured
             for key in ('train_candidates', 'train_assignments', 'dev_manifest', 'audit_manifest',
@@ -103,8 +111,15 @@ class EpochRouteTest(unittest.TestCase):
                 else:
                     output = root/'base'/current_expert/f'{split}.jsonl'
                     step = None
+                right = step == 2 or (unchanged and not adapter)
+                if dev_gate and split == 'audit_manifest':
+                    # The only measured adapter must already have won on Dev.
+                    if adapter:
+                        selection = json.loads((iteration/'dev_selection.json').read_text())
+                        self.assertEqual(selection['accepted_updates'][expert]['adapter_sha256'], runner.digest(adapter))
+                    right = not adapter
                 runner.write_rows(output, [dict(sample_id=row['sample_id'], status='ok',
-                                                prediction='right' if step == 2 else 'wrong')
+                                                prediction='right' if right else 'wrong')
                                            for row in runner.read_rows(manifest)])
                 return output
 
@@ -133,13 +148,30 @@ class EpochRouteTest(unittest.TestCase):
                 (param, 2, 4, lr, step) for param, lr in expected.items() for step in (1, 2, 4)])
             for candidate in candidates:
                 param = candidate['parameter_id']
-                self.assertEqual([(split, step) for name, split, step in calls if name == param],
-                                 [('dev_manifest', 1), ('dev_manifest', 2), ('dev_manifest', 4),
-                                  ('audit_manifest', 2)])
+                evaluations = [('dev_manifest', 1), ('dev_manifest', 2), ('dev_manifest', 4)]
+                if not dev_gate or (param == 'train_02' and not unchanged):
+                    evaluations.append(('audit_manifest', 2))
+                self.assertEqual([(split, step) for name, split, step in calls if name == param], evaluations)
                 self.assertEqual((candidate['epochs'], candidate['steps'], candidate['best_step']), (2, 4, 2))
                 checkpoint = Path(candidate['adapter']).parent
                 self.assertEqual(checkpoint.name, 'step_000002')
                 self.assertEqual((checkpoint.parent/'last').resolve().name, 'step_000004')
+            if unchanged:
+                self.assertEqual(status['status'], 'converged')
+                self.assertEqual(status['completed_rounds'], 1)
+                self.assertEqual(status['final_rover_report']['items'], len(rsi_metrics.DATASETS))
+                self.assertEqual(status['final_rover_report']['micro_wer'], 0.0)
+                self.assertEqual(status['accepted_checkpoints'][expert]['checkpoint'], 'base')
+                self.assertEqual(json.loads((iteration/'dev_selection.json').read_text())['accepted_updates'], {})
+                self.assertFalse((iteration.parent/'iteration_02').exists())
+                return
+            if dev_gate:
+                winner = status['accepted_checkpoints'][expert]
+                baseline = json.loads((root/'baseline_scores.json').read_text())[expert]
+                self.assertLess(winner['dev_score'], baseline['dev_score'])
+                self.assertGreater(winner['audit_score'], baseline['audit_score'])
+                self.assertTrue(all(r['purpose'] == 'report_only' for r in
+                                    runner.read_rows(root/'audit_submission_history.jsonl')))
             self.assertEqual(Path(status['accepted_checkpoints'][expert]['adapter']).parent.name,
                              'step_000002')
 

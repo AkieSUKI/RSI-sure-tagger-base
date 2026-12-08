@@ -129,6 +129,9 @@ class FleetTests(unittest.TestCase):
 
         samples, summary = self.root / 'samples', self.root / 'summary'
         def reading(util):
+            if util == 60:
+                return json.dumps({'card0': {'HCU use (%)': util, 'vram Total Used Memory (MiB)': '5',
+                                             'vram Total Memory (MiB)': '20'}})
             return json.dumps({'card0': {'GPU use (%)': util, 'VRAM Total Used Memory (B)': '5',
                                          'VRAM Total Memory (B)': '20'}})
 

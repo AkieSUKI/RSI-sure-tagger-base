@@ -2,6 +2,8 @@
 set -euo pipefail
 export PYTHONUNBUFFERED=1
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
+export PYTHONPATH="$PWD/pipeline:$PWD/runtime/rsi_cpu_py311${PYTHONPATH:+:$PYTHONPATH}"
+export OPENBLAS_NUM_THREADS=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 CONFIG=${CONFIG:-pipeline/configs/ordinary_rsi_dev74k_fulltest_32dcu.json}
 RUN_ROOT=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["run_root"])' "$CONFIG")
 [[ $RUN_ROOT == /* && $RUN_ROOT != / ]] || { echo 'Expected absolute run_root' >&2; exit 2; }
@@ -48,6 +50,7 @@ if [[ $NODE_RANK == 0 ]]; then
   mkdir -p "$RUN_ROOT/fleet_queues"
   mkdir "$QUEUE_DIR"  # Refuse to reuse a previous attempt.
   owns_lock=1
+  python3 -B -c 'from rsi_metrics import official_aligner; assert official_aligner()("one cat", "one dog") == (1, 2); print("Official OpenASR scorer ready", flush=True)'
   printf '%s\n' "$attempt" > "$QUEUE_DIR/ready.tmp"
   mv "$QUEUE_DIR/ready.tmp" "$QUEUE_DIR/ready.flag"
 else

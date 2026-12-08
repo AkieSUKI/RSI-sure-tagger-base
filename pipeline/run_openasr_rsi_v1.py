@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Five experts x configurable base-restart candidates; Dev calibration and Audit acceptance.
+"""Five experts x configurable base-restart candidates; Dev calibration and configurable checkpoint acceptance.
 
 Each lambda route has independent accepted checkpoints. Frozen test audio,
 cluster assignments and the full official candidate pool are common. Every
 round recalibrates reliability against filtered Dev GT, decodes the complete
 candidate pool with current checkpoints, selects once, and shares one set of
 pseudo-labels across all configured candidate searches. Each expert accepts
-a checkpoint only when its standalone Audit macro WER strictly improves.
+a checkpoint only when its standalone macro WER on the selection split strictly improves.
 """
 from __future__ import annotations
 import argparse
@@ -228,8 +228,10 @@ def validate_config(config, check_inputs=True):
         raise ValueError('hybrid_mmr selection_alpha must be 0, 0.5, or 1')
     if int(config.get('max_rounds', 5)) < 1:
         raise ValueError('max_rounds must be positive')
+    if config.get('checkpoint_selection_split', 'audit') not in ('dev', 'audit'):
+        raise ValueError('checkpoint_selection_split must be dev or audit')
     if config.get('selection_metric', 'macro_wer_9_datasets') != 'macro_wer_9_datasets':
-        raise ValueError('selection metric is fixed to nine-dataset Audit macro WER')
+        raise ValueError('selection metric is fixed to nine-dataset macro WER')
     trainable = set(config.get('trainable_experts', EXPERTS))
     frozen = set(config.get('frozen_base_experts', set(EXPERTS) - trainable))
     if not trainable or not trainable <= set(EXPERTS) or not frozen <= set(EXPERTS):
@@ -861,19 +863,19 @@ def rover_predictions(test, maps, reliability):
     return result
 
 
-def choose_winners(accepted, candidates, trainable_experts, parameters):
-    """Choose the lowest standalone Audit macro WER for each expert."""
+def choose_winners(accepted, candidates, trainable_experts, parameters, score_key='audit_score'):
+    """Require strict improvement in standalone macro WER on the configured split."""
     updates = {}
     for expert in trainable_experts:
         trials = [r for r in candidates if r['expert'] == expert]
         expected = sorted(p[0] for p in parameters)
         if sorted(r['parameter_id'] for r in trials) != expected:
             raise ValueError(f'incomplete parameter sweep for {expert}: expected {expected}')
-        current_score = accepted[expert]['audit_score']
-        if not math.isfinite(current_score) or any(not math.isfinite(r['audit_score']) for r in trials):
-            raise ValueError(f'nonfinite standalone Audit score for {expert}')
-        winner = min(trials, key=lambda r: (r['audit_score'], r['parameter_id']))
-        if winner['audit_score'] < current_score:
+        current_score = accepted[expert][score_key]
+        if not math.isfinite(current_score) or any(not math.isfinite(r[score_key]) for r in trials):
+            raise ValueError(f'nonfinite {score_key} for {expert}')
+        winner = min(trials, key=lambda r: (r[score_key], r['parameter_id']))
+        if winner[score_key] < current_score:
             updates[expert] = winner
     return updates
 
@@ -891,7 +893,10 @@ def run(config):
 def _run_locked(config, run_root):
     parameters = active_parameters(config)
     run_contract = run_root/'run_contract.json'
-    selection_rule = 'per-expert audit_score (standalone Audit macro WER)'
+    split = config.get('checkpoint_selection_split', 'audit')
+    score_key = f'{split}_score'
+    selection_rule = f'per-expert {score_key} (standalone {split.title()} macro WER)'
+    audit_purpose = 'report_only' if split == 'dev' else 'audit_selection'
     if run_contract.exists():
         existing_contract = json.loads(run_contract.read_text())
         if existing_contract.get('selection') != selection_rule:
@@ -948,6 +953,10 @@ def _run_locked(config, run_root):
                                 predictions=str(current_audit_paths[expert]),
                                 prediction_sha256=digest(current_audit_paths[expert]),
                                 checkpoint='base')
+        if split == 'dev':
+            dev_report = score(dev, current_dev_maps[expert])
+            write_json(run_root/'baseline'/expert/'dev_report.json', dev_report)
+            accepted[expert]['dev_score'] = dev_report[metric]
     write_json(run_root/'baseline_scores.json', accepted)
     ledger = run_root/'audit_submission_history.jsonl'
     recorded = set()
@@ -960,7 +969,7 @@ def _run_locked(config, run_root):
             recorded.add(value['evaluation_id'])
     for expert, state in accepted.items():
         record(dict(evaluation_id='base/'+expert, expert=expert, audit_score=state['audit_score'],
-                    rover_audit_score=state['rover_audit_score'], purpose='audit_selection',
+                    rover_audit_score=state['rover_audit_score'], purpose=audit_purpose,
                     dev_manifest_sha256=inputs['dev_manifest'],
                     audit_manifest_sha256=inputs['audit_manifest']))
     final = None
@@ -1026,7 +1035,6 @@ def _run_locked(config, run_root):
         updates_per_epoch = math.ceil(train_rows / (settings['batch_size'] * settings['grad_accum']))
         train_manifest_hash = digest(selection/'train.jsonl')
         seed = int(config.get('seed', 20261118)) + iteration_index
-        candidates = []
         artifacts = {
             str(labels): label_hash,
             str(selection/'train.jsonl'): train_manifest_hash,
@@ -1080,24 +1088,30 @@ def _run_locked(config, run_root):
                                    evaluate=evaluate_dev, digest=digest)
             checkpoint = best['adapter']
             dev_pred = best['dev_predictions']
-            audit_pred = cached_decode(config, expert, config['audit_manifest'], str(checkpoint), cache, model_hashes[expert], device)
-            prediction = load_predictions(audit_pred)
-            report = score(audit, prediction)
-            fixed = dict(current_audit_maps, **{expert: prediction})
-            rover_report = score(audit, rover_predictions(audit, fixed, reliability))
-            write_json(output/'audit_report.json', report)
-            write_json(output/'rover_audit_report.json', rover_report)
             return dict(expert=expert, parameter_id=parameter_id, lr_level=policy['lr_level'], adapter=str(checkpoint),
-                        adapter_sha256=digest(checkpoint), audit_score=report[metric],
-                        rover_audit_score=rover_report[metric], dev_predictions=str(dev_pred),
-                        dev_prediction_sha256=digest(dev_pred), predictions=str(audit_pred),
-                        prediction_sha256=digest(audit_pred), seed=seed, learning_rate=lr, epochs=epochs,
+                        adapter_sha256=digest(checkpoint), dev_score=best['best_dev_score'], dev_predictions=str(dev_pred),
+                        dev_prediction_sha256=digest(dev_pred), seed=seed, learning_rate=lr, epochs=epochs,
                         steps=best['steps'], best_step=best['best_step'],
                         best_dev_checkpoint=best['checkpoint'], best_dev_score=best['best_dev_score'],
                         best_dev_record=str(output/'training_summary.json'),
                         best_dev_record_sha256=digest(output/'training_summary.json'),
                         train_manifest_sha256=train_manifest_hash, train_label_sha256=label_hash,
                         checkpoint=f'iteration_{iteration_index:02d}/{expert}/{parameter_id}')
+
+        def evaluate_audit(candidate, device):
+            expert = candidate['expert']
+            output = iteration/'experts'/expert/'candidates'/candidate['parameter_id']
+            audit_pred = cached_decode(config, expert, config['audit_manifest'], candidate['adapter'],
+                                       cache, model_hashes[expert], device)
+            prediction = load_predictions(audit_pred)
+            report = score(audit, prediction)
+            fixed = dict(current_audit_maps, **{expert: prediction})
+            rover_report = score(audit, rover_predictions(audit, fixed, reliability))
+            write_json(output/'audit_report.json', report)
+            write_json(output/'rover_audit_report.json', rover_report)
+            candidate.update(audit_score=report[metric], rover_audit_score=rover_report[metric],
+                             predictions=str(audit_pred), prediction_sha256=digest(audit_pred))
+
         jobs = [(expert, index) for expert in trainable_experts for index in range(len(parameters))]
         lane_count = min(len(config.get('devices', ['0'])), len(jobs))
         pending_trials = queue.Queue()
@@ -1112,28 +1126,42 @@ def _run_locked(config, run_root):
                 except queue.Empty:
                     return results
                 try:
-                    results.append(trial(job, device))
+                    candidate = trial(job, device)
+                    if split == 'audit':
+                        evaluate_audit(candidate, device)
+                    results.append(candidate)
                 finally:
                     pending_trials.task_done()
 
         with concurrent.futures.ThreadPoolExecutor(max_workers=lane_count) as pool:
             trial_results = [result for lane in pool.map(trial_lane, range(lane_count)) for result in lane]
-        for result in sorted(trial_results, key=lambda value: (EXPERTS.index(value['expert']), value['parameter_id'])):
-            candidates.append(result)
-            record(dict(result, evaluation_id=result['checkpoint'], purpose='audit_selection',
-                        audit_manifest_sha256=inputs['audit_manifest']))
+        candidates = sorted(trial_results, key=lambda value: (EXPERTS.index(value['expert']), value['parameter_id']))
+        updates = choose_winners(accepted, candidates, trainable_experts, parameters, score_key)
+        if split == 'dev':
+            # Freeze the Dev decision before decoding Test. Rejected candidates are never tested.
+            frozen_json(iteration/'dev_selection.json', dict(selection=selection_rule,
+                        dev_manifest_sha256=inputs['dev_manifest'],
+                        accepted_updates={e: dict(checkpoint=w['checkpoint'], adapter_sha256=w['adapter_sha256'],
+                                                  dev_score=w['dev_score']) for e, w in updates.items()}))
+            for expert, winner in updates.items():
+                evaluate_audit(winner, trainable_experts.index(expert) % lane_count)
+        for result in candidates:
+            if 'predictions' in result:
+                record(dict(result, evaluation_id=result['checkpoint'], purpose=audit_purpose,
+                            audit_manifest_sha256=inputs['audit_manifest']))
+                artifacts[result['predictions']] = result['prediction_sha256']
             artifacts[result['adapter']] = result['adapter_sha256']
-            artifacts[result['predictions']] = result['prediction_sha256']
             artifacts[result['dev_predictions']] = result['dev_prediction_sha256']
             artifacts[result['best_dev_record']] = result['best_dev_record_sha256']
         if digest(labels) != label_hash:
             raise ValueError('Train labels changed inside candidate sweep')
-        updates = choose_winners(accepted, candidates, trainable_experts, parameters)
         next_accepted = dict(accepted)
         for expert, winner in updates.items():
             next_accepted[expert] = {k: winner[k] for k in ('adapter', 'audit_score', 'rover_audit_score',
                                                               'dev_predictions', 'dev_prediction_sha256',
                                                               'predictions', 'prediction_sha256', 'checkpoint')}
+            if split == 'dev':
+                next_accepted[expert]['dev_score'] = winner['dev_score']
         receipt = dict(iteration=iteration_index, input_checkpoints=accepted, updates=updates,
                        input_rover_audit_score=current_rover_score, selection=selection_rule,
                        accepted_checkpoints=next_accepted, candidates=candidates, artifacts=artifacts,
@@ -1156,7 +1184,8 @@ def _run_locked(config, run_root):
                   selection_method=config.get('selection_method', 'quality_top' if float(config['selection_lambda']) == 1.0 else 'q_mmr'),
                   selection_alpha=float(config.get('selection_alpha', 1.0)),
                   final_rover_report=final_rover_report,
-                  protocol=('small Dev/Audit calibration and evaluation; target-domain overfitting allowed'
+                  protocol=('filtered Dev checkpoint selection and acceptance; full Test reporting only' if split == 'dev' else
+                            'small Dev/Audit calibration and evaluation; target-domain overfitting allowed'
                             if config.get('small_iteration') else
                             'filtered Dev calibration + full public Audit evaluation; target-domain overfitting allowed'),
                   dev_manifest_sha256=inputs['dev_manifest'], audit_manifest_sha256=inputs['audit_manifest'])

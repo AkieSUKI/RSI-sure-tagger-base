@@ -184,8 +184,15 @@ def _poll_gpus():
                     r'(GPU|DCU|HCU) (use|utilization)\s*\(%\)', k, re.I)), None)
                 if util is None:
                     continue
-                used = float(data['VRAM Total Used Memory (B)'])
-                total = float(data['VRAM Total Memory (B)'])
+                fields = {k.lower(): v for k, v in data.items()}
+                for unit in ('b', 'mib'):
+                    used_key = f'vram total used memory ({unit})'
+                    total_key = f'vram total memory ({unit})'
+                    if used_key in fields and total_key in fields:
+                        used, total = float(fields[used_key]), float(fields[total_key])
+                        break
+                else:
+                    continue
                 util = float(str(util).strip().rstrip('%'))
                 if 0 <= util <= 100 and 0 <= used <= total and total > 0:
                     rows.append(dict(gpu=card, util_pct=util, vram_pct=100 * used / total))
