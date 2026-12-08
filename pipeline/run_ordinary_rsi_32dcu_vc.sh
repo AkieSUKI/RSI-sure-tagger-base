@@ -2,7 +2,10 @@
 set -euo pipefail
 export PYTHONUNBUFFERED=1
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
-export PYTHONPATH="$PWD/pipeline:$PWD/runtime/rsi_cpu_py311${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH="$PWD/pipeline${PYTHONPATH:+:$PYTHONPATH}"
+if [[ -d "$PWD/runtime/rsi_cpu_py311" ]]; then
+  export PYTHONPATH="$PWD/runtime/rsi_cpu_py311${PYTHONPATH:+:$PYTHONPATH}"
+fi
 export OPENBLAS_NUM_THREADS=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 CONFIG=${CONFIG:-pipeline/configs/ordinary_rsi_dev74k_fulltest_32dcu.json}
 RUN_ROOT=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["run_root"])' "$CONFIG")
