@@ -2,7 +2,7 @@
 
 - **实验目录**：[`runs/qwen3_full_dev_test_gt_8dcu_20261201`](../../../runs/qwen3_full_dev_test_gt_8dcu_20261201)
 - **原始评测产物**：[`comparison.md`](../../../runs/qwen3_full_dev_test_gt_8dcu_20261201/comparison.md) · [`eval/comparison.json`](../../../runs/qwen3_full_dev_test_gt_8dcu_20261201/eval/comparison.json)
-- **返回主汇总大表**：[`Qwen3-ASR-1.7B_OpenASR四组实验汇总大表_20261208.md`](../../../docs/Qwen3-ASR-1.7B_OpenASR四组实验汇总大表_20261208.md)
+- **返回主汇总大表**：[`Qwen3-ASR-1.7B_OpenASR四组实验汇总大表_20261208.md`](../../../results/Qwen3-ASR-1.7B_OpenASR四组实验汇总大表_20261208.md)
 
 > [!IMPORTANT]
 > **测试集口径说明**：本实验评测集为 **✅ 标准全量测试集（75,443 条 / 9 域 / 165.31 h / 1,654,518 词，官方 OpenASR 规则）**。但因训练集本身即采用该 75,443 条官方真 GT，本结果衡量的是 **`Qwen3-ASR-1.7B` 在测试分布上的 in-sample 同集拟合上限（Upper Bound）**，固定取第 2 epoch 最终权重（step 2,358）评测，未在测试集上挑选 Checkpoint，不代表独立盲测泛化成绩。

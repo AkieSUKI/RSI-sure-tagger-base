@@ -9,8 +9,8 @@
 | 文件 | 作用说明 |
 |---|---|
 | [`prepare_qwen3_rsi_gt.py`](./prepare_qwen3_rsi_gt.py) | 从四域上游监督清单构建并校验 9,465,602 条真 GT 训练清单（生成 `train_gt_v2.complete.json` 完整性收据，自动兼容 `/hpc_stor01` 与 `/aistor/hpc_stor01` 挂载路径）。 |
-| [`run_qwen3_rsi_gt_24dcu.sh`](./run_qwen3_rsi_gt_24dcu.sh) | `24×K100 DCU`（3 节点 × 8 卡）多机分布式训练启动脚本，调用共享训练器 `pipeline/qwen3_asr_sft_final.py`（AdamW `LR=3e-6`，987 步 warmup + 线性衰减，`global batch=192`，`1 epoch = 49,301 steps`，FP32 主权 + BF16）。 |
-| [`submit_qwen3_rsi_gt_24dcu_vc.sh`](./submit_qwen3_rsi_gt_24dcu_vc.sh) | `24×K100 DCU` 全量训练 VC 集群提交脚本。 |
+| [`run_qwen3_rsi_gt_24dcu.sh`](./run_qwen3_rsi_gt_24dcu.sh) | `24×K100 DCU`（6 节点 × 4 卡）多机分布式训练启动脚本，调用共享训练器 `pipeline/qwen3_asr_sft_final.py`（AdamW `LR=3e-6`，987 步 warmup + 线性衰减，`global batch=192`，`1 epoch = 49,301 steps`，FP32 主权 + BF16）。 |
+| [`submit_qwen3_rsi_gt_24dcu_vc.sh`](./submit_qwen3_rsi_gt_24dcu_vc.sh) | `24×K100 DCU`（6 节点 × 4 卡）全量训练 VC 集群提交脚本（无 `--dry-run`，执行即提交作业）。 |
 | [`run_full_test_eval_vc.sh`](./run_full_test_eval_vc.sh) | 调用共享冻结测试集评估器 `pipeline/qwen3_rsi_test_decode.py` 与 `pipeline/qwen3_rsi_test_eval.py` 执行 75,443 条全量测试集分布式解码与官方 OpenASR 计分。 |
 | [`submit_full_test_eval_vc.sh`](./submit_full_test_eval_vc.sh) | 全量 75,443 测试集评估 VC 提交包装脚本（默认 8 节点 × 4 DCU = 32 并发分片，支持 `--dry-run` 预检提交命令）。 |
 
@@ -19,11 +19,11 @@
 ## 2. 复现命令
 
 ```bash
-# 1. 提交 24×DCU 四域全量真 GT 训练（可覆盖 RUN_DIR 指定新输出目录）
-RUN_DIR=$PWD/runs/qwen3_rsi4_full_gt_24dcu_repro \
+# 1. 提交 6 节点 × 4 DCU（共 24 卡）四域全量真 GT 训练（通过 RUN_ROOT 指定新输出目录；注意该脚本不支持 --dry-run，执行即提交）
+RUN_ROOT=$PWD/runs/qwen3_rsi4_full_gt_24dcu_repro \
   bash baselines/full_train_baseline/submit_qwen3_rsi_gt_24dcu_vc.sh
 
-# 2. 预检或提交 75,443 全量测试集评估（32 卡并行分片解码 + 官方 OpenASR 计分）
+# 2. 预检（--dry-run）或提交 8 节点 × 4 DCU（共 32 卡）75,443 全量测试集评估
 bash baselines/full_train_baseline/submit_full_test_eval_vc.sh --dry-run
 ```
 

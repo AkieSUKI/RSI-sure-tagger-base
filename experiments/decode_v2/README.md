@@ -51,4 +51,4 @@ python3 experiments/decode_v2/project_dev.py \
 python3 -B -m unittest discover -s experiments/decode_v2 -p 'test_*.py' -v
 ```
 
-本次验证在装有 CPU 版 PyTorch 的环境中通过了全部 16 项测试。另用上面的 63 条真实音频，将每段的 float32 波形 SHA-256 作为输出比较新旧路径，63 条的内容和顺序都相同，设置 `--batch-size 8` 时共调用了 8 个批次。长音频跨段拼接由单独的 63 秒用例覆盖。五个专家的 1,000 条 DCU 对照结果会写入 [`runs/decode_v2_trials/five1000_v1/测速结果.md`](../../runs/decode_v2_trials/five1000_v1/测速结果.md)。该报告包含解码阶段和端到端耗时、GPU 利用率及逐条转写一致率。
+本次验证在装有 CPU 版 PyTorch 的环境中通过了全部 16 项测试。另用上面的 63 条真实音频，将每段的 float32 波形 SHA-256 作为输出比较新旧路径，63 条的内容和顺序都相同，设置 `--batch-size 8` 时共调用了 8 个批次。长音频跨段拼接由单独的 63 秒用例覆盖。五个专家的 1,000 条 DCU 对照结果会写入 `runs/decode_v2_trials/five1000_v1/测速结果.md`。该报告包含解码阶段和端到端耗时、GPU 利用率及逐条转写一致率。

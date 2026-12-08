@@ -15,26 +15,29 @@
 | [`qwen3_full_gt_decode.py`](./qwen3_full_gt_decode.py) | 多卡分片并行解码全量 75,443 条音频，并校验 `pipeline/qwen3_full_dev_worker.py` 的 SHA-256 指纹一致性。 |
 | [`qwen3_full_gt_eval.py`](./qwen3_full_gt_eval.py) | 汇总官方 Base 缓存（74,617 Dev + 826 `base_extra`）与微调模型预测，调用 `pipeline/rsi_metrics.py` 按官方 OpenASR 规则输出九域 Macro/Micro WER 对比。 |
 | [`qwen3_full_gt_job.py`](./qwen3_full_gt_job.py) | 容器内作业编排器，串联训练/评测脚本并采集 DCU 显存与算力利用率（`gpu_utilization.json`）。 |
-| [`run_qwen3_full_gt_8dcu.sh`](./run_qwen3_full_gt_8dcu.sh) | 单机 `8×K100 DCU` 分布式训练启动脚本。 |
-| [`run_qwen3_full_gt_eval_8dcu.sh`](./run_qwen3_full_gt_eval_8dcu.sh) | 单机 `8×K100 DCU` 全量解码与官方计分启动脚本。 |
-| [`submit_qwen3_full_gt_8dcu.py`](./submit_qwen3_full_gt_8dcu.py) | VC 集群提交入口，支持 `--mode train` / `--mode eval` 及 `RUN_ROOT` 指定新输出目录，自动对 14 个核心脚本生成 SHA-256 指纹收据。 |
+| [`run_qwen3_full_gt_8dcu.sh`](./run_qwen3_full_gt_8dcu.sh) | `8×K100 DCU`（默认 2 节点 × 4 卡）分布式训练启动脚本。 |
+| [`run_qwen3_full_gt_eval_8dcu.sh`](./run_qwen3_full_gt_eval_8dcu.sh) | `8×K100 DCU`（2 节点 × 4 卡）全量解码与官方计分启动脚本。 |
+| [`submit_qwen3_full_gt_8dcu.py`](./submit_qwen3_full_gt_8dcu.py) | VC 集群提交入口（2 节点 × 4 DCU = 8 卡），支持 `RUN_ROOT` 指定新输出目录，以及 `--retry`、`--eval-only`、`--expect-job` 恢复/仅评测模式，自动对 14 个核心脚本生成 SHA-256 指纹收据。 |
 
 ---
 
 ## 2. 复现命令（使用新运行目录，避免覆盖已归档结果）
 
 ```bash
-# 1. 准备 75,443 条全量真 GT 训练清单
+# 1. 准备 75,443 条全量真 GT 训练清单（注意参数名为 --run；需先将 earnings22_rev_alignment 放入目标目录）
 python3 baselines/upperbound/prepare_qwen3_full_gt.py \
-  --run-root runs/qwen3_full_dev_test_gt_8dcu_repro
+  --run runs/qwen3_full_dev_test_gt_8dcu_repro
 
-# 2. 在 8×DCU 节点直接启动训练 / 评测（或通过 VC 提交器提交）
+# 2. 通过 VC 提交 2 节点 × 4 DCU（共 8 卡）训练+评测作业（注意：该命令会直接向 VC 提交真实作业）
 RUN_ROOT=$PWD/runs/qwen3_full_dev_test_gt_8dcu_repro \
-  bash baselines/upperbound/run_qwen3_full_gt_8dcu.sh
+  python3 baselines/upperbound/submit_qwen3_full_gt_8dcu.py
 
+# 3. 若训练已完成、仅补跑或恢复全量评测：
 RUN_ROOT=$PWD/runs/qwen3_full_dev_test_gt_8dcu_repro \
-  bash baselines/upperbound/run_qwen3_full_gt_eval_8dcu.sh
+  python3 baselines/upperbound/submit_qwen3_full_gt_8dcu.py --eval-only
 ```
+
+> **代码迁移指纹说明**：`results/preds_epoch2/*.binding.json` 与 `results/submission.json` 为原始运行收据，其中记录的解码器指纹 `f459b602…` 对应脚本从 `pipeline/` 迁入 `baselines/upperbound/` 前的版本（共享核心 Worker `pipeline/qwen3_full_dev_worker.py` 指纹仍为 `08ad00a4…` 未变）。使用全新的 `RUN_ROOT` 复现时会自动生成与当前路径一致的契约绑定。
 
 ---
 
