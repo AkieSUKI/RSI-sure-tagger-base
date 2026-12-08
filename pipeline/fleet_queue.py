@@ -87,6 +87,22 @@ class _FleetHandler(BaseHTTPRequestHandler):
     do_GET = do_POST = handle_request
 
 
+def _pod_ipv4():
+    try:
+        host = socket.gethostbyname(socket.gethostname())
+        if not host.startswith('127.') and host != '0.0.0.0':
+            return host
+    except OSError:
+        pass
+    # UDP connect selects a local interface without sending a packet.
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
+        sock.connect(('10.255.255.255', 1))
+        host = sock.getsockname()[0]
+    if host.startswith('127.') or host == '0.0.0.0':
+        raise RuntimeError('No non-loopback pod IPv4 address available')
+    return host
+
+
 class FleetHTTPServer(ThreadingHTTPServer):
     request_queue_size = 128
 
@@ -103,10 +119,7 @@ class FleetHTTPServer(ThreadingHTTPServer):
         self.heartbeats = {}
         self.stopping = False
         self.auth = 'Bearer ' + secrets.token_urlsafe(32)
-        try:
-            host = os.environ.get('MASTER_ADDR') or socket.gethostbyname(socket.gethostname())
-        except OSError:
-            host = '127.0.0.1'
+        host = _pod_ipv4()
         super().__init__(('0.0.0.0', 0), _FleetHandler)
         try:
             _atomic(self.root / 'queue_auth.json', self.auth)
