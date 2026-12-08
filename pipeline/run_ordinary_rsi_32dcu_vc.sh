@@ -2,7 +2,6 @@
 set -euo pipefail
 export PYTHONUNBUFFERED=1
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
-export PYTHONPATH="$PWD/pipeline${PYTHONPATH:+:$PYTHONPATH}"
 export OPENBLAS_NUM_THREADS=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 CONFIG=${CONFIG:-pipeline/configs/ordinary_rsi_dev74k_fulltest_32dcu.json}
 RUN_ROOT=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["run_root"])' "$CONFIG")
@@ -52,7 +51,6 @@ if [[ $NODE_RANK == 0 ]]; then
   mkdir -p "$RUN_ROOT/fleet_queues"
   mkdir "$QUEUE_DIR"  # Refuse to reuse a previous attempt.
   owns_lock=1
-  python3 -B -c 'from rsi_metrics import official_aligner; assert official_aligner()("one cat", "one dog") == (1, 2); print("Official OpenASR scorer ready", flush=True)'
   python3 -B pipeline/fleet_queue.py server --queue-dir "$QUEUE_DIR" &
   server_pid=$!
   pids+=("$server_pid")
@@ -81,7 +79,8 @@ python3 -B pipeline/fleet_queue.py monitor --output-jsonl "$RUN_ROOT/gpu_monitor
   --stop-file "$QUEUE_DIR/shutdown.flag" --node-rank "$NODE_RANK" --expected-cards "$GPUS_PER_NODE" &
 pids+=("$!")
 if [[ $NODE_RANK == 0 ]]; then
-  RSI_EXECUTION_MODE=fleet RSI_FLEET_QUEUE_DIR="$QUEUE_DIR" python3 -B pipeline/run_openasr_rsi_v1.py --config "$CONFIG" --lr-mode low
+  PYTHONPATH="$PWD/pipeline:$PWD/runtime/rsi_cpu_py311${PYTHONPATH:+:$PYTHONPATH}" \
+    RSI_EXECUTION_MODE=fleet RSI_FLEET_QUEUE_DIR="$QUEUE_DIR" python3 -B pipeline/run_openasr_rsi_v1.py --config "$CONFIG" --lr-mode low
 else
   until [[ -f $QUEUE_DIR/shutdown.flag ]]; do sleep 1; done
 fi

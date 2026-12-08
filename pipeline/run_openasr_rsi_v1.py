@@ -347,6 +347,10 @@ def backend_run(config, expert, action, values, log, device=0):
             if flag not in command and values.get(key) is not None:
                 command.extend([flag, str(values[key])])
     env = os.environ.copy()
+    if 'PYTHONPATH' in env:
+        env['PYTHONPATH'] = os.pathsep.join(
+            entry for entry in env['PYTHONPATH'].split(os.pathsep)
+            if 'runtime/rsi_cpu_py311' not in entry)
     devices = config.get('devices', ['0'])
     env['HIP_VISIBLE_DEVICES'] = str(devices[device % len(devices)])
     env.pop('CUDA_VISIBLE_DEVICES', None)
@@ -1209,6 +1213,11 @@ def main():
     parser.add_argument('--prepare-dev', action='store_true',
                         help='decode frozen Dev with the five base experts while CPU candidate validation finishes')
     args = parser.parse_args()
+    if os.environ.get('RSI_EXECUTION_MODE') == 'fleet':
+        from rsi_metrics import official_aligner
+        if official_aligner()('one cat', 'one dog') != (1, 2):
+            raise RuntimeError('Official OpenASR scorer self-check failed')
+        print('Official OpenASR scorer ready', flush=True)
     config = json.loads(args.config.read_text())
     if args.lr_mode is not None:
         config['train_lr_mode'] = args.lr_mode
