@@ -942,26 +942,35 @@ def _run_locked(config, run_root):
     metric = 'macro_wer_9_datasets'
     current_dev_paths = cached_decode_experts(config, config['dev_manifest'], {}, cache, model_hashes)
     current_audit_paths = cached_decode_experts(config, config['audit_manifest'], {}, cache, model_hashes)
-    current_dev_maps = {e: load_predictions(current_dev_paths[e]) for e in EXPERTS}
-    current_audit_maps = {e: load_predictions(current_audit_paths[e]) for e in EXPERTS}
-    baseline_reliability = calibrate(dev, current_dev_maps, EXPERTS)
-    baseline_rover = score(audit, rover_predictions(audit, current_audit_maps, baseline_reliability))
-    accepted = {}
-    for expert in EXPERTS:
-        report = score(audit, current_audit_maps[expert])
-        write_json(run_root/'baseline'/expert/'audit_report.json', report)
-        accepted[expert] = dict(adapter=None, audit_score=report[metric],
-                                rover_audit_score=baseline_rover[metric],
-                                dev_predictions=str(current_dev_paths[expert]),
-                                dev_prediction_sha256=digest(current_dev_paths[expert]),
-                                predictions=str(current_audit_paths[expert]),
-                                prediction_sha256=digest(current_audit_paths[expert]),
-                                checkpoint='base')
-        if split == 'dev':
-            dev_report = score(dev, current_dev_maps[expert])
-            write_json(run_root/'baseline'/expert/'dev_report.json', dev_report)
-            accepted[expert]['dev_score'] = dev_report[metric]
-    write_json(run_root/'baseline_scores.json', accepted)
+    baseline_path = run_root/'baseline_scores.json'
+    base_inputs = {
+        e: dict(adapter=None, checkpoint='base', dev_predictions=str(current_dev_paths[e]),
+                dev_prediction_sha256=digest(current_dev_paths[e]), predictions=str(current_audit_paths[e]),
+                prediction_sha256=digest(current_audit_paths[e])) for e in EXPERTS}
+    accepted = json.loads(baseline_path.read_text()) if baseline_path.is_file() else None
+    required_scores = {'audit_score', 'rover_audit_score', score_key}
+    if (isinstance(accepted, dict) and set(accepted) == set(EXPERTS) and all(
+            isinstance(accepted[e], dict) and base_inputs[e].items() <= accepted[e].items()
+            and all(type(accepted[e].get(k)) in (int, float) and math.isfinite(accepted[e][k])
+                    for k in required_scores)
+            and (run_root/'baseline'/e/'audit_report.json').is_file() for e in EXPERTS)):
+        print(f'Reusing verified {baseline_path}', flush=True)
+    else:
+        current_dev_maps = {e: load_predictions(current_dev_paths[e]) for e in EXPERTS}
+        current_audit_maps = {e: load_predictions(current_audit_paths[e]) for e in EXPERTS}
+        baseline_reliability = calibrate(dev, current_dev_maps, EXPERTS)
+        baseline_rover = score(audit, rover_predictions(audit, current_audit_maps, baseline_reliability))
+        accepted = {}
+        for expert in EXPERTS:
+            report = score(audit, current_audit_maps[expert])
+            write_json(run_root/'baseline'/expert/'audit_report.json', report)
+            accepted[expert] = dict(base_inputs[expert], audit_score=report[metric],
+                                    rover_audit_score=baseline_rover[metric])
+            if split == 'dev':
+                dev_report = score(dev, current_dev_maps[expert])
+                write_json(run_root/'baseline'/expert/'dev_report.json', dev_report)
+                accepted[expert]['dev_score'] = dev_report[metric]
+        write_json(baseline_path, accepted)
     ledger = run_root/'audit_submission_history.jsonl'
     recorded = set()
     if ledger.exists():
@@ -993,16 +1002,29 @@ def _run_locked(config, run_root):
             if not receipt['updates']:
                 break
             continue
-        frozen_json(iteration/'input_checkpoints.json', accepted)
+        checkpoints_path = iteration/'input_checkpoints.json'
+        policy_path = iteration/'rover_policy.json'
+        if policy_path.exists() and not checkpoints_path.is_file():
+            raise ValueError(f'missing input checkpoints for {policy_path}')
+        frozen_json(checkpoints_path, accepted)
         current_dev_paths = {e: Path(accepted[e]['dev_predictions']) for e in EXPERTS}
         current_audit_paths = {e: Path(accepted[e]['predictions']) for e in EXPERTS}
-        current_dev_maps = {e: load_predictions(current_dev_paths[e]) for e in EXPERTS}
+        prediction_hashes = {e: digest(p) for e, p in current_dev_paths.items()}
+        if prediction_hashes != {e: accepted[e]['dev_prediction_sha256'] for e in EXPERTS}:
+            raise ValueError(f'accepted dev predictions changed: {checkpoints_path}')
+        policy_inputs = dict(dev_manifest_sha256=inputs['dev_manifest'], prediction_hashes=prediction_hashes,
+                             audit_manifest_sha256=inputs['audit_manifest'])
+        if policy_path.is_file():
+            reliability = json.loads(policy_path.read_text())
+            if any(reliability.get(k) != v for k, v in policy_inputs.items()):
+                raise ValueError(f'frozen policy inputs changed: {policy_path}')
+            print(f'Reusing verified {policy_path}', flush=True)
+        else:
+            current_dev_maps = {e: load_predictions(current_dev_paths[e]) for e in EXPERTS}
+            reliability = calibrate(dev, current_dev_maps, EXPERTS)
+            reliability.update(policy_inputs)
+            frozen_json(policy_path, reliability)
         current_audit_maps = {e: load_predictions(current_audit_paths[e]) for e in EXPERTS}
-        reliability = calibrate(dev, current_dev_maps, EXPERTS)
-        reliability.update(dev_manifest_sha256=inputs['dev_manifest'],
-                          prediction_hashes={e: digest(p) for e, p in current_dev_paths.items()})
-        reliability['audit_manifest_sha256'] = inputs['audit_manifest']
-        frozen_json(iteration/'rover_policy.json', reliability)
         current_rover_score = score(audit, rover_predictions(audit, current_audit_maps, reliability))[metric]
         if predecoded is not None:
             receipt_path = config.get('predecoded_train_predictions_receipt')
