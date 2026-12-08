@@ -1,0 +1,44 @@
+{
+  "train_manifest": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_full_dev_test_gt_8dcu_20261201/train.jsonl",
+  "train_rows": 75443,
+  "rows": 75443,
+  "train_manifest_sha256": "85ce09cbab1f9ae87a2ce597f0f4fbec70839be95f12af3ebf2a2ae773b50e08",
+  "dev": {
+    "path": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/data/dev.jsonl",
+    "sha256": "abc223cdad3a0a10f9853895b511e1d5c52c67f71272af43dcb91b0a07f27690",
+    "rows": 74617
+  },
+  "test": {
+    "path": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/evaluator/audit_manifest.jsonl",
+    "sha256": "a737a5611210845273d44a0f5f2e18097182d3cdb7721c2cf6e8d691d165e350",
+    "rows": 75443
+  },
+  "overlap_ids": 74617,
+  "test_only_ids": 826,
+  "dev_only_ids": 0,
+  "dedup_key": "sample_id",
+  "order": "full Test canonical order",
+  "data_policy": "In-sample: train on deduplicated Dev+Test union; score official Dev and Test separately.",
+  "target_policy": "Original text for 75102 utterances; 341 non-overlapping spans of 6 official Earnings22 parent transcripts, never hypothesis/ROVER targets.",
+  "earnings22_boundary_methods": {
+    "publisher_word_timestamps_crosschecked": 144,
+    "asr_boundary_consensus": 187,
+    "reviewed_asr_boundary": 4
+  },
+  "metadata_path": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/data/test_metadata.jsonl",
+  "metadata_sha256": "b610cc57cc02a2446c48aa1c0c9021940eae9a627ab5b3d63b23d36f81233188",
+  "alignment_audit": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_full_dev_test_gt_8dcu_20261201/earnings22_training_alignment.json",
+  "alignment_audit_sha256": "aac17deecc144acabb81430a8117c59c9b0314b84122ef87f09ad1b496f6c879",
+  "preparer_sha256": "82f9283a964ff728ae2601cde5803943d9da47d16b6e6fa75b890b5f930f5b80",
+  "dataset_counts": {
+    "earnings22_cleaned_aa_chunked": 341,
+    "monsoon_en_in": 2102,
+    "voxpopuli_cleaned_aa": 628,
+    "librispeech_test_clean": 2620,
+    "librispeech_test_other": 2939,
+    "ami_cleaned": 7715,
+    "gigaspeech_cleaned": 18757,
+    "spgispeech": 39341,
+    "urgent2024": 1000
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "status": "complete",
+  "rows": 9465602,
+  "output": "RSI-sure-tagger-base/runs/qwen3_rsi4_full_gt_24dcu_v1/train_gt_v2.jsonl",
+  "output_bytes": 6011315128,
+  "candidate_sha256": "586b50780b209e553ea8b3926387242f4226bae8e0443ae04693ec90723d442e"
+}

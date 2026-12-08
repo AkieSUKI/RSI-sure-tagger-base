@@ -1,0 +1,8 @@
+{
+  "status": "complete",
+  "rows": 9465602,
+  "candidate_path": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_rsi4_full_gt_24dcu_v1/../openasr_rsi_upstream_train_v1/upstream_teachers/train_candidates.jsonl.gz",
+  "candidate_sha256": "586b50780b209e553ea8b3926387242f4226bae8e0443ae04693ec90723d442e",
+  "output": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_rsi4_full_gt_24dcu_v1/train_gt.jsonl",
+  "output_sha256": "4fbc0e363024e0d363504763472abea5d1501bded1bf2aede8736a3220bd6466"
+}

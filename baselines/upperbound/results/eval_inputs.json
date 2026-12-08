@@ -1,0 +1,17 @@
+{
+  "dev": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/data/dev.jsonl",
+  "test": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/evaluator/audit_manifest.jsonl",
+  "metadata": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/data/test_metadata.jsonl",
+  "train": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_full_dev_test_gt_8dcu_20261201/train.jsonl",
+  "cache": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130",
+  "train_sha256": "85ce09cbab1f9ae87a2ce597f0f4fbec70839be95f12af3ebf2a2ae773b50e08",
+  "test_sha256": "a737a5611210845273d44a0f5f2e18097182d3cdb7721c2cf6e8d691d165e350",
+  "dev_sha256": "abc223cdad3a0a10f9853895b511e1d5c52c67f71272af43dcb91b0a07f27690",
+  "metadata_sha256": "b610cc57cc02a2446c48aa1c0c9021940eae9a627ab5b3d63b23d36f81233188",
+  "cached_report_sha256": "78b59749df43ac8463822b2efff06944f6bd992f30d985b4d4cfee466a7fd590",
+  "sets": {
+    "test": 75443,
+    "dev": 74617,
+    "test_only": 826
+  }
+}

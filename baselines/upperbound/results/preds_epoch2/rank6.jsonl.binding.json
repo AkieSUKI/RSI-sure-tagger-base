@@ -1,0 +1,24 @@
+{
+  "model": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_full_dev_test_gt_8dcu_20261201/jobs/job-179643872455855349861-huifei-wang-sx/attempt0/model",
+  "weights": {
+    "model-00001-of-00002.safetensors": [
+      4981095680,
+      1796457955000000000
+    ],
+    "model-00002-of-00002.safetensors": [
+      3171200384,
+      1796457961000000000
+    ]
+  },
+  "config_sha256": "2e74a751548b8ad7d7526d29365ad8144c345d8b412b1152d25dc6698452712f",
+  "manifest_sha256": "a737a5611210845273d44a0f5f2e18097182d3cdb7721c2cf6e8d691d165e350",
+  "worker_sha256": "f459b6027eca72620fdd858b6229b4e1f688a82a2e7027e1a2febfbcd72b784e",
+  "core_sha256": "08ad00a4b43a88362fb42135b0c7596b567be24268831759bb4f88477678d8d3",
+  "rank": 6,
+  "world_size": 8,
+  "language": "English",
+  "max_new_tokens": 256,
+  "batch_size": 48,
+  "max_batch_seconds": 560,
+  "dtype": "bfloat16"
+}

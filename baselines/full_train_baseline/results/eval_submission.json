@@ -1,0 +1,10 @@
+{
+  "job_id": "job-179662510067573353252-huifei-wang-sx",
+  "nnodes": 8,
+  "gpus_per_node": 4,
+  "world_size": 32,
+  "model_dir": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_rsi4_full_gt_24dcu_v1/checkpoints",
+  "eval_dir": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_rsi4_full_gt_24dcu_v1/eval_full_test",
+  "queue": "pdgpu-k100",
+  "status": "submitted"
+}

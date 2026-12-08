@@ -1,0 +1,31 @@
+{
+  "model": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_rsi4_full_gt_24dcu_v1/checkpoints",
+  "model_receipt": {
+    "status": "complete",
+    "epochs": 1.0,
+    "learning_rate": 3e-06,
+    "train_file": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_rsi4_full_gt_24dcu_v1/train_gt_v2.jsonl"
+  },
+  "world_size": 32,
+  "dev": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/data/dev.jsonl",
+  "test": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/evaluator/audit_manifest.jsonl",
+  "metadata": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/data/test_metadata.jsonl",
+  "cache": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130",
+  "base": "/hpc_stor01/project/ezkws/ai-aps/qwen3_asr/pretrained_models/Qwen3-ASR-1.7B",
+  "base_extra_dir": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_full_dev_test_gt_8dcu_20261201/eval/base_extra",
+  "sets": {
+    "dev": 74617,
+    "test": 75443,
+    "test_only": 826
+  },
+  "overlap": {
+    "status": "skipped"
+  },
+  "test_sha256": "a737a5611210845273d44a0f5f2e18097182d3cdb7721c2cf6e8d691d165e350",
+  "dev_sha256": "abc223cdad3a0a10f9853895b511e1d5c52c67f71272af43dcb91b0a07f27690",
+  "metadata_sha256": "b610cc57cc02a2446c48aa1c0c9021940eae9a627ab5b3d63b23d36f81233188",
+  "test_only_sha256": "038e62f02bb8dd1d9d34fc6150406b2813f49fa0ee4e52313b6ba0ff5acf9d7a",
+  "receipt_sha256": "d7d7042b5765d4145a54e8c99db3da52a50f1fb1917a5ae79cba3d32327f32bf",
+  "model_config_sha256": "2e74a751548b8ad7d7526d29365ad8144c345d8b412b1152d25dc6698452712f",
+  "cached_report_sha256": "78b59749df43ac8463822b2efff06944f6bd992f30d985b4d4cfee466a7fd590"
+}

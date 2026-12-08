@@ -1,0 +1,30 @@
+{
+  "model": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_rsi4_full_gt_24dcu_v1/checkpoints",
+  "weights": {
+    "model-00001-of-00002.safetensors": [
+      4981095680,
+      1796602000000000000
+    ],
+    "model-00002-of-00002.safetensors": [
+      3171200384,
+      1796602006000000000
+    ]
+  },
+  "receipt": {
+    "status": "complete",
+    "epochs": 1.0,
+    "learning_rate": 3e-06,
+    "train_file": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_rsi4_full_gt_24dcu_v1/train_gt_v2.jsonl"
+  },
+  "config_sha256": "2e74a751548b8ad7d7526d29365ad8144c345d8b412b1152d25dc6698452712f",
+  "manifest_sha256": "a737a5611210845273d44a0f5f2e18097182d3cdb7721c2cf6e8d691d165e350",
+  "worker_sha256": "6b929f16f83451676c0a0509c90be858afb480492945924ff502a2f27aed22d4",
+  "core_sha256": "08ad00a4b43a88362fb42135b0c7596b567be24268831759bb4f88477678d8d3",
+  "rank": 22,
+  "world_size": 32,
+  "language": "English",
+  "max_new_tokens": 256,
+  "batch_size": 48,
+  "max_batch_seconds": 560,
+  "dtype": "bfloat16"
+}
