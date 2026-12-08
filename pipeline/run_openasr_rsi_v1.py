@@ -15,6 +15,7 @@ import concurrent.futures
 import fcntl
 import gzip
 import hashlib
+import heapq
 import itertools
 import json
 import math
@@ -23,6 +24,7 @@ import queue
 from pathlib import Path
 import subprocess
 import sys
+import uuid
 
 from rsi_fusion import EXPERTS, expert_vote_weights, fuse
 from rsi_metrics import calibrate, score, NORMALIZER_ROOT
@@ -326,8 +328,11 @@ def backend_run(config, expert, action, values, log, device=0):
     backend = config['experts'][expert]
     substitutions = dict(values, model=backend['model'], expert=expert, device=device)
     command = [part.format_map({k: str(v) for k, v in substitutions.items()}) for part in backend[action]]
-    if action == 'decode' and 'shard_count' in values:
-        command += ['--shard-rank', str(values['shard_rank']), '--shard-count', str(values['shard_count'])]
+    if action == 'decode':
+        if 'shard_count' in values:
+            command += ['--shard-rank', str(values['shard_rank']), '--shard-count', str(values['shard_count'])]
+        if values.get('row_indices_file'):
+            command += ['--row-indices-file', str(values['row_indices_file'])]
     if action == 'train':
         # Keep old route configs loadable while extending the worker contract
         # with epoch-based training and restartable optimization state.
@@ -371,8 +376,16 @@ def backend_run(config, expert, action, values, log, device=0):
     # coordinators, but is opt-in so an 8-GPU task cannot sit idle while it
     # launches a second fleet behind the scheduler.
     execution_mode = os.environ.get('RSI_EXECUTION_MODE', 'auto').lower()
-    if execution_mode not in ('auto', 'local', 'remote'):
-        raise ValueError('RSI_EXECUTION_MODE must be auto, local, or remote')
+    if execution_mode not in ('auto', 'local', 'remote', 'fleet'):
+        raise ValueError('RSI_EXECUTION_MODE must be auto, local, remote, or fleet')
+    if execution_mode == 'fleet':
+        from fleet_queue import FleetClient
+        queue_dir = Path(os.environ.get('RSI_FLEET_QUEUE_DIR') or config.get('fleet_queue_dir')
+                         or (Path(config['run_root']) / 'fleet_queue'))
+        job_id = f'{expert}-{action}-{uuid.uuid4().hex}'
+        return FleetClient(queue_dir).submit_and_wait(
+            job_id=job_id, command=command, env=env, log_path=log,
+            append_log=(action == 'decode'), priority=0 if action == 'train' else 10)
     use_remote = bool(config.get('remote_execution')) and execution_mode != 'local'
     if execution_mode == 'remote' and not config.get('remote_execution'):
         raise ValueError('RSI_EXECUTION_MODE=remote requires remote_execution config')
@@ -398,41 +411,78 @@ def ordered_shard_predictions(manifest, outputs):
         raise ValueError('sharded decoder has extra output rows')
 
 
-def _decode_identity_matches_legacy(saved, expected):
-    """Match a verified cache across a controller-only code revision."""
+def _duration_balanced_indices(manifest, count):
+    durations = [float(row.get('duration_sec') or 1.0) for row in read_rows(manifest)]
+    shards = [[] for _ in range(count)]
+    loads = [(0.0, rank) for rank in range(count)]
+    for index in sorted(range(len(durations)), key=durations.__getitem__, reverse=True):
+        load, rank = loads[0]
+        shards[rank].append(index)
+        heapq.heapreplace(loads, (load + durations[index], rank))
+    return [sorted(indices) for indices in shards]
+
+
+def ordered_indexed_predictions(manifest, shard_indices, outputs):
+    if len(shard_indices) != len(outputs):
+        raise ValueError('shard count differs from output count')
+
+    def indexed_rows(indices, path):
+        for index, row in itertools.zip_longest(indices, read_rows(path)):
+            if index is None or row is None:
+                raise ValueError('sharded decoder output count differs from indices')
+            yield index, row
+
+    streams = [indexed_rows(indices, path) for indices, path in zip(shard_indices, outputs)]
+    merged = heapq.merge(*streams, key=lambda item: item[0])
+    for index, (source, item) in enumerate(itertools.zip_longest(read_rows(manifest), merged)):
+        if (source is None or item is None or item[0] != index
+                or source['sample_id'] != item[1].get('sample_id')):
+            raise ValueError('sharded decoder output count/order differs from manifest')
+        if item[1].get('status') not in ('ok', 'empty'):
+            raise ValueError('sharded decoder has a technical failure')
+        yield item[1]
+
+
+def _decode_identity_matches_legacy(saved, expected, config=None):
     if not isinstance(saved, dict):
         return False
-    return all(key == 'code_sha256' or saved.get(key) == value
-               for key, value in expected.items())
+    if saved.get('adapter_sha256') is not None or expected.get('adapter_sha256') is not None:
+        return saved == expected
+    ignored = {'code_sha256'}
+    if (config or {}).get('reuse_base_cache_any_shards', False):
+        ignored.update(('decode_shards', 'decode_scheduler', 'decode_command', 'decode_code_sha256'))
+    return ({k: v for k, v in saved.items() if k not in ignored}
+            == {k: v for k, v in expected.items() if k not in ignored})
 
 
-def _find_legacy_decode_cache(cache, expert, identity):
-    root = Path(cache) / expert
-    if not root.is_dir():
-        return None
-    for receipt_path in root.glob('*/predictions.jsonl.receipt.json'):
-        try:
-            receipt = json.loads(receipt_path.read_text())
-            # Older dynamic-shard receipts did not include the final output
-            # path.  Their receipt lives beside the deterministic output, so
-            # recover that path before checking the artifact hash.
-            output_value = receipt.get('output')
-            output = (Path(output_value) if output_value
-                      else receipt_path.parent / 'predictions.jsonl.gz')
-            if (output.is_file()
-                    and _decode_identity_matches_legacy(receipt.get('identity'), identity)
-                    and digest(output) == receipt.get('output_sha256')):
-                return output
-        except (OSError, ValueError, TypeError, KeyError):
-            continue
+def _find_legacy_decode_cache(config, cache, expert, identity):
+    for base in [Path(cache), *map(Path, config.get('legacy_cache_roots', []))]:
+        for receipt_path in (base / expert).glob('*/predictions.jsonl.receipt.json'):
+            try:
+                receipt = json.loads(receipt_path.read_text())
+                # Older dynamic-shard receipts did not include the final output
+                # path.  Their receipt lives beside the deterministic output, so
+                # recover that path before checking the artifact hash.
+                output_value = receipt.get('output')
+                output = (Path(output_value) if output_value
+                          else receipt_path.parent / 'predictions.jsonl.gz')
+                if (output.is_file()
+                        and _decode_identity_matches_legacy(receipt.get('identity'), identity, config)
+                        and digest(output) == receipt.get('output_sha256')):
+                    return output
+            except (OSError, ValueError, TypeError, KeyError):
+                continue
     return None
 
 
 def cached_decode(config, expert, manifest, checkpoint, cache, model_hash, device=0, gpu_slots=None):
     """Reuse only the same base/adapter, manifest, decoder and output hash."""
     slots = [device] if gpu_slots is None else gpu_slots
+    if gpu_slots is None and int(config.get('eval_decode_shards', 1) or 1) > 1:
+        slots = list(range(int(config['eval_decode_shards'])))
+    balanced = len(slots) > 1 and bool(config.get('duration_balanced_sharding', False))
     identity = _decode_identity(config, expert, manifest, checkpoint, model_hash,
-                                len(slots), scheduler='fixed_shards')
+                                len(slots), scheduler='duration_balanced_shards' if balanced else 'fixed_shards')
     key = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
     output = Path(cache) / expert / key / 'predictions.jsonl.gz'
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -450,20 +500,29 @@ def _cached_decode_locked(config, expert, manifest, checkpoint, cache, slots, id
         if receipt['identity'] != identity or digest(output) != receipt['output_sha256']:
             raise ValueError('decode cache identity or output changed')
         return output
-    legacy = _find_legacy_decode_cache(cache, expert, identity)
+    legacy = _find_legacy_decode_cache(config, cache, expert, identity)
     if legacy is not None:
         return legacy
+    shard_indices = (_duration_balanced_indices(manifest, len(slots))
+                     if identity['decode_scheduler'] == 'duration_balanced_shards' else None)
+
     def shard(rank):
         destination = output if len(slots) == 1 else output.parent/f'shard-{rank:03d}.jsonl.gz'
         log = output.parent/('decode.log' if len(slots) == 1 else f'decode-{rank:03d}.log')
+        selection = dict(shard_rank=rank, shard_count=len(slots))
+        if shard_indices is not None:
+            idx_path = output.parent / f'shard-{rank:03d}.indices.json'
+            write_json(idx_path, shard_indices[rank])
+            selection['row_indices_file'] = str(idx_path)
         backend_run(config, expert, 'decode', dict(manifest=manifest, output=destination,
                     adapter=checkpoint or '', seed=config.get('seed', 20261118), decode_identity=identity,
-                    shard_rank=rank, shard_count=len(slots)), log, slots[rank])
+                    **selection), log, slots[rank])
         return destination
     with concurrent.futures.ThreadPoolExecutor(max_workers=len(slots)) as pool:
         shard_outputs = list(pool.map(shard, range(len(slots))))
     if len(slots) > 1:
-        write_rows(output, ordered_shard_predictions(manifest, shard_outputs))
+        write_rows(output, ordered_indexed_predictions(manifest, shard_indices, shard_outputs)
+                   if shard_indices is not None else ordered_shard_predictions(manifest, shard_outputs))
     count = 0
     for source, pred in itertools.zip_longest(read_rows(manifest), read_rows(output)):
         if source is None or pred is None or source['sample_id'] != pred['sample_id']:
@@ -536,7 +595,7 @@ def _dynamic_plan(config, expert, manifest, checkpoint, cache, model_hash, gpu_s
             raise ValueError('dynamic decode cache identity or output changed')
         return dict(expert=expert, output=output, identity=identity, shard_count=shard_count,
                     complete=True, jobs=[])
-    legacy = _find_legacy_decode_cache(cache, expert, identity)
+    legacy = _find_legacy_decode_cache(config, cache, expert, identity)
     if legacy is not None:
         return dict(expert=expert, output=legacy, identity=identity, shard_count=shard_count,
                     complete=True, jobs=[])

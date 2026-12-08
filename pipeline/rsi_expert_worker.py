@@ -8,6 +8,8 @@ adapter. A smoke action verifies one gradient step and serialization reload.
 """
 from __future__ import annotations
 import argparse
+from collections import deque
+import concurrent.futures
 import hashlib
 import itertools
 import json
@@ -184,24 +186,27 @@ class Backend:
         for group in optimizer.param_groups:
             group['lr'] = learning_rate
         optimizer.zero_grad(set_to_none=True)
-        total_loss = 0.0
-        for row in rows:
+        loss_total_t = None
+        for entry in rows:
+            row, wave = entry if isinstance(entry, tuple) else (entry, None)
             label = str(row.get('label') or '').strip()
             if not label or row.get('train_target_type') != 'weighted_rover_pseudo_label':
                 raise ValueError('only finalized ROVER pseudo-label targets can train experts')
-            loss = self.loss(read_wave(row), label)
-            if not torch.isfinite(loss):
-                raise RuntimeError('nonfinite loss')
+            loss = self.loss(read_wave(row) if wave is None else wave, label)
             # All five native losses accept a single utterance. Stream each
             # backward pass to compute the mean over this effective batch
             # without retaining multiple model graphs. The tail uses its real size.
             (loss / len(rows)).backward()
-            total_loss += float(loss.detach())
+            if loss_total_t is None:
+                loss_total_t = torch.zeros_like(loss, dtype=torch.float64)
+            loss_total_t.add_(loss.detach())
+        if loss_total_t is not None and not torch.isfinite(loss_total_t):
+            raise ValueError("non-finite loss")
         if not any(p.grad is not None for p in self.trainable.values()):
             raise RuntimeError('loss is disconnected from the trainable interface')
         norm = torch.nn.utils.clip_grad_norm_(self.trainable.values(), 1., error_if_nonfinite=True)
         optimizer.step()
-        return total_loss / len(rows), float(norm)
+        return loss_total_t.item() / len(rows), float(norm)
 
     def _restore_segment(self, checkpoint, binding, optimizer):
         torch = self.torch
@@ -264,23 +269,42 @@ class Backend:
         if not start < target or len(history) != start:
             raise ValueError('invalid resume step or incomplete training history')
 
-        current_epoch = -1
-        for step in range(start + 1, target + 1):
-            epoch, update = divmod(step - 1, updates_per_epoch)
-            if epoch != current_epoch:
-                # Derive the permutation from original order even on mid-epoch resume.
-                order = list(range(len(rows)))
-                random.Random(seed + epoch).shuffle(order)
-                current_epoch = epoch
-            begin = update * batch_rows
-            indices = order[begin:begin + batch_rows]
-            actual_lr = segment_lr(step, total_steps, warmup_steps, lr, lr_scale, min_lr_scale, scheduler_name)
-            loss, norm = self._update([rows[i] for i in indices], optimizer, actual_lr)
-            record = dict(step=step, epoch=epoch + 1, loss=loss, gradient_norm=norm,
-                          learning_rate=actual_lr, batch_rows=len(indices),
-                          samples_seen=epoch * len(rows) + begin + len(indices))
-            history.append(record)
-            print(json.dumps(record), flush=True)
+        def batches():
+            current_epoch = -1
+            for step in range(start + 1, target + 1):
+                epoch, update = divmod(step - 1, updates_per_epoch)
+                if epoch != current_epoch:
+                    # Derive the permutation from original order even on mid-epoch resume.
+                    order = list(range(len(rows)))
+                    random.Random(seed + epoch).shuffle(order)
+                    current_epoch = epoch
+                begin = update * batch_rows
+                indices = order[begin:begin + batch_rows]
+                yield step, epoch, begin, indices
+
+        pool = concurrent.futures.ThreadPoolExecutor(max_workers=4)
+        pending = deque()
+        try:
+            scheduled = batches()
+            while True:
+                # Bound prefetch to the current and next effective batch.
+                for step, epoch, begin, indices in itertools.islice(scheduled, 2 - len(pending)):
+                    futures = [(rows[i], pool.submit(read_wave, rows[i])) for i in indices]
+                    pending.append((step, epoch, begin, futures))
+                if not pending:
+                    break
+                step, epoch, begin, futures = pending.popleft()
+                batch = [(row, future.result()) for row, future in futures]
+                actual_lr = segment_lr(step, total_steps, warmup_steps, lr, lr_scale, min_lr_scale, scheduler_name)
+                loss, norm = self._update(batch, optimizer, actual_lr)
+                record = dict(step=step, epoch=epoch + 1, loss=loss, gradient_norm=norm,
+                              learning_rate=actual_lr, batch_rows=len(batch),
+                              samples_seen=epoch * len(rows) + begin + len(batch))
+                history.append(record)
+                print(json.dumps(record), flush=True)
+                del batch, futures
+        finally:
+            pool.shutdown(wait=True, cancel_futures=True)
         state = self._adapter_state()
         if any(not value.isfinite().all() for value in state.values()):
             raise RuntimeError('nonfinite adapter state')

@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -98,6 +99,8 @@ def arguments(argv=None):
     parser.add_argument("--expert", required=True, choices=sorted(DEFAULT_BATCHES))
     parser.add_argument("--model", type=Path, required=True)
     parser.add_argument("--manifest", type=Path, required=True)
+    parser.add_argument("--row-indices-file", type=Path,
+                        help="ordered JSON array of 0-based manifest row indices instead of round-robin sharding")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--adapter", default="")
     parser.add_argument("--seed", type=int, default=20261118)
@@ -121,7 +124,7 @@ def arguments(argv=None):
     return args
 
 
-def _binding(args):
+def _binding(args, row_indices_bytes=None):
     identity = {
         "expert": args.expert,
         "manifest_sha256": digest(args.manifest),
@@ -147,6 +150,11 @@ def _binding(args):
         files.append(vendor / "canary_gen.py")
     elif args.expert == "hojo_asr_v1":
         files.append(vendor / "hojo_gen.py")
+
+    if args.row_indices_file is not None:
+        if row_indices_bytes is None:
+            row_indices_bytes = args.row_indices_file.read_bytes()
+        identity["row_indices_sha256"] = hashlib.sha256(row_indices_bytes).hexdigest()
 
     return {**parent, **identity, "decoder": "rsi_decode_v2",
             "batch_size": args.batch_size, "window_rows": args.window_rows,
@@ -175,9 +183,22 @@ def _load(args):
 
 def main(argv=None):
     args = arguments(argv)
-    binding = _binding(args)
-    manifest = select_shard(args.manifest, binding["manifest_sha256"], args.shard_rank,
-                            args.shard_count, args.shard_cache)
+    raw = args.row_indices_file.read_bytes() if args.row_indices_file is not None else None
+    binding = _binding(args, raw)
+    if raw is None:
+        manifest = select_shard(args.manifest, binding["manifest_sha256"], args.shard_rank,
+                                args.shard_count, args.shard_cache)
+        selected = read_rows(manifest)
+    else:
+        indices = json.loads(raw)
+        if not isinstance(indices, list):
+            raise ValueError("--row-indices-file must contain a JSON array")
+        rows = list(read_rows(args.manifest))
+        for position, idx in enumerate(indices):
+            if type(idx) is not int or not 0 <= idx < len(rows):
+                raise ValueError(f"--row-indices-file entry {position} must be an integer in [0, {len(rows)})")
+        selected = [rows[i] for i in indices]
+        del rows, indices, raw
     decoder = None
 
     def start():
@@ -186,7 +207,7 @@ def main(argv=None):
 
     try:
         receipt = decode_resumable_batched(
-            read_rows(manifest), None, args.output, binding,
+            selected, None, args.output, binding,
             batch_size=args.window_rows, checkpoint_rows=args.checkpoint_rows,
             progress=lambda event: print(json.dumps(event), flush=True),
             on_start=start,
