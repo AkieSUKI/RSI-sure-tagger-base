@@ -31,6 +31,9 @@ class EpochRouteTest(unittest.TestCase):
     def test_no_dev_improvement_stops_at_round_one_and_reports_base_on_full_test(self):
         self._run_mode('low', None, {'train_02': 1e-6}, dev_gate=True, unchanged=True)
 
+    def test_fixed_rounds_complete_and_resume_after_no_dev_improvement(self):
+        self._run_mode('low', None, {'train_02': 1e-6}, dev_gate=True, unchanged=True, fixed_rounds=True)
+
     def test_legacy_first_only_applies_only_without_a_mode_on_small_runs(self):
         legacy = dict(small_iteration=True, small_iteration_parameter_policy='first_only')
         for overrides, levels in (({}, ['low']), ({'train_lr_mode': 'both'}, ['low', 'high']),
@@ -42,7 +45,7 @@ class EpochRouteTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             runner.active_parameters({'train_lr_mode': 'medium'})
 
-    def _run_mode(self, configured, cli, expected, dev_gate=False, unchanged=False):
+    def _run_mode(self, configured, cli, expected, dev_gate=False, unchanged=False, fixed_rounds=False):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
             iteration = root / 'rounds/iteration_01'
@@ -50,6 +53,8 @@ class EpochRouteTest(unittest.TestCase):
             config = dict(run_root=tmp, selection_lambda=1.0, max_rounds=2 if unchanged else 1,
                           trainable_experts=[expert], train_batch_size=1, train_grad_accum=1,
                           train_checkpoint_interval=50)
+            if fixed_rounds:
+                config['stop_on_no_updates'] = False
             if dev_gate:
                 config['checkpoint_selection_split'] = 'dev'
             if configured is not None:
@@ -74,17 +79,18 @@ class EpochRouteTest(unittest.TestCase):
                     dict(sample_id=r['sample_id'], cluster=0, distances=[0] * 12) for r in rows])
                 metadata.extend(rows)
             runner.write_rows(config['test_metadata'], metadata)
-            labels = iteration/'train_rsi.jsonl'
-            runner.write_rows(labels, [{'sample_id': 'train0'}, {'sample_id': 'train1'}])
-            for name in ('train.jsonl', 'selection_contract.json',
-                         'candidate_quality.jsonl.gz', 'train_selection.jsonl.gz'):
-                runner.write_rows(iteration/'selection'/name, [])
+            iterations = [iteration, iteration.parent/'iteration_02'] if fixed_rounds else [iteration]
+            for directory in iterations:
+                runner.write_rows(directory/'train_rsi.jsonl', [{'sample_id': 'train0'}, {'sample_id': 'train1'}])
+                for name in ('train.jsonl', 'selection_contract.json',
+                             'candidate_quality.jsonl.gz', 'train_selection.jsonl.gz'):
+                    runner.write_rows(directory/'selection'/name, [])
 
             calls, train_calls = [], []
             def worker(argv, **kwargs):
                 self.assertEqual(argv[0], 'train')
                 opts = dict(zip(argv[1::2], argv[2::2]))
-                self.assertEqual(Path(opts['--manifest']), labels)
+                self.assertIn(Path(opts['--manifest']), [d/'train_rsi.jsonl' for d in iterations])
                 path = Path(opts['--output'])
                 path.mkdir()
                 step = int(opts['--stop-step'])
@@ -140,30 +146,34 @@ class EpochRouteTest(unittest.TestCase):
                  patch.object(runner, 'cached_decode', decode), patch.object(runner, 'cached_decode_experts', decode_bases), \
                  patch.object(rsi_metrics, 'official_aligner', return_value=align):
                 runner.main()
+                if fixed_rounds:
+                    self.assertEqual(json.loads((root/'final_report.json').read_text())['completed_rounds'], 2)
+                    runner.main()  # Follow the saved R1 and R2 receipts without repeating training.
 
             status = json.loads((root/'final_report.json').read_text())
             candidates = json.loads((iteration/'iteration_receipt.json').read_text())['candidates']
             self.assertCountEqual([r['parameter_id'] for r in candidates], expected)
             self.assertCountEqual(train_calls, [
-                (param, 2, 4, lr, step) for param, lr in expected.items() for step in (1, 2, 4)])
+                (param, 2, 4, lr, step) for _ in iterations for param, lr in expected.items() for step in (1, 2, 4)])
             for candidate in candidates:
                 param = candidate['parameter_id']
                 evaluations = [('dev_manifest', 1), ('dev_manifest', 2), ('dev_manifest', 4)]
                 if not dev_gate or (param == 'train_02' and not unchanged):
                     evaluations.append(('audit_manifest', 2))
-                self.assertEqual([(split, step) for name, split, step in calls if name == param], evaluations)
+                self.assertEqual([(split, step) for name, split, step in calls if name == param], evaluations * len(iterations))
                 self.assertEqual((candidate['epochs'], candidate['steps'], candidate['best_step']), (2, 4, 2))
                 checkpoint = Path(candidate['adapter']).parent
                 self.assertEqual(checkpoint.name, 'step_000002')
                 self.assertEqual((checkpoint.parent/'last').resolve().name, 'step_000004')
             if unchanged:
-                self.assertEqual(status['status'], 'converged')
-                self.assertEqual(status['completed_rounds'], 1)
+                self.assertEqual(status['status'], 'max_rounds' if fixed_rounds else 'converged')
+                self.assertEqual(status['completed_rounds'], len(iterations))
                 self.assertEqual(status['final_rover_report']['items'], len(rsi_metrics.DATASETS))
                 self.assertEqual(status['final_rover_report']['micro_wer'], 0.0)
                 self.assertEqual(status['accepted_checkpoints'][expert]['checkpoint'], 'base')
-                self.assertEqual(json.loads((iteration/'dev_selection.json').read_text())['accepted_updates'], {})
-                self.assertFalse((iteration.parent/'iteration_02').exists())
+                for directory in iterations:
+                    self.assertEqual(json.loads((directory/'dev_selection.json').read_text())['accepted_updates'], {})
+                self.assertEqual((iteration.parent/'iteration_02').exists(), fixed_rounds)
                 return
             if dev_gate:
                 winner = status['accepted_checkpoints'][expert]

@@ -228,6 +228,8 @@ def validate_config(config, check_inputs=True):
         raise ValueError('hybrid_mmr selection_alpha must be 0, 0.5, or 1')
     if int(config.get('max_rounds', 5)) < 1:
         raise ValueError('max_rounds must be positive')
+    if not isinstance(config.get('stop_on_no_updates', True), bool):
+        raise ValueError('stop_on_no_updates must be a boolean')
     if config.get('checkpoint_selection_split', 'audit') not in ('dev', 'audit'):
         raise ValueError('checkpoint_selection_split must be dev or audit')
     if config.get('selection_metric', 'macro_wer_9_datasets') != 'macro_wer_9_datasets':
@@ -986,6 +988,7 @@ def _run_locked(config, run_root):
                     dev_manifest_sha256=inputs['dev_manifest'],
                     audit_manifest_sha256=inputs['audit_manifest']))
     final = None
+    stop_on_no_updates = config.get('stop_on_no_updates', True)
     for iteration_index in range(1, int(config.get('max_rounds', 5))+1):
         iteration = run_root/'rounds'/f'iteration_{iteration_index:02d}'
         iteration.mkdir(parents=True, exist_ok=True)
@@ -999,7 +1002,7 @@ def _run_locked(config, run_root):
                     raise ValueError(f'resume artifact changed: {path}')
             accepted = receipt['accepted_checkpoints']
             final = receipt
-            if not receipt['updates']:
+            if stop_on_no_updates and not receipt['updates']:
                 break
             continue
         checkpoints_path = iteration/'input_checkpoints.json'
@@ -1202,13 +1205,13 @@ def _run_locked(config, run_root):
         write_json(finished, receipt)
         accepted, final = next_accepted, receipt
         write_json(run_root/'accepted_checkpoints.json', accepted)
-        if not updates:
+        if stop_on_no_updates and not updates:
             break
     final_dev_maps = {e: load_predictions(accepted[e]['dev_predictions']) for e in EXPERTS}
     final_audit_maps = {e: load_predictions(accepted[e]['predictions']) for e in EXPERTS}
     final_reliability = calibrate(dev, final_dev_maps, EXPERTS)
     final_rover_report = score(audit, rover_predictions(audit, final_audit_maps, final_reliability))
-    status = dict(status='converged' if not final['updates'] else 'max_rounds',
+    status = dict(status='converged' if stop_on_no_updates and not final['updates'] else 'max_rounds',
                   completed_rounds=final['iteration'], max_rounds=config.get('max_rounds',5),
                   accepted_checkpoints=accepted, selection=selection_rule, selection_metric=metric, selection_lambda=config['selection_lambda'],
                   trainable_experts=list(trainable_experts), frozen_base_experts=list(frozen_base_experts),

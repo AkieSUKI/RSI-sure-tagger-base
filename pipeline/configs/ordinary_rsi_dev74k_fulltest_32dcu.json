@@ -6,6 +6,7 @@
   "checkpoint_selection_split": "dev",
   "selection_metric": "macro_wer_9_datasets",
   "max_rounds": 2,
+  "stop_on_no_updates": false,
   "seed": 20261118,
   "devices": [
     "0",
