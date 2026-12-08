@@ -15,8 +15,9 @@ python3 -B pipeline/run_openasr_rsi_v1.py --config "$CONFIG" --preflight --lr-mo
 attempt=$(python3 -c 'import uuid; print(uuid.uuid4().hex)')
 printf -v cmd 'cd %q && CONFIG=%q FLEET_ATTEMPT=%q bash pipeline/run_ordinary_rsi_32dcu_vc.sh' \
   "$CONTAINER_ROOT" "$CONTAINER_ROOT/${CONFIG#"$ROOT"/}" "$attempt"
+NUM_TASK=${NUM_TASK:-8}
 args=(vc submit --type pytorch --partition pdgpu-k100 --project english-curation --image "$IMAGE" --job "$JOB"
-  --num-task 8 --cpu-per-task 32 --mem-per-task 192G --gpu-per-task 4 --enable-rdma 0 --dir "$CONTAINER_ROOT"
+  --num-task "$NUM_TASK" --cpu-per-task 32 --mem-per-task 192G --gpu-per-task 4 --enable-rdma 0 --dir "$CONTAINER_ROOT"
   --volume "$ROOT_HOST:$CONTAINER_ROOT"
   --volume "/aistor/hpc_stor01/home/tao.liu01:/aistor/hpc_stor01/home/tao.liu01:ro"
   --volume "/aistor/hpc_stor01/home/tao.liu01:/hpc_stor01/home/tao.liu01:ro"
