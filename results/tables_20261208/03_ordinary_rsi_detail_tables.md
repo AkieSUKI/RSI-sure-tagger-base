@@ -36,9 +36,40 @@
 | **Ark-ASR-3B** | 5.6661% / 4.0343% | 5.7970% / 4.0488% | 5.7970% / 4.0488% | 沿用 R1 step 450 | +0.1309 pp / +0.0145 pp |
 | **Parakeet-TDT-0.6B-v2** | 5.4745% / 4.0101% | 5.4745% / 4.0101% | 5.4745% / 4.0101% | 沿用 Base | +0.0000 pp / +0.0000 pp |
 
-当轮 Test 列展示 Dev 门控后采用的权重。纯报告候选的全量 Test 补评另记在路线的 `posthoc_test/candidate_test_results.json`，不参与任何轮次的门控。
+当轮 Test 列展示 Dev 门控后采用的权重。另有 7 个未通过 Dev 门控的最佳候选做报告性全量 Test 补评，不参与任何轮次的门控，也不改变上表正式成绩。16 卡作业 `job-179677188214754594484-huifei-wang-sx` 于 **2026-12-09 09:43（北京时间）失败终止**（`vc` 状态 `Failed`，容器 exit code 1）。已完成全量解码并生成合并回执的候选为 R1 Hojo、R1 Parakeet、R2 Canary、R2 Ark、R2 Parakeet；R2 Hojo 完成 30/32 分片，R2 Qwen3 尚未解码。作业未生成 `candidate_test_results.json`，因此这些补评候选暂无可确认的全量 Test 得分。日志显示失败发生在 R2 Hojo 解码 HIP 显存溢出后。实时状态见[作业状态文件](../../runs/openasr_rsi_upstream_train_v1/routes/ordinary_rsi_dev74k_fulltest_20261208_epoch225_450/posthoc_test/job-179673380863581393292-huifei-wang-sx/status.json)。
 
 辅助融合 ROVER 的 R0 → R1 → R2 Macro WER 为 4.5536% → 4.5061% → 4.5061%，最终 Micro WER 为 3.3312%。
+
+## 各决策点的 Dev WER
+
+每个分数链接到该检查点在 74,617 条 Dev 上的原始评分。两列依次列出九域 Macro WER 和全语料 Micro WER。每轮先选 Macro WER 较低的一步，再与该专家轮初采用的权重比较。只有 Macro WER 严格下降才更新权重。
+
+| 专家 | 轮次 | 第 225 步 Dev Macro / Micro | 第 450 步 Dev Macro / Micro | 本轮最佳步 | 轮初权重及 Dev Macro | 轮末采用权重 |
+|---|---|---:|---:|---:|---|---|
+| **Qwen3-ASR-1.7B** | R1 | [4.4885% / 4.0900%](../../runs/openasr_rsi_upstream_train_v1/routes/ordinary_rsi_dev74k_fulltest_20261208_epoch225_450/rounds/iteration_01/experts/qwen3_asr_1_7b_hf/candidates/train_02/model/checkpoints/step_000225/dev_metrics.json) | [4.4856% / 4.1626%](../../runs/openasr_rsi_upstream_train_v1/routes/ordinary_rsi_dev74k_fulltest_20261208_epoch225_450/rounds/iteration_01/experts/qwen3_asr_1_7b_hf/candidates/train_02/model/checkpoints/step_000450/dev_metrics.json) | 450 | Base（4.4878%） | 采用 R1 step 450 |
+| Canary-Qwen-2.5B | R1 | [4.8525% / 3.4975%](../../runs/openasr_rsi_upstream_train_v1/routes/ordinary_rsi_dev74k_fulltest_20261208_epoch225_450/rounds/iteration_01/experts/canary_qwen_2_5b/candidates/train_02/model/checkpoints/step_000225/dev_metrics.json) | [4.8477% / 3.4988%](../../runs/openasr_rsi_upstream_train_v1/routes/ordinary_rsi_dev74k_fulltest_20261208_epoch225_450/rounds/iteration_01/experts/canary_qwen_2_5b/candidates/train_02/model/checkpoints/step_000450/dev_metrics.json) | 450 | Base（4.8602%） | 采用 R1 step 450 |
+| Hojo-ASR-v1 | R1 | [4.8208% / 3.1759%](../../runs/openasr_rsi_upstream_train_v1/routes/ordinary_rsi_dev74k_fulltest_20261208_epoch225_450/rounds/iteration_01/experts/hojo_asr_v1/candidates/train_02/model/checkpoints/step_000225/dev_metrics.json) | [4.8373% / 3.1789%](../../runs/openasr_rsi_upstream_train_v1/routes/ordinary_rsi_dev74k_fulltest_20261208_epoch225_450/rounds/iteration_01/experts/hojo_asr_v1/candidates/train_02/model/checkpoints/step_000450/dev_metrics.json) | 225 | Base（4.8074%） | 沿用 Base |
+| Ark-ASR-3B | R1 | [5.0707% / 3.8027%](../../runs/openasr_rsi_upstream_train_v1/routes/ordinary_rsi_dev74k_fulltest_20261208_epoch225_450/rounds/iteration_01/experts/ark_asr_3b/candidates/train_02/model/checkpoints/step_000225/dev_metrics.json) | [5.0634% / 3.8027%](../../runs/openasr_rsi_upstream_train_v1/routes/ordinary_rsi_dev74k_fulltest_20261208_epoch225_450/rounds/iteration_01/experts/ark_asr_3b/candidates/train_02/model/checkpoints/step_000450/dev_metrics.json) | 450 | Base（5.0709%） | 采用 R1 step 450 |
+| Parakeet-TDT-0.6B-v2 | R1 | [5.0203% / 3.7884%](../../runs/openasr_rsi_upstream_train_v1/routes/ordinary_rsi_dev74k_fulltest_20261208_epoch225_450/rounds/iteration_01/experts/parakeet_tdt_0_6b_v2/candidates/train_02/model/checkpoints/step_000225/dev_metrics.json) | [5.0199% / 3.7890%](../../runs/openasr_rsi_upstream_train_v1/routes/ordinary_rsi_dev74k_fulltest_20261208_epoch225_450/rounds/iteration_01/experts/parakeet_tdt_0_6b_v2/candidates/train_02/model/checkpoints/step_000450/dev_metrics.json) | 450 | Base（5.0175%） | 沿用 Base |
+| **Qwen3-ASR-1.7B** | R2 | [4.4929% / 4.0985%](../../runs/openasr_rsi_upstream_train_v1/routes/ordinary_rsi_dev74k_fulltest_20261208_epoch225_450/rounds/iteration_02/experts/qwen3_asr_1_7b_hf/candidates/train_02/model/checkpoints/step_000225/dev_metrics.json) | [4.4863% / 4.1732%](../../runs/openasr_rsi_upstream_train_v1/routes/ordinary_rsi_dev74k_fulltest_20261208_epoch225_450/rounds/iteration_02/experts/qwen3_asr_1_7b_hf/candidates/train_02/model/checkpoints/step_000450/dev_metrics.json) | 450 | R1 step 450（4.4856%） | 沿用 R1 step 450 |
+| Canary-Qwen-2.5B | R2 | [4.8527% / 3.4993%](../../runs/openasr_rsi_upstream_train_v1/routes/ordinary_rsi_dev74k_fulltest_20261208_epoch225_450/rounds/iteration_02/experts/canary_qwen_2_5b/candidates/train_02/model/checkpoints/step_000225/dev_metrics.json) | [4.8495% / 3.4997%](../../runs/openasr_rsi_upstream_train_v1/routes/ordinary_rsi_dev74k_fulltest_20261208_epoch225_450/rounds/iteration_02/experts/canary_qwen_2_5b/candidates/train_02/model/checkpoints/step_000450/dev_metrics.json) | 450 | R1 step 450（4.8477%） | 沿用 R1 step 450 |
+| Hojo-ASR-v1 | R2 | [4.8249% / 3.1728%](../../runs/openasr_rsi_upstream_train_v1/routes/ordinary_rsi_dev74k_fulltest_20261208_epoch225_450/rounds/iteration_02/experts/hojo_asr_v1/candidates/train_02/model/checkpoints/step_000225/dev_metrics.json) | [4.8802% / 3.1887%](../../runs/openasr_rsi_upstream_train_v1/routes/ordinary_rsi_dev74k_fulltest_20261208_epoch225_450/rounds/iteration_02/experts/hojo_asr_v1/candidates/train_02/model/checkpoints/step_000450/dev_metrics.json) | 225 | Base（4.8074%） | 沿用 Base |
+| Ark-ASR-3B | R2 | [5.0784% / 3.8055%](../../runs/openasr_rsi_upstream_train_v1/routes/ordinary_rsi_dev74k_fulltest_20261208_epoch225_450/rounds/iteration_02/experts/ark_asr_3b/candidates/train_02/model/checkpoints/step_000225/dev_metrics.json) | [5.0644% / 3.8028%](../../runs/openasr_rsi_upstream_train_v1/routes/ordinary_rsi_dev74k_fulltest_20261208_epoch225_450/rounds/iteration_02/experts/ark_asr_3b/candidates/train_02/model/checkpoints/step_000450/dev_metrics.json) | 450 | R1 step 450（5.0634%） | 沿用 R1 step 450 |
+| Parakeet-TDT-0.6B-v2 | R2 | [5.0204% / 3.7886%](../../runs/openasr_rsi_upstream_train_v1/routes/ordinary_rsi_dev74k_fulltest_20261208_epoch225_450/rounds/iteration_02/experts/parakeet_tdt_0_6b_v2/candidates/train_02/model/checkpoints/step_000225/dev_metrics.json) | [5.0206% / 3.7893%](../../runs/openasr_rsi_upstream_train_v1/routes/ordinary_rsi_dev74k_fulltest_20261208_epoch225_450/rounds/iteration_02/experts/parakeet_tdt_0_6b_v2/candidates/train_02/model/checkpoints/step_000450/dev_metrics.json) | 225 | Base（5.0175%） | 沿用 Base |
+
+## 七个候选的 Dev WER
+
+下表直接引用训练时在 74,617 条 Dev 上得到的评分。每个候选都是该专家在当轮 step 225 和 450 中九域 Macro WER 最低的检查点。差值按原始分数计算，正值表示候选的 Macro WER 高于当时采用的权重。Micro WER 供参考。原始记录见[第一轮](../../runs/openasr_rsi_upstream_train_v1/routes/ordinary_rsi_dev74k_fulltest_20261208_epoch225_450/rounds/iteration_01/iteration_receipt.json)和[第二轮](../../runs/openasr_rsi_upstream_train_v1/routes/ordinary_rsi_dev74k_fulltest_20261208_epoch225_450/rounds/iteration_02/iteration_receipt.json)。
+
+| 专家 | 轮次 | 候选步数 | 候选 Dev Macro WER | 候选 Dev Micro WER | 沿用权重 | 沿用权重的 Dev Macro WER | Macro 差值（百分点） |
+|---|---|---:|---:|---:|---|---:|---:|
+| **Qwen3-ASR-1.7B** | R2 | 450 | 4.4863% | 4.1732% | R1 step 450 | 4.4856% | +0.0007 |
+| Hojo-ASR-v1 | R1 | 225 | 4.8208% | 3.1759% | Base | 4.8074% | +0.0134 |
+| Parakeet-TDT-0.6B-v2 | R1 | 450 | 5.0199% | 3.7890% | Base | 5.0175% | +0.0024 |
+| Canary-Qwen-2.5B | R2 | 450 | 4.8495% | 3.4997% | R1 step 450 | 4.8477% | +0.0018 |
+| Hojo-ASR-v1 | R2 | 225 | 4.8249% | 3.1728% | Base | 4.8074% | +0.0175 |
+| Ark-ASR-3B | R2 | 450 | 5.0644% | 3.8028% | R1 step 450 | 5.0634% | +0.0010 |
+| Parakeet-TDT-0.6B-v2 | R2 | 225 | 5.0204% | 3.7886% | Base | 5.0175% | +0.0029 |
 
 ## 数据与训练
 
@@ -57,58 +88,3 @@
 各节点启动 120 秒后按有效单卡读数加权，19,412 个读数的集群平均 GPU 利用率为 **56.56%**（目标 ≥50%）。
 
 官方 OpenASR 计分使用 EnglishTextNormalizer 与 kaldialign(merge_compounds=True)。Earnings22 的 341 个切片按父录音拼为 6 个评分单元。全量 Test 共 1,654,518 个参考词。
-
-[四组实验汇总](../Qwen3-ASR-1.7B_OpenASR四组实验汇总大表_20261208.md) · [历史 2,000 条普通 RSI 结果](../ordinary_rsi/final_report.json)
-
-GPU 统计来自作业 `job-179673380863581393292-huifei-wang-sx`（attempt `b4683b7521f24be5a63257db18d64e7f`），2026-12-08T20:43:29+08:00 至 2026-12-09T06:57:28+08:00（北京时间，以最终回执为截止点）。排除各节点启动的前 120 秒，按单卡有效读数加权。
-
-## 历史 2,000 条实验（2026-11-28）
-
-# 详表 03：`普通 RSI`（12 簇无监督声学聚类 + Q-MMR + 静态簇可靠度 ROVER）
-
-- **实验目录**：[`runs/openasr_rsi_small_v1/routes/lambda07_1m_low_recovery_20261128`](../../runs/openasr_rsi_small_v1/routes/lambda07_1m_low_recovery_20261128)
-- **流程文档与结果 JSON**：[普通 RSI 最终结果报告](../ordinary_rsi/final_report.json) · [`final_report.json`](../ordinary_rsi/final_report.json) · [`accepted_checkpoints.json`](../ordinary_rsi/accepted_checkpoints.json)
-- **返回主汇总大表**：[`Qwen3-ASR-1.7B_OpenASR四组实验汇总大表_20261208.md`](../Qwen3-ASR-1.7B_OpenASR四组实验汇总大表_20261208.md)
-
-> [!WARNING]
-> **⚠️ 非全量测试集特别说明（待补跑 75,443 全量测试集推理）**：
-> 1. **样本规模非全量**：本实验当时在早期冻结的 **2,000 条 / 9 域小集**（共 `49,760` 参考词，其中 Earnings22 为 240 条切片拼接成 4 场父录音）上评测，仅占标准全量测试集（`75,443` 条 / `1,654,518` 词）的 **2.65%**。
-> 2. **验证与测试同视图耦合**：当时的 `dev_small.jsonl`（选最佳 step 检查点与校准簇可靠度）与 `audit_small.jsonl`（验收评估）共享**同一份 2,000 条样本视图**，未与过滤版 74,617 条标准 Dev 及 75,443 条全量 Test 解耦。
-> 3. **计分规则**：文本归一化与对齐已使用**官方 OpenASR 规则**（`EnglishTextNormalizer` + `kaldialign(merge_compounds=True)` + Earnings22 父录音拼接）。待将已接受的 `Qwen3-ASR-1.7B` R1 step 300 Adapter 补跑 **75,443 全量测试集**（配对全量 HF Base：`4.9278% / 4.0864%`）。
-
----
-
-## 表 3-1：主角模型 `Qwen3-ASR-1.7B` 在 2,000 条 / 9 域小集上的两轮逐域 WER 演进详表
-
-> 注：Round 1（`step_000300`）使 9 域 Macro WER 从 `4.0915%` 降至 **`3.8202%`**（**-0.2713 pp**）被正式接受；Round 2 最佳候选（`step_000300`，Macro `3.8333%`）虽同样显著优于 Base，但未严格低于 R1，按严格单调门控最终保留 **Round 1** 权重。
-
-| 数据域（2,000 条小集） | 条数（单元） | 参考词数 | Base (R0) WER（词错） | **R1 最终采用（step 300）WER（词错）** | R2 候选（step 300，未替换）WER（词错） | **最终（R1）Δ vs Base** | R1 词错变化 |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| `voxpopuli_cleaned_aa` | 15 (15) | 444 | 2.2523% (10) | **0.4505%** (2) | 0.4505% (2) | **-1.8018 pp** | -8 |
-| `ami_cleaned` | 173 (173) | 2,025 | 7.6543% (155) | **7.1605%** (145) | 7.3086% (148) | **-0.4938 pp** | -10 |
-| `monsoon_en_in` | 49 (49) | 1,181 | 3.4716% (41) | **3.1329%** (37) | 3.1329% (37) | **-0.3387 pp** | -4 |
-| `earnings22_cleaned_aa_chunked` | 240 (4 场) | 10,989 | 5.1506% (566) | **4.9595%** (545) | 4.9049% (539) | **-0.1911 pp** | -21 |
-| `librispeech_test_clean` | 62 (62) | 1,190 | 2.1849% (26) | **2.1008%** (25) | 2.0168% (24) | **-0.0840 pp** | -1 |
-| `librispeech_test_other` | 70 (70) | 1,242 | 2.4960% (31) | **2.4960%** (31) | 2.5765% (32) | 0.0000 pp | 0 |
-| `urgent2024` | 23 (23) | 451 | 4.8780% (22) | **4.8780%** (22) | 4.8780% (22) | 0.0000 pp | 0 |
-| `gigaspeech_cleaned` | 436 (436) | 9,302 | 6.3642% (592) | **6.4610%** (601) | 6.4717% (602) | +0.0968 pp | +9 |
-| `spgispeech` | 932 (932) | 22,936 | 2.3718% (544) | **2.7424%** (629) | 2.7599% (633) | +0.3706 pp | +85 |
-| **9 域 Macro WER** | **2,000 (1,764)** | — | **4.0915%** | **3.8202%**（✅ 采用） | 3.8333% | **-0.2713 pp** | — |
-| **整体 Micro WER** | **2,000 (1,764)** | **49,760** | **3.9932%** (1,987) | **4.0936%** (2,037) | 4.0977% (2,039) | **+0.1005 pp** | **+50** |
-
-> **Macro vs Micro 方向分化原因**：`Qwen3-ASR-1.7B` 在 5 个域（尤其是 VoxPopuli、AMI、Monsoon、Earnings22）词错净减少 `-44` 个，显著拉低了 9 域等权 Macro WER（`-0.271 pp`）；但在占总词数 46.1% 的 `spgispeech` 上受静态 ROVER 伪标签影响增加了 `+85` 个词错，导致整体 Micro WER 微升 `+0.101 pp`。
-
----
-
-## 表 3-2：辅助参考 —— 五专家单模型与 ROVER 融合 0 / 1 / 2 轮演进表（2,000 条 / 9 域小集）
-
-> 单元格格式：**9 域 Macro WER / 整体 Micro WER（%）**；粗体为最终接受链采用版本，首行突出核心目标模型 **`Qwen3-ASR-1.7B`**。
-
-| 模型（角色） | 可训练模块与 LR | Base (R0) | Round 1 候选（最佳步数） | Round 2 候选（最佳步数） | 最终采用版本 | **Δ Macro vs Base** | **Δ Micro vs Base（词错变化）** |
-|---|---|---|---|---|---|---:|---:|
-| **`Qwen3-ASR-1.7B`（核心目标）** | `model.multi_modal_projector.*` (`1e-6`) | **4.092 / 3.993** | **3.820 / 4.094**（step 300） | 3.833 / 4.098（step 300） | **Round 1** | **-0.271 pp** | +0.101 pp (`1,987→2,037`, +50) |
-| `Ark-ASR-3B`（辅助专家） | `audio_encoder.{adapting,layer_norm}.*` (`3e-7`) | 4.280 / 4.003 | **4.219 / 3.977**（step 450） | 4.222 / 3.957（step 300） | Round 1 | -0.061 pp | -0.026 pp (`1,992→1,979`, -13) |
-| `Canary-Qwen-2.5B`（辅助专家） | `perception.proj.*` (`1e-6`) | 4.533 / 3.820 | 4.512 / 3.806（step 100） | **4.498 / 3.786**（step 300） | Round 2 | -0.036 pp | -0.034 pp (`1,901→1,884`, -17) |
-| `Hojo-ASR-v1`（辅助专家） | `bottleneck.*`, `ln_speech.*` (`1e-7`) | 4.454 / 3.676 | 4.478 / 3.664（step 150） | **4.442 / 3.658**（step 1） | Round 2 | -0.013 pp | -0.018 pp (`1,829→1,820`, -9) |
-| `Parakeet-TDT-0.6B-v2`（辅助专家） | `joint.*` (`3e-7`) | 4.778 / 4.102 | **4.777 / 4.100**（step 200） | 4.777 / 4.100（step 200） | Round 1 | -0.001 pp | -0.002 pp (`2,041→2,040`, -1) |
-| *五专家静态可靠度 ROVER（辅助融合）* | — | *3.818 / —* | *3.809 / —* | ***3.797 / 3.569*** | *Round 2 接受链* | *-0.021 pp* | *末轮 `1,776 / 49,760` edits* |

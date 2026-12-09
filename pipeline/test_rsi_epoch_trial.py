@@ -69,6 +69,24 @@ class EpochTrialTest(unittest.TestCase):
         self.assertEqual(run_epoch_trial(**self.args), result)
         self.assertEqual(self.events, [])
 
+    def test_ordinary_interval_only_selection_and_resume(self):
+        import run_openasr_rsi_v1 as runner
+        config_path = Path(__file__).parent/'configs/ordinary_rsi_dev74k_fulltest_16dcu_epoch225_450.json'
+        config = json.loads(config_path.read_text())
+        settings = runner.train_settings(config)
+        self.scores = {225: .3, 450: .31}
+        self.interrupt_at = 450
+        args = dict(self.args, updates_per_epoch=225, checkpoint_interval=settings['checkpoint_interval'],
+                    checkpoint_schedule=settings['checkpoint_schedule'])
+        with self.assertRaisesRegex(RuntimeError, 'interrupted'):
+            run_epoch_trial(**args)
+        self.assertEqual(self.events, [('train', 0, 225, 1.), ('dev', 225),
+                                      ('train', 225, 450, 1.), ('dev', 450)])
+        self.events.clear()
+        result = run_epoch_trial(**args)
+        self.assertEqual(self.events, [('dev', 450)])
+        self.assertEqual((result['best_step'], result['steps']), (225, 450))
+
     def test_recovery_rejects_changed_optimizer_dev_and_contract(self):
         run_epoch_trial(**self.args)
         for path in (self.root/'model/checkpoints/step_000002/optimizer.pt',

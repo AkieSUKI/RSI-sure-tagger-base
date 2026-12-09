@@ -71,8 +71,12 @@ def _dev_evaluation(directory, binding, evaluate, digest):
     return prediction, report
 
 
+CHECKPOINT_SCHEDULES = ('interval_and_epoch', 'interval_only')
+
+
 def run_epoch_trial(output, *, contract_sha256, updates_per_epoch, epochs, checkpoint_interval,
-                    train, evaluate, digest, plateau_patience=2, plateau_factor=0.5, min_lr_scale=0.1):
+                    train, evaluate, digest, plateau_patience=2, plateau_factor=0.5, min_lr_scale=0.1,
+                    checkpoint_schedule='interval_and_epoch'):
     """Resume one immutable candidate, training only up to the next Dev measurement.
 
     ``output`` is the candidate directory. ``train(step, directory, previous, scale)``
@@ -82,12 +86,16 @@ def run_epoch_trial(output, *, contract_sha256, updates_per_epoch, epochs, check
     """
     if updates_per_epoch < 1 or epochs not in (1, 2) or checkpoint_interval < 1:
         raise ValueError('invalid candidate training budget or checkpoint interval')
+    if checkpoint_schedule not in CHECKPOINT_SCHEDULES:
+        raise ValueError(f'unknown checkpoint schedule: {checkpoint_schedule}')
     if plateau_patience < 1 or not 0 < plateau_factor < 1 or not 0 < min_lr_scale <= 1:
         raise ValueError('invalid Dev plateau policy')
     epochs = int(epochs)
     total = epochs * updates_per_epoch
-    boundaries = sorted({1, *range(checkpoint_interval, total + 1, checkpoint_interval),
-                         *range(updates_per_epoch, total + 1, updates_per_epoch)})
+    boundaries = {total, *range(checkpoint_interval, total + 1, checkpoint_interval)}
+    if checkpoint_schedule == 'interval_and_epoch':
+        boundaries.add(1)
+        boundaries.update(range(updates_per_epoch, total + 1, updates_per_epoch))
     output = Path(output)
     root = output / 'model' / 'checkpoints'
     root.mkdir(parents=True, exist_ok=True)
@@ -96,7 +104,7 @@ def run_epoch_trial(output, *, contract_sha256, updates_per_epoch, epochs, check
     stale = reductions = 0
     scale = 1.0
     curve = []
-    for step in boundaries:
+    for step in sorted(boundaries):
         directory = root / f'step_{step:06d}'
         binding = dict(contract_sha256=contract_sha256, step=step, previous=previous_receipt, lr_scale=scale)
         # Store expected input before starting the worker. A completed worker directory

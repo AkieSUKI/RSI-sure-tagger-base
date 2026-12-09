@@ -537,15 +537,43 @@ def add(totals, key, counts):
         current[j] += x
 
 
-def valid_score(rows, art, spec, caches, mode_features=None):
-    totals = {}
-    for i, (r, cache) in enumerate(zip(rows, caches)):
+def _set_index_worker(fn):
+    global _index_worker
+    _index_worker = fn
+
+
+def _run_index(i):
+    return _index_worker(i)
+
+
+def indexed_map(fn, n, workers):
+    """Process rows in input order. Linux fork shares immutable manifests and feature tables."""
+    if workers == 1:
+        yield from map(fn, range(n))
+    else:
+        import multiprocessing
+
+        with multiprocessing.get_context("fork").Pool(
+            workers, initializer=_set_index_worker, initargs=(fn,)
+        ) as pool:
+            yield from pool.imap(_run_index, range(n), chunksize=32)
+
+
+def valid_score(rows, art, spec, caches, mode_features=None, *, workers=1):
+    def one(i):
+        r, cache = rows[i], caches[i]
         st = state(r, art)
         w, _ = choose_weights(r, art, st, spec, None if mode_features is None else mode_features[i])
         key = tuple(w[e] for e in sorted(w))
-        if key not in cache:
-            cache[key] = score_counts(r["reference"], fuse(st[0], w)["label"])
-        add(totals, r["dataset"], cache[key])
+        counts = cache.get(key)
+        if counts is None:
+            counts = score_counts(r["reference"], fuse(st[0], w)["label"])
+        return key, counts
+
+    totals = {}
+    for r, cache, (key, counts) in zip(rows, caches, indexed_map(one, len(rows), workers)):
+        cache[key] = counts
+        add(totals, r["dataset"], counts)
     return summarize(totals)
 
 
@@ -619,6 +647,10 @@ def fit_router(
     k=12,
     candidate_count=16,
     advanced=True,
+    required_mode=None,
+    workers=1,
+    oracle_diagnostics=True,
+    cached_marginals=None,
 ):
     started = time.monotonic()
     reference, train, val = list(reference), list(router_train), list(router_validation)
@@ -649,7 +681,7 @@ def fit_router(
         art.update(alpha=alpha, beta=beta, tau=tau, table=table(ref, alpha, beta))
         for gain in (0.5, 1.5):
             spec = dict(kind="rule", gain=gain, ood=ref["ood_thresholds"][1])
-            score = valid_score(val, art, spec, caches)
+            score = valid_score(val, art, spec, caches, workers=workers)
             leaderboard.append(dict(kind="rule", alpha=alpha, beta=beta, tau=tau, gain=gain, **score))
             score_key = metric_key(score)
             if rule_best is None or score_key < rule_best[0]:
@@ -674,6 +706,10 @@ def fit_router(
         modes.append("read")
     if all(available.values()):
         modes.append("sonar_read")
+    if required_mode is not None:
+        if required_mode not in modes:
+            raise ValueError(f"required evidence unavailable for mode {required_mode}")
+        modes = [required_mode]
     art["feature_names"] = {mode: feature_names(art, mode) for mode in modes}
     matrices = {m: [] for m in modes}
     labels = []
@@ -681,13 +717,17 @@ def fit_router(
     n_labelled = 0
     label_path = out / "training_rows.jsonl"
     tmp = label_path.with_suffix(".jsonl.tmp")
+    def training_example(i):
+        r = train[i]
+        st = state(r, art)
+        lab = marginal_labels(r, st) if cached_marginals is None else cached_marginals[r["sample_id"]]
+        features = {m: feature_rows(r, art, st, m) for m in modes} if lab else {}
+        return st, lab, features
+
     with tmp.open("w") as writer:
-        for r in train:
-            st = state(r, art)
-            lab = marginal_labels(r, st)
+        for r, (st, lab, feature_sets) in zip(train, indexed_map(training_example, len(train), workers)):
             if not lab:
                 continue
-            feature_sets = {m: feature_rows(r, art, st, m) for m in modes}
             n_labelled += 1
             for e, v in lab.items():
                 for m in modes:
@@ -738,14 +778,14 @@ def fit_router(
     best = None
     mode_best = {}
     for spec in specs:
-        result = valid_score(val, art, spec, caches, feat_cache.get(spec.get("mode")))
+        result = valid_score(val, art, spec, caches, feat_cache.get(spec.get("mode")), workers=workers)
         display = {k: v for k, v in spec.items() if k != "model"}
         leaderboard.append(dict(**display, **result))
         key = metric_key(result)
         mode = spec.get("mode")
         if mode and (mode not in mode_best or key < mode_best[mode][0]):
             mode_best[mode] = (key, spec)
-        if best is None or key < best[0]:
+        if (required_mode is None or mode == required_mode) and (best is None or key < best[0]):
             best = (key, spec)
     art["comparisons"] = {"rule": rule}
     for mode, (_, policy) in mode_best.items():
@@ -761,7 +801,11 @@ def fit_router(
     art["split_counts"] = {n: len(rs) for n, rs in splits.items()}
     atomic(out / "router.json", art)
     # Diagnostics on validation include both oracles and the frozen winner, never the final audit.
-    summary = evaluate(val, art, allow_fitting_groups=True)
+    if oracle_diagnostics:
+        summary = evaluate(val, art, allow_fitting_groups=True)
+    else:
+        summary = {"selected": valid_score(val, art, art["selected"], caches,
+                                            feat_cache.get(art["selected"].get("mode")), workers=workers)}
     atomic(
         out / "validation.json",
         dict(

@@ -4,7 +4,11 @@ export PYTHONUNBUFFERED=1
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 export OPENBLAS_NUM_THREADS=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 CONFIG=${CONFIG:-pipeline/configs/ordinary_rsi_dev74k_fulltest_32dcu.json}
-RUN_ROOT=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["run_root"])' "$CONFIG")
+RUN_ROOT=${RSI_FLEET_ROOT:-$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["run_root"])' "$CONFIG")}
+controller=("$@")
+if (( ${#controller[@]} == 0 )); then
+  controller=(pipeline/run_openasr_rsi_v1.py --config "$CONFIG" --lr-mode low)
+fi
 [[ $RUN_ROOT == /* && $RUN_ROOT != / ]] || { echo 'Expected absolute run_root' >&2; exit 2; }
 GPUS_PER_NODE=${GPUS_PER_NODE:-4}
 WORKERS_PER_GPU=${WORKERS_PER_GPU:-2}
@@ -80,7 +84,7 @@ python3 -B pipeline/fleet_queue.py monitor --output-jsonl "$RUN_ROOT/gpu_monitor
 pids+=("$!")
 if [[ $NODE_RANK == 0 ]]; then
   PYTHONPATH="$PWD/pipeline:$PWD/runtime/rsi_cpu_py311${PYTHONPATH:+:$PYTHONPATH}" \
-    RSI_EXECUTION_MODE=fleet RSI_FLEET_QUEUE_DIR="$QUEUE_DIR" python3 -B pipeline/run_openasr_rsi_v1.py --config "$CONFIG" --lr-mode low
+    RSI_EXECUTION_MODE=fleet RSI_FLEET_QUEUE_DIR="$QUEUE_DIR" python3 -B "${controller[@]}"
 else
   until [[ -f $QUEUE_DIR/shutdown.flag ]]; do sleep 1; done
 fi

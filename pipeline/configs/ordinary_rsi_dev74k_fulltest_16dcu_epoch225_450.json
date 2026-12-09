@@ -1,0 +1,344 @@
+{
+  "protocol": "openasr_rsi_upstream_complete_v1",
+  "run_root": "/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/routes/ordinary_rsi_dev74k_fulltest_20261208_epoch225_450",
+  "cache_root": "/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/routes/ordinary_rsi_dev74k_fulltest_20261208_epoch225_450/decode_cache",
+  "selection_lambda": 0.7,
+  "checkpoint_selection_split": "dev",
+  "train_checkpoint_interval": 225,
+  "train_checkpoint_schedule": "interval_only",
+  "selection_metric": "macro_wer_9_datasets",
+  "max_rounds": 2,
+  "stop_on_no_updates": false,
+  "seed": 20261118,
+  "devices": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+  ],
+  "threads_per_worker": 4,
+  "train_candidates": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/upstream_teachers/stratified_1m/train_candidates_1m.jsonl.gz",
+  "train_assignments": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/upstream_teachers/stratified_1m/train_assignments_1m.jsonl.gz",
+  "dev_manifest": "runs/openasr_rsi_upstream_train_v1/data/dev.jsonl",
+  "audit_manifest": "runs/openasr_rsi_upstream_train_v1/evaluator/audit_manifest.jsonl",
+  "test_assignments": "runs/openasr_rsi_upstream_train_v1/reference/dev_fit_k12_v2/audit_assignments.jsonl",
+  "test_metadata": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/data/test_metadata.jsonl",
+  "cluster_contract": "runs/openasr_rsi_upstream_train_v1/reference/dev_fit_k12_v2/cluster_contract.json",
+  "medoids": "runs/openasr_rsi_upstream_train_v1/reference/dev_fit_k12_v2/medoids.jsonl",
+  "candidate_receipt": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/upstream_teachers/stratified_1m/subset_receipt.json",
+  "embeddings": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/upstream_teachers/embeddings/train/catalog.json",
+  "experts": {
+    "canary_qwen_2_5b": {
+      "model": "/hpc_stor01/home/tao.liu01/english_curation/models/Canary-Qwen-2.5B/load_model",
+      "decode": [
+        "bash",
+        "pipeline/run_rsi_expert.sh",
+        "{expert}",
+        "--action",
+        "decode",
+        "--model",
+        "{model}",
+        "--manifest",
+        "{manifest}",
+        "--output",
+        "{output}",
+        "--adapter",
+        "{adapter}",
+        "--seed",
+        "{seed}",
+        "--batch-size",
+        "16"
+      ],
+      "train": [
+        "bash",
+        "pipeline/run_rsi_expert.sh",
+        "{expert}",
+        "--action",
+        "train",
+        "--model",
+        "{model}",
+        "--manifest",
+        "{manifest}",
+        "--output",
+        "{output}",
+        "--lr",
+        "{lr}",
+        "--steps",
+        "{steps}",
+        "--seed",
+        "{seed}"
+      ]
+    },
+    "hojo_asr_v1": {
+      "model": "/hpc_stor01/home/tao.liu01/english_curation/models/Hojo-ASR-V1",
+      "decode": [
+        "bash",
+        "pipeline/run_rsi_expert.sh",
+        "{expert}",
+        "--action",
+        "decode",
+        "--model",
+        "{model}",
+        "--manifest",
+        "{manifest}",
+        "--output",
+        "{output}",
+        "--adapter",
+        "{adapter}",
+        "--seed",
+        "{seed}",
+        "--batch-size",
+        "16"
+      ],
+      "train": [
+        "bash",
+        "pipeline/run_rsi_expert.sh",
+        "{expert}",
+        "--action",
+        "train",
+        "--model",
+        "{model}",
+        "--manifest",
+        "{manifest}",
+        "--output",
+        "{output}",
+        "--lr",
+        "{lr}",
+        "--steps",
+        "{steps}",
+        "--seed",
+        "{seed}"
+      ]
+    },
+    "ark_asr_3b": {
+      "model": "/hpc_stor01/home/tao.liu01/english_curation/models/ARK-ASR-3B",
+      "decode": [
+        "bash",
+        "pipeline/run_rsi_expert.sh",
+        "{expert}",
+        "--action",
+        "decode",
+        "--model",
+        "{model}",
+        "--manifest",
+        "{manifest}",
+        "--output",
+        "{output}",
+        "--adapter",
+        "{adapter}",
+        "--seed",
+        "{seed}",
+        "--batch-size",
+        "8"
+      ],
+      "train": [
+        "bash",
+        "pipeline/run_rsi_expert.sh",
+        "{expert}",
+        "--action",
+        "train",
+        "--model",
+        "{model}",
+        "--manifest",
+        "{manifest}",
+        "--output",
+        "{output}",
+        "--lr",
+        "{lr}",
+        "--steps",
+        "{steps}",
+        "--seed",
+        "{seed}"
+      ]
+    },
+    "parakeet_tdt_0_6b_v2": {
+      "model": "/hpc_stor01/home/tao.liu01/english_curation/models/Parakeet-TDT-0.6B-V2",
+      "decode": [
+        "bash",
+        "pipeline/run_rsi_expert.sh",
+        "{expert}",
+        "--action",
+        "decode",
+        "--model",
+        "{model}",
+        "--manifest",
+        "{manifest}",
+        "--output",
+        "{output}",
+        "--adapter",
+        "{adapter}",
+        "--seed",
+        "{seed}",
+        "--batch-size",
+        "32"
+      ],
+      "train": [
+        "bash",
+        "pipeline/run_rsi_expert.sh",
+        "{expert}",
+        "--action",
+        "train",
+        "--model",
+        "{model}",
+        "--manifest",
+        "{manifest}",
+        "--output",
+        "{output}",
+        "--lr",
+        "{lr}",
+        "--steps",
+        "{steps}",
+        "--seed",
+        "{seed}"
+      ]
+    },
+    "qwen3_asr_1_7b_hf": {
+      "model": "/hpc_stor01/home/tao.liu01/english_curation/models/Qwen3-ASR-1.7B-hf",
+      "decode": [
+        "bash",
+        "pipeline/run_rsi_expert.sh",
+        "{expert}",
+        "--action",
+        "decode",
+        "--model",
+        "{model}",
+        "--manifest",
+        "{manifest}",
+        "--output",
+        "{output}",
+        "--adapter",
+        "{adapter}",
+        "--seed",
+        "{seed}",
+        "--batch-size",
+        "8"
+      ],
+      "train": [
+        "bash",
+        "pipeline/run_rsi_expert.sh",
+        "{expert}",
+        "--action",
+        "train",
+        "--model",
+        "{model}",
+        "--manifest",
+        "{manifest}",
+        "--output",
+        "{output}",
+        "--lr",
+        "{lr}",
+        "--steps",
+        "{steps}",
+        "--seed",
+        "{seed}"
+      ]
+    }
+  },
+  "input_contract": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/upstream_teachers/receipts/input_contract.json",
+  "selection_method": "q_mmr",
+  "selection_alpha": 1.0,
+  "trainable_experts": [
+    "canary_qwen_2_5b",
+    "hojo_asr_v1",
+    "ark_asr_3b",
+    "parakeet_tdt_0_6b_v2",
+    "qwen3_asr_1_7b_hf"
+  ],
+  "frozen_base_experts": [],
+  "train_metadata": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/upstream_teachers/stratified_1m/train_metadata_1m.jsonl",
+  "selection_work_dir": "/tmp/rsi-ordinary-dev74k-selector",
+  "candidate_eligibility": "complete_original_upstream_acoustic_and_five_asr_with_no_conflicting_hypotheses",
+  "local_extracted_acoustic_results_used": false,
+  "dev_assignments": "runs/openasr_rsi_upstream_train_v1/reference/dev_fit_k12_v2/dev_assignments.jsonl",
+  "audit_assignments": "runs/openasr_rsi_upstream_train_v1/reference/dev_fit_k12_v2/audit_assignments.jsonl",
+  "dynamic_decode": true,
+  "decode_subshards_per_gpu": 2,
+  "small_iteration": false,
+  "predecoded_train_predictions": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/upstream_teachers/stratified_1m/train_predictions_1m.jsonl.gz",
+  "predecoded_train_source_contract": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/config/predecoded_train_source_contract_1m.json",
+  "predecoded_train_predictions_receipt": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_small_v1/config/predecoded_train_predictions_1m.receipt.json",
+  "small_iteration_parameter_policy": "all",
+  "selection_workers": 32,
+  "selection_batch_size": 128,
+  "train_lr_mode": "low",
+  "parameters": [
+    [
+      "train_02",
+      "low",
+      2
+    ],
+    [
+      "train_03",
+      "high",
+      2
+    ]
+  ],
+  "active_parameters": [
+    [
+      "train_02",
+      "low",
+      2
+    ]
+  ],
+  "training_policy": {
+    "protocol": "two_epoch_lr_sweep_v2",
+    "batch_size": 4,
+    "grad_accum": 4,
+    "checkpoint_interval": 225,
+    "checkpoint_schedule": "interval_only",
+    "plateau_patience": 2,
+    "plateau_factor": 0.5,
+    "min_lr_scale": 0.1,
+    "warmup_ratio": 0.05,
+    "weight_decay": 0.0,
+    "scheduler": "cosine",
+    "experts": {
+      "canary_qwen_2_5b": [
+        [
+          "train_02",
+          1e-06,
+          2
+        ]
+      ],
+      "hojo_asr_v1": [
+        [
+          "train_02",
+          1e-07,
+          2
+        ]
+      ],
+      "ark_asr_3b": [
+        [
+          "train_02",
+          3e-07,
+          2
+        ]
+      ],
+      "parakeet_tdt_0_6b_v2": [
+        [
+          "train_02",
+          3e-07,
+          2
+        ]
+      ],
+      "qwen3_asr_1_7b_hf": [
+        [
+          "train_02",
+          1e-06,
+          2
+        ]
+      ]
+    }
+  },
+  "init_policy": "base_restart",
+  "legacy_cache_roots": [
+    "/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/routes/lambda07_filtered_dev/decode_cache"
+  ],
+  "reuse_base_cache_any_shards": true,
+  "eval_decode_shards": 32,
+  "duration_balanced_sharding": true,
+  "decode_prep_workers": 6,
+  "native_prep_workers": 6,
+  "ark_prep_workers": 6
+}

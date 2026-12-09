@@ -28,7 +28,7 @@ import uuid
 
 from rsi_fusion import EXPERTS, expert_vote_weights, fuse
 from rsi_metrics import calibrate, score, NORMALIZER_ROOT
-from rsi_epoch_trial import run_epoch_trial
+from rsi_epoch_trial import CHECKPOINT_SCHEDULES, run_epoch_trial
 
 # Keep the existing IDs for the two-epoch trajectories. Epoch 1 remains a
 # checkpoint on each trajectory and can win the Dev selection.
@@ -81,6 +81,10 @@ def train_settings(config):
                     plateau_factor=0.5, min_lr_scale=0.1, warmup_ratio=0.05, weight_decay=0.0,
                     scheduler='cosine')
     settings = {k: config.get('train_' + k, v) for k, v in defaults.items()}
+    if 'train_checkpoint_schedule' in config:
+        if config['train_checkpoint_schedule'] not in CHECKPOINT_SCHEDULES:
+            raise ValueError(f'train_checkpoint_schedule must be one of {CHECKPOINT_SCHEDULES}')
+        settings['checkpoint_schedule'] = config['train_checkpoint_schedule']
     for k in ('batch_size', 'grad_accum', 'checkpoint_interval', 'plateau_patience'):
         if type(settings[k]) is not int or settings[k] <= 0:
             raise ValueError(f'train_{k} must be a positive integer')
@@ -1117,6 +1121,7 @@ def _run_locked(config, run_root):
 
             best = run_epoch_trial(output, contract_sha256=contract_sha, updates_per_epoch=updates_per_epoch,
                                    epochs=epochs, checkpoint_interval=settings['checkpoint_interval'],
+                                   checkpoint_schedule=settings.get('checkpoint_schedule', 'interval_and_epoch'),
                                    plateau_patience=settings['plateau_patience'], plateau_factor=settings['plateau_factor'],
                                    min_lr_scale=settings['min_lr_scale'], train=train_segment,
                                    evaluate=evaluate_dev, digest=digest)

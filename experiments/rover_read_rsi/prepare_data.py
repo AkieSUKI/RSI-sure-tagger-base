@@ -66,7 +66,7 @@ def identity(row):
     return sorted(aliases)
 
 
-def grouped_splits(items):
+def grouped_splits(items, parts=PARTS, ratios=RATIOS):
     parents = {}
     def root(key):
         parents.setdefault(key, key)
@@ -84,7 +84,7 @@ def grouped_splits(items):
         group = root(identity(row)[0])
         row['group_id'] = group
         domains[row['dataset']][group].append(row)
-    result = {key: [] for key in PARTS}
+    result = {key: [] for key in parts}
     assigned = {}
     for domain, blocks in sorted(domains.items()):
         counts = collections.Counter()
@@ -92,10 +92,10 @@ def grouped_splits(items):
         for group, rows in sorted(blocks.items(), key=lambda b:(-len(b[1]),rank(b[0]))):
             slot = assigned.get(group)
             if slot is None:
-                slot = max(range(4), key=lambda s:(total*RATIOS[s] - counts[s])/max(1,total*RATIOS[s]))
+                slot = max(range(len(parts)), key=lambda s:(total*ratios[s] - counts[s])/max(1,total*ratios[s]))
                 assigned[group] = slot
             counts[slot] += len(rows)
-            result[PARTS[slot]].extend(rows)
+            result[parts[slot]].extend(rows)
     return result
 
 
@@ -162,6 +162,19 @@ def train_pool(banned, quota):
     return {k:[r for _,_,r in sorted(v,reverse=True)] for k,v in by_family.items()}
 
 
+def waveform_features(w):
+    n = len(w)//320
+    rms = np.sqrt(np.mean(np.square(w[:n*320].reshape(n,320),dtype=np.float64),axis=1))
+    db = 20*np.log10(np.maximum(rms, 1.e-6))
+    q10,q50,q90=np.percentile(db,[10,50,90])
+    # Identical, measurable acoustic features across public and unlabeled recordings.
+    return dict(duration_sec=len(w)/16000., energy_contrast_db=float(q90-q10),
+              noise_floor_dbfs=float(q10),rms_median_dbfs=float(q50), rms_p90_dbfs=float(q90),
+              quiet_frame_fraction=float(np.mean(db<max(-65.,q90-35.))),
+              zero_crossing_rate=float(np.mean(np.signbit(w[1:])!=np.signbit(w[:-1]))),
+              clipped_fraction=float(np.mean(np.abs(w)>=.999)))
+
+
 def stage(row, out):
     w = read_wave(row)  # verifies canonical float32 hash before writing
     h = row['pcm_float32_sha256']
@@ -170,16 +183,7 @@ def stage(row, out):
         tmp = path.with_name(h + f'.{os.getpid()}.partial')
         sf.write(tmp, w,16000, subtype='FLOAT', format='WAV')
         tmp.replace(path)
-    n = len(w)//320
-    rms = np.sqrt(np.mean(np.square(w[:n*320].reshape(n,320),dtype=np.float64),axis=1))
-    db = 20*np.log10(np.maximum(rms, 1.e-6))
-    q10,q50,q90=np.percentile(db,[10,50,90])
-    # Identical, measurable acoustic features across public and unlabeled recordings.
-    ac = dict(duration_sec=len(w)/16000., energy_contrast_db=float(q90-q10),
-              noise_floor_dbfs=float(q10),rms_median_dbfs=float(q50), rms_p90_dbfs=float(q90),
-              quiet_frame_fraction=float(np.mean(db<max(-65.,q90-35.))),
-              zero_crossing_rate=float(np.mean(np.signbit(w[1:])!=np.signbit(w[:-1]))),
-              clipped_fraction=float(np.mean(np.abs(w)>=.999)))
+    ac = waveform_features(w)
     clean = {k:row[k] for k in ('sample_id','dataset','group_id','texts','reference','groups','family','uttid','speaker_id','session_id','parent_id') if k in row}
     clean.update(audio=str(path), source_audio_original=row['audio'], source_span_16k=[row.get('start_sample_16k',row.get('start',0)),row.get('end_sample_16k',row.get('end'))],
                  duration_sec=len(w)/16000, pcm_float32_sha256=h, start_sample_16k=0,end_sample_16k=len(w),
