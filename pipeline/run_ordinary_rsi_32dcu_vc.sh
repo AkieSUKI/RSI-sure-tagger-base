@@ -65,6 +65,11 @@ if [[ $NODE_RANK == 0 ]]; then
   done
   printf '%s\n' "$attempt" > "$QUEUE_DIR/ready.tmp"
   mv "$QUEUE_DIR/ready.tmp" "$QUEUE_DIR/ready.flag"
+  if [[ ${RSI_SHARED_WORKER_RELAY:-0} == 1 ]]; then
+    python3 -Bu baselines/ordinary_rsi_gt/shared_workers.py relay --queue-dir "$QUEUE_DIR" \
+        >>"$QUEUE_DIR/shared_relay.log" 2>&1 &
+    pids+=("$!")
+  fi
 else
   deadline=$((SECONDS + 300))
   until [[ -f $QUEUE_DIR/ready.flag ]] && [[ $(cat "$QUEUE_DIR/ready.flag" 2>/dev/null) == "$attempt" ]]; do
@@ -78,9 +83,13 @@ for ((g=0; g<GPUS_PER_NODE; g++)); do
     pids+=("$!")
   done
 done
-python3 -B pipeline/fleet_queue.py monitor --output-jsonl "$RUN_ROOT/gpu_monitor/node_${NODE_RANK}.jsonl" \
+if [[ ${RSI_ADAPTIVE_DECODE:-0} == 1 ]]; then
+  python3 -Bu pipeline/fleet_utilization.py --queue "$QUEUE_DIR" --cards "$GPUS_PER_NODE" --prefix "n${NODE_RANK}_g" &
+else
+  python3 -B pipeline/fleet_queue.py monitor --output-jsonl "$RUN_ROOT/gpu_monitor/node_${NODE_RANK}.jsonl" \
   --summary-json "$RUN_ROOT/gpu_monitor/node_${NODE_RANK}_summary.json" --interval-sec 30 \
   --stop-file "$QUEUE_DIR/shutdown.flag" --node-rank "$NODE_RANK" --expected-cards "$GPUS_PER_NODE" &
+fi
 pids+=("$!")
 if [[ $NODE_RANK == 0 ]]; then
   PYTHONPATH="$PWD/pipeline:$PWD/runtime/rsi_cpu_py311${PYTHONPATH:+:$PYTHONPATH}" \

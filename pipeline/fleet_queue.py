@@ -117,6 +117,9 @@ class FleetHTTPServer(ThreadingHTTPServer):
         self.done = {}
         self.failed = {}
         self.heartbeats = {}
+        self.adaptive = os.environ.get('RSI_ADAPTIVE_DECODE') == '1'
+        if self.adaptive:
+            (self.root / 'utilization' / 'claims').mkdir(parents=True, exist_ok=True)
         self.stopping = False
         self.auth = 'Bearer ' + secrets.token_urlsafe(32)
         host = _pod_ipv4()
@@ -178,12 +181,19 @@ class FleetHTTPServer(ThreadingHTTPServer):
             if (not self.stopping and len(active) < 2 and not any(self.claimed[j]['exclusive'] for j in active)
                     and not any(c['worker_id'] == worker for c in self.claimed.values())):
                 eligible = (j for j in self.pending.values() if not active or not j['exclusive'])
+                if self.adaptive and active:
+                    from fleet_utilization import eligible_partner
+                    # Let single decoders finish so waiting training gets exclusive cards.
+                    expert = None if any(j['exclusive'] for j in self.pending.values()) else eligible_partner(self.root, gpu, active)
+                    eligible = (j for j in eligible if expert and j['job_id'].startswith(expert+'-decode-'))
                 job = min(eligible, key=lambda j: (j['priority'], j['seq']), default=None)
                 if job:
                     jid = job['job_id']
                     del self.pending[jid]
                     self.claimed[jid] = dict(worker_id=worker, gpu_key=gpu, exclusive=job['exclusive'])
                     self.active.setdefault(gpu, []).append(jid)
+                    if self.adaptive:
+                        self.publish_claims(gpu)
             return dict(job=job, shutdown=self.stopping)
         jid = data['job_id']
         if self.claimed[jid]['worker_id'] != worker:
@@ -198,9 +208,17 @@ class FleetHTTPServer(ThreadingHTTPServer):
             if not self.active[gpu]:
                 del self.active[gpu]
             del self.claimed[jid]
+            if self.adaptive:
+                self.publish_claims(gpu)
         else:
             raise ValueError('unknown endpoint')
         return {}
+
+
+    def publish_claims(self, gpu):
+        if not re.fullmatch(r'[a-zA-Z0-9_.-]{1,200}', gpu):
+            raise ValueError('invalid GPU identity')
+        _atomic(self.root/'utilization'/'claims'/(gpu+'.json'), self.active.get(gpu, []))
 
 
 def _http_transport(root):
