@@ -19,11 +19,31 @@ from pathlib import Path
 import random
 import tempfile
 import sys
+import time
 
 from rsi_audio import read_wave
 
 VENDOR = Path(__file__).resolve().parents[2] / 'dataset/test/rover_v1/code/vendor_tao/runtime'
 sys.path.insert(0, str(VENDOR))
+
+ROVER_TARGET = 'weighted_rover_pseudo_label'
+OFFICIAL_TARGET = 'official_supervised_gt'
+
+
+def training_label(row, target_type=ROVER_TARGET):
+    if target_type == ROVER_TARGET:
+        label = str(row.get('label') or '').strip()
+        if not label or row.get('train_target_type') != ROVER_TARGET:
+            raise ValueError('only finalized ROVER pseudo-label targets can train in ROVER mode')
+        return label
+    if target_type != OFFICIAL_TARGET:
+        raise ValueError(f'unknown training target type: {target_type}')
+    label = row.get('label')
+    if (row.get('train_target_type') != OFFICIAL_TARGET or row.get('human_gt_used_for_target') is not True
+            or not isinstance(label, str) or not label.strip()
+            or hashlib.sha256(label.encode('utf-8')).hexdigest() != row.get('label_source_text_sha256')):
+        raise ValueError(f'invalid official training label or source checksum: {row.get("sample_id")}')
+    return label
 
 
 def read_rows(path):
@@ -181,7 +201,7 @@ class Backend:
         joint = self.model.joint(encoder_outputs=encoded,decoder_outputs=decoded)
         return self.model.loss(log_probs=joint,targets=transcript,input_lengths=encoded_len,target_lengths=target_len)
 
-    def _update(self, rows, optimizer, learning_rate):
+    def _update(self, rows, optimizer, learning_rate, train_target_type=ROVER_TARGET):
         torch = self.torch
         for group in optimizer.param_groups:
             group['lr'] = learning_rate
@@ -189,9 +209,7 @@ class Backend:
         loss_total_t = None
         for entry in rows:
             row, wave = entry if isinstance(entry, tuple) else (entry, None)
-            label = str(row.get('label') or '').strip()
-            if not label or row.get('train_target_type') != 'weighted_rover_pseudo_label':
-                raise ValueError('only finalized ROVER pseudo-label targets can train experts')
+            label = training_label(row, train_target_type)
             loss = self.loss(read_wave(row) if wave is None else wave, label)
             # All five native losses accept a single utterance. Stream each
             # backward pass to compute the mean over this effective batch
@@ -228,14 +246,18 @@ class Backend:
     def train(self, rows, output, lr, steps=None, seed=20261118, *, epochs=None, batch_size=1,
               grad_accum=1, warmup_ratio=0.05, scheduler_name='cosine', weight_decay=0.,
               min_lr_scale=0.1, stop_step=None, lr_scale=1., resume=None,
-              contract_sha256=None):
+              contract_sha256=None, train_target_type=ROVER_TARGET):
         torch = self.torch
         rows = list(rows)
         output = Path(output)
+        if train_target_type != ROVER_TARGET:
+            # Validate the entire supervised manifest before any optimizer update.
+            for row in rows:
+                training_label(row, train_target_type)
         if epochs is None:
             if resume or stop_step is not None or contract_sha256:
                 raise ValueError('segmented training requires epochs')
-            return self._legacy_train(rows, output, lr, 80 if steps is None else steps, seed)
+            return self._legacy_train(rows, output, lr, 80 if steps is None else steps, seed, train_target_type)
 
         if (not rows or type(epochs) is not int or epochs < 1 or batch_size < 1 or grad_accum < 1
                 or not math.isfinite(lr) or lr <= 0 or not 0 < lr_scale <= 1
@@ -265,6 +287,8 @@ class Backend:
                        epochs=epochs, total_steps=total_steps, batch_size=batch_size,
                        grad_accum=grad_accum, peak_lr=lr, weight_decay=weight_decay,
                        warmup_steps=warmup_steps, scheduler=scheduler_name, min_lr_scale=min_lr_scale)
+        if train_target_type != ROVER_TARGET:
+            binding['train_target_type'] = train_target_type
         start, history = self._restore_segment(resume, binding, optimizer) if resume else (0, [])
         if not start < target or len(history) != start:
             raise ValueError('invalid resume step or incomplete training history')
@@ -296,7 +320,7 @@ class Backend:
                 step, epoch, begin, futures = pending.popleft()
                 batch = [(row, future.result()) for row, future in futures]
                 actual_lr = segment_lr(step, total_steps, warmup_steps, lr, lr_scale, min_lr_scale, scheduler_name)
-                loss, norm = self._update(batch, optimizer, actual_lr)
+                loss, norm = self._update(batch, optimizer, actual_lr, train_target_type)
                 record = dict(step=step, epoch=epoch + 1, loss=loss, gradient_norm=norm,
                               learning_rate=actual_lr, batch_rows=len(batch),
                               samples_seen=epoch * len(rows) + begin + len(batch))
@@ -333,7 +357,7 @@ class Backend:
             checkpoint.rename(output)
         return summary
 
-    def _legacy_train(self, rows, output, lr, steps, seed):
+    def _legacy_train(self, rows, output, lr, steps, seed, train_target_type=ROVER_TARGET):
         """Legacy --steps and one-step smoke runs use their original optimizer and module modes."""
         torch = self.torch
         if not rows or steps < 1:
@@ -349,7 +373,7 @@ class Backend:
         random.Random(seed).shuffle(rows)
         history = []
         for index in range(steps):
-            loss, norm = self._update([rows[index % len(rows)]], optimizer, lr)
+            loss, norm = self._update([rows[index % len(rows)]], optimizer, lr, train_target_type)
             if not norm > 0:
                 raise RuntimeError('no trainable gradient')
             history.append(dict(step=index + 1, loss=loss, gradient_norm=norm))
@@ -411,6 +435,7 @@ def main():
     # Keeping this worker limited to train/smoke prevents the former serial
     # decode path from being reintroduced through an old wrapper.
     p.add_argument('--action',choices=('train','smoke'),required=True)
+    p.add_argument('--train-target-type', choices=(ROVER_TARGET, OFFICIAL_TARGET), default=ROVER_TARGET)
     p.add_argument('--expert',required=True)
     p.add_argument('--model',required=True)
     p.add_argument('--manifest',type=Path,required=True)
@@ -433,8 +458,11 @@ def main():
     p.add_argument('--shard-rank',type=int,default=0)
     p.add_argument('--shard-count',type=int,default=1)
     args=p.parse_args()
+    if args.action == 'smoke' and args.train_target_type != ROVER_TARGET:
+        p.error('smoke uses a generated target; use train for official supervision')
     if not 0 <= args.shard_rank < args.shard_count:
         p.error('invalid decoder shard rank/count')
+    segment_started = time.monotonic()
     import torch
     import numpy as np
     if not torch.cuda.is_available() or not torch.version.hip:raise RuntimeError('actual HIP device required')
@@ -464,6 +492,8 @@ def main():
                       scheduler_name=args.scheduler, weight_decay=args.weight_decay,
                       stop_step=args.stop_step, lr_scale=args.lr_scale,
                       contract_sha256=args.contract_sha256, min_lr_scale=args.min_lr_scale,
-                      resume=args.resume)
+                      resume=args.resume, train_target_type=args.train_target_type)
+        if args.train_target_type == OFFICIAL_TARGET:
+            print(json.dumps({'train_segment_wall_seconds': time.monotonic() - segment_started}), flush=True)
 
 if __name__=='__main__':main()

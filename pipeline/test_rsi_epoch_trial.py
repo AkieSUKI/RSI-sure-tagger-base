@@ -87,6 +87,25 @@ class EpochTrialTest(unittest.TestCase):
         self.assertEqual(self.events, [('dev', 450)])
         self.assertEqual((result['best_step'], result['steps']), (225, 450))
 
+    def test_half_epoch_decodes_four_checkpoints_and_resumes_without_retraining(self):
+        self.scores = {113: .3, 225: .31, 338: .32, 450: .29}
+        args = dict(self.args, updates_per_epoch=225, checkpoint_schedule='half_epoch')
+        self.interrupt_at = 338
+        with self.assertRaisesRegex(RuntimeError, 'interrupted'):
+            run_epoch_trial(**args)
+        self.assertEqual(self.events, [('train', 0, 113, 1.), ('dev', 113),
+                                      ('train', 113, 225, 1.), ('dev', 225),
+                                      ('train', 225, 338, 1.), ('dev', 338)])
+        self.events.clear()
+        result = run_epoch_trial(**args)
+        self.assertEqual(self.events, [('dev', 338), ('train', 338, 450, .5), ('dev', 450)])
+        self.assertEqual([r['step'] for r in result['checkpoints']], [113, 225, 338, 450])
+        self.assertEqual((result['best_step'], result['steps']), (450, 450))
+
+    def test_half_epoch_rejects_epoch_too_short_for_two_checkpoints(self):
+        with self.assertRaisesRegex(ValueError, 'two updates'):
+            run_epoch_trial(**dict(self.args, updates_per_epoch=1, checkpoint_schedule='half_epoch'))
+
     def test_recovery_rejects_changed_optimizer_dev_and_contract(self):
         run_epoch_trial(**self.args)
         for path in (self.root/'model/checkpoints/step_000002/optimizer.pt',

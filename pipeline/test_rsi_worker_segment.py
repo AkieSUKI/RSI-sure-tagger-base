@@ -1,4 +1,5 @@
 """Check numerical continuity of an interrupted epoch using a tiny CPU adapter."""
+import hashlib
 import random
 import tempfile
 import unittest
@@ -11,7 +12,23 @@ try:
 except ImportError:
     torch = None
 
-from rsi_expert_worker import Backend
+from rsi_expert_worker import Backend, OFFICIAL_TARGET, ROVER_TARGET, training_label
+
+
+class TargetSourceTests(unittest.TestCase):
+    def test_official_targets_are_opt_in_and_keep_exact_source_text(self):
+        label = '  Café, NO. 2. '
+        row = dict(label=label, train_target_type=OFFICIAL_TARGET, human_gt_used_for_target=True,
+                   label_source_text_sha256=hashlib.sha256(label.encode('utf-8')).hexdigest())
+        self.assertEqual(training_label(row, OFFICIAL_TARGET), label)
+        with self.assertRaisesRegex(ValueError, 'ROVER'):
+            training_label(row)
+        for changes in ({'label': label.strip()}, {'human_gt_used_for_target': False},
+                        {'human_gt_used_for_target': 1}, {'train_target_type': ROVER_TARGET},
+                        {'label_source_text_sha256': None}):
+            with self.subTest(changes=changes), self.assertRaisesRegex(ValueError, 'official'):
+                training_label({**row, **changes}, OFFICIAL_TARGET)
+        self.assertEqual(training_label({'label': label, 'train_target_type': ROVER_TARGET}), label.strip())
 
 
 class ToyBackend(Backend):
@@ -86,6 +103,20 @@ class WorkerSegmentTests(unittest.TestCase):
         for p, state in before['state'].items():
             for key, tensor in state.items():
                 self.assertTrue(torch.equal(tensor, after['state'][p][key]), key)
+
+    def test_supervised_training_rejects_tampered_tail_before_first_update(self):
+        rows = [dict(row, train_target_type=OFFICIAL_TARGET, human_gt_used_for_target=True,
+                     label_source_text_sha256=hashlib.sha256(row['label'].encode('utf-8')).hexdigest())
+                for row in self.rows]
+        backend = ToyBackend()
+        with self.assertRaisesRegex(ValueError, 'checksum'):
+            backend.train([*rows[:-1], {**rows[-1], 'label': 'foo'}], self.root/'bad', stop_step=1,
+                          train_target_type=OFFICIAL_TARGET, **self.options)
+        self.assertEqual(backend.seen, [])
+        summary = backend.train(rows, self.root/'gt', stop_step=1, train_target_type=OFFICIAL_TARGET,
+                                **self.options)
+        self.assertEqual(summary['training']['train_target_type'], OFFICIAL_TARGET)
+        self.assertEqual(len(backend.seen), 4)
 
     def test_partial_accumulation_uses_actual_sample_count(self):
         # With one sample and grad_accum=4 the update must equal batch=1, grad_accum=1.
