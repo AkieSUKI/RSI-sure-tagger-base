@@ -1,4 +1,4 @@
-"""Create this round's 12 × 400 ordinary Q-MMR proposals from raw upstream ASR.
+"""Create this round's 12 × 500 ordinary Q-MMR proposals from raw upstream ASR.
 
 Only the ranking audit contains the upstream ROVER proxy. The proposal handed to
 the decoder/fuser carries a source address for GT, but no transcription or label.
@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import tempfile
 
+from quotas import N_CLUSTERS, OFFERED
 from prepare_pool import STORE, build, digest, read
 from select_rsi_train import SAFE_FIELDS, iter_jsonl, select
 
@@ -58,7 +59,7 @@ def proposals(selected, out, k, per_cluster):
 
 
 def rank(pool, policy, folder, binding, *, workers, batch_size, seed,
-         k=12, per_cluster=400, rows=960421):
+         k=N_CLUSTERS, per_cluster=OFFERED, rows=960421):
     folder.mkdir(parents=True, exist_ok=True)
     final = folder / 'q_mmr'
     filename = 'proposals.jsonl'

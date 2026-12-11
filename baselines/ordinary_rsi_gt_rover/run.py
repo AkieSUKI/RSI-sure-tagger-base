@@ -24,6 +24,7 @@ from run_openasr_rsi_v1 import (active_parameters, backend_run, cached_decode, d
 from rsi_fusion import EXPERTS as EXPERT_ORDER
 from rsi_metrics import calibrate, official_aligner, score
 from rsi_epoch_trial import run_epoch_trial
+from quotas import OFFERED, KEEP
 
 QWEN = 'qwen3_asr_1_7b_hf'
 EXPERTS = (QWEN, *(e for e in EXPERT_ORDER if e != QWEN))
@@ -98,8 +99,8 @@ def stage_inputs(root, cfg):
                   template_sha256=digest(TEMPLATE), train_pool_receipt_sha256=digest(cfg['candidate_receipt']),
                   train_pool_speaker_receipt_sha256=digest(POOL/'speaker_filter_receipt.json'),
                   train_candidates_sha256=digest(cfg['train_candidates']),rounds=2,
-                  protocol='fresh_gt_rover_capped_epoch_end_v2',train_pool_size=960421,proposal_per_cluster=400,
-                  max_retained_per_cluster=300,shared_prior_run_results=False)
+                  protocol='fresh_gt_rover_6000_epoch_end_v3',train_pool_size=960421,proposal_per_cluster=OFFERED,
+                  max_retained_per_cluster=KEEP,shared_prior_run_results=False)
     check(read(cfg['candidate_receipt'])['rows']==960421, 'unexpected training pool size')
     seal_protocol(root,common)
     return dev,devrows,hs,common
@@ -107,18 +108,20 @@ def stage_inputs(root, cfg):
 
 def seal_protocol(root, common):
     path=root/'run_contract.json'
-    old=root/'run_contract.v1.json'
-    # An interrupted R0 is reusable: require every input, model and decoder hash to match.
-    # Preserve the old contract verbatim; never migrate a v1 training round.
-    legacy=dict(common, protocol='fresh_gt_rover_4800_3600_v1',
-                training=dict(common['training'],checkpoint_schedule='half_epoch'))
-    legacy['retained_per_cluster']=legacy.pop('max_retained_per_cluster')
-    if old.exists():
-        check(read(old)==legacy,'prior R0 binding differs')
-    if path.exists() and read(path).get('protocol')==legacy['protocol']:
-        check(read(path)==legacy and not old.exists() and not (root/'rounds_contract.json').exists()
-              and not any(root.glob('round_[0-9][0-9]')), 'unsafe v1 migration beyond R0 or changed inputs')
-        path.rename(old)
+    # Both previous protocols had 400 proposals per cluster. Require exact equality
+    # for every R0 dependency and preserve the original contract before migrating.
+    v2=dict(common,protocol='fresh_gt_rover_capped_epoch_end_v2',proposal_per_cluster=400)
+    v1=dict(v2,protocol='fresh_gt_rover_4800_3600_v1',
+            training=dict(common['training'],checkpoint_schedule='half_epoch'))
+    v1['retained_per_cluster']=v1.pop('max_retained_per_cluster')
+    for version, expected in (('v1',v1),('v2',v2)):
+        old=root/f'run_contract.{version}.json'
+        if old.exists():
+            check(read(old)==expected,'prior R0 binding differs')
+        if path.exists() and read(path).get('protocol')==expected['protocol']:
+            check(read(path)==expected and not old.exists() and not (root/'rounds_contract.json').exists()
+                  and not any(root.glob('round_[0-9][0-9]')), 'unsafe migration beyond R0 or changed inputs')
+            path.rename(old)
     frozen_json(path,common)
 
 

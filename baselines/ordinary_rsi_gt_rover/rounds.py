@@ -7,6 +7,7 @@ import subprocess
 import sys
 import time
 
+from quotas import N_CLUSTERS, KEEP, PROPOSALS
 from run import (AUDIO_FIELDS, DEV, EXPERTS, HERE, METRIC, QWEN, REPO, active_parameters, audio_only,
                  backend_run, calibrate, check, checked_report, decode, digest, expert_parameters,
                  frozen_json, frozen_rows, load_predictions, load_test, log, read, read_rows,
@@ -114,7 +115,7 @@ def training_round(root,folder,cfg,ridx,models,accepted,dev,devrows,common):
     log(f'R{ridx}: fresh ordinary Q-MMR over the filtered candidate pool')
     pick=Path(build_preselection(cfg,policy,folder/'preselection'))
     picks=list(read_rows(pick)); ids=[p['sample_id'] for p in picks]
-    check(len(ids)==len(set(ids))==4800,'expected exactly 4800 distinct selected examples')
+    check(len(ids)==len(set(ids))==PROPOSALS,f'expected exactly {PROPOSALS} distinct selected examples')
     manifest=frozen_rows(folder/'train_decode_audio.jsonl',map(audio_only,picks))
     def train_decode(e):
         s=accepted[e]
@@ -124,7 +125,7 @@ def training_round(root,folder,cfg,ridx,models,accepted,dev,devrows,common):
         verified=load_predictions(path)
         check(list(verified)==ids, 'wrong train decode coverage/order')
         return e,path
-    log(f'R{ridx}: decode 4800 x 5 with this round\'s expert states')
+    log(f'R{ridx}: decode {PROPOSALS} x 5 with this round\'s expert states')
     with ThreadPoolExecutor(max_workers=5) as pool:
         preds=dict(pool.map(train_decode,EXPERTS))
     frozen_json(folder/'train_decodes.json',dict(audio_sha256=digest(manifest),
@@ -136,7 +137,7 @@ def training_round(root,folder,cfg,ridx,models,accepted,dev,devrows,common):
     receipt=read(labels.parent/'receipt.json')
     counts=Counter(r['cluster'] for r in rows)
     check(0<len(rows)==len({r['sample_id'] for r in rows})==receipt['selected_count']<=3600 and
-          all(c in range(12) and n<=300 for c,n in counts.items()) and
+          all(c in range(N_CLUSTERS) and n<=KEEP for c,n in counts.items()) and
           all(counts[c]==receipt['clusters'][str(c)].get('kept',0) for c in range(12)) and
           all(r['sample_id'] in selected_ids and r['label'].strip() and
               r['train_target_type']=='weighted_rover_pseudo_label' and r['human_gt_used_for_target'] is True
@@ -215,7 +216,7 @@ def advance(root,cfg,dev,devrows,models,common,accepted):
     # clean R0 decode never needs an old trial or a previously generated label.
     frozen_json(root/'rounds_contract.json', dict(
         code={str(p.relative_to(REPO)):digest(p) for p in
-              [*(HERE/n for n in ('run.py','rounds.py','preselect.py','prepare_pool.py','fuse_filter.py','official_gt.py','timed_train.py')),
+              [*(HERE/n for n in ('run.py','rounds.py','preselect.py','prepare_pool.py','fuse_filter.py','official_gt.py','timed_train.py','quotas.py')),
                *(REPO/'pipeline'/n for n in ('rsi_metrics.py','rsi_fusion.py','select_rsi_train.py','rsi_epoch_trial.py')),
                REPO/'docs/support/ordinary_rsi_gt_replay.py']},
         base_contract_sha256=digest(root/'run_contract.json'),base_states_sha256=digest(root/'base/accepted.json'),

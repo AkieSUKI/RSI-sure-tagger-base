@@ -26,7 +26,7 @@ from rsi_fusion import EXPERTS, expert_vote_weights, fuse
 from official_gt import attach_official
 from normalizer.normalizer import EnglishTextNormalizer
 
-N_CLUSTERS, OFFERED, KEEP = 12, 400, 300
+from quotas import N_CLUSTERS, OFFERED, KEEP
 METHOD = "gt_guided_rover_linear_v1"
 AUDIO = ("sample_id", "split", "family", "dataset", "audio", "source_audio", "audio_container",
          "audio_format", "audio_byte_offset", "start_sample_16k", "end_sample_16k", "sample_rate",
@@ -161,7 +161,7 @@ def build_labels(preselected_manifest, predictions, reliability, output_dir, *, 
     with TemporaryDirectory(dir=out, prefix=".labels-") as tmp:
         tmp = Path(tmp)
         # Keep the ordinary Q-MMR priority in each cluster, even when the input
-        # JSONL is permuted. Audit *all* 4,800 decisions, including cutoffs.
+        # JSONL is permuted. Audit *all* 6,000 decisions, including cutoffs.
         with (tmp/"selection_audit.jsonl").open("w", encoding="utf-8") as audit, (tmp/"train.jsonl").open("w", encoding="utf-8") as train:
             for pick in sorted(selected.values(), key=lambda x: (x["cluster"], x["selection_rank"])):
                 c, sid = pick["cluster"], pick["sample_id"]

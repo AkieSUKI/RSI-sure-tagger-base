@@ -121,8 +121,9 @@ def manage(attempt):
             if not any(j in jobs and r['role']=='primary' for j,r in recs):
                 raise ValueError('primary is absent from the VC active list')
             unlisted = sum(r['cards'] for j,r in recs if j not in jobs)
+            cpu_free = 256-sum(int(x['CPU']) for x in jobs.values())-sum(r.get('cpus',8*r['cards']) for j,r in recs if j not in jobs)
             free = min(32-sum(int(x['GPU']) for x in jobs.values())-unlisted,
-                       (256-sum(int(x['CPU']) for x in jobs.values()))//8-unlisted,
+                       cpu_free//4,
                        max(0,20-len(reserved))*GROUP_SIZE)
             groups = [(r['job_description'].rsplit('-',1)[1],r['cards']) for j,r in recs if r['role']=='aux']
             groups = [(t,s,(q/'drain'/t).exists()) for t,s in groups]
@@ -151,7 +152,10 @@ def manage(attempt):
                     fcntl.flock(submit_lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
                     for i in range(0,n,GROUP_SIZE):
                         if (q/'shutdown.flag').exists(): break
-                        submit('aux',attempt,1,min(GROUP_SIZE,n-i),True,'all')
+                        size=min(GROUP_SIZE,n-i)
+                        cpus=min(8,cpu_free//(n-i))
+                        submit('aux',attempt,1,size,True,'all',cpus)
+                        cpu_free-=cpus*size
         except (OSError, ValueError, KeyError, subprocess.SubprocessError) as e:
             print(time.strftime('%F %T'), type(e).__name__, e, flush=True)
             # An abruptly terminated primary may leave no shutdown.flag. Never resubmit blindly.

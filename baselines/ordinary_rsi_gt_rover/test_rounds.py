@@ -30,9 +30,9 @@ class FreshRoundTest(unittest.TestCase):
     def test_r0_rebind_keeps_original_and_rejects_changed_decoder(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d); current=dict(models={'a':'m'},decode_code={'a':'sha'},max_retained_per_cluster=300,
-                protocol='fresh_gt_rover_capped_epoch_end_v2',training={'checkpoint_schedule':'epoch_only'})
+                protocol='fresh_gt_rover_6000_epoch_end_v3',proposal_per_cluster=500,training={'checkpoint_schedule':'epoch_only'})
             old=dict(models={'a':'m'},decode_code={'a':'sha'},retained_per_cluster=300,
-                protocol='fresh_gt_rover_4800_3600_v1',training={'checkpoint_schedule':'half_epoch'})
+                protocol='fresh_gt_rover_4800_3600_v1',proposal_per_cluster=400,training={'checkpoint_schedule':'half_epoch'})
             run.write_json(root/'run_contract.json',old)
             with self.assertRaises(ValueError): run.seal_protocol(root,dict(current,decode_code={'a':'changed'}))
             self.assertEqual(run.read(root/'run_contract.json'),old)
@@ -59,8 +59,8 @@ class FreshRoundTest(unittest.TestCase):
     def test_current_experts_decode_without_labels_and_strict_gate(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);folder=root/'round_02'
-            selected=[dict(sample_id=f'x{i}',audio='/fixture.wav',cluster=i//400,selection_rank=i%400+1,
-                           reference='PRIVATE',official_gt='PRIVATE',label='STALE') for i in range(4800)]
+            selected=[dict(sample_id=f'x{i}',audio='/fixture.wav',cluster=i//500,selection_rank=i%500+1,
+                           reference='PRIVATE',official_gt='PRIVATE',label='STALE') for i in range(6000)]
             pick=root/'picks.jsonl';run.write_rows(pick,selected)
             prior={e:dict(expert=e,checkpoint='R0',adapter=None,adapter_sha256=None,dev_score=.5,
                           base_sha256='h') for e in run.EXPERTS}

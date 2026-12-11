@@ -74,7 +74,7 @@ def publish(root):
     check(local(dec["final_test"])==local(dec["test"]["R2_adopted"]),"final snapshot")
     base=test["R0"]; rows=[]; labels=("Base","R1 最佳候选","R1 采用版","R2 最佳候选","R2 最终采用版")
     lines=["# Qwen3-ASR-1.7B｜普通 RSI：GT 加入训练 ROVER","",
-           "每轮先以普通 Q-MMR 选 4,800 条，五个当轮专家重新解码，按 GT 与五专家 ROVER 距离筛选，加入 GT 第六票；每簇按原名次最多取 300 条，按实际合格数训练，每个 epoch 结束时评一次 Dev。指定 Dev 解码 73,347 条、73,158 条计分。以下 Test 均为 75,443 条九域全量。","",
+           "每轮先以普通 Q-MMR 选 6,000 条，五个当轮专家重新解码，按 GT 与五专家 ROVER 距离筛选，加入 GT 第六票；每簇按原名次最多取 300 条，按实际合格数训练，每个 epoch 结束时评一次 Dev。指定 Dev 解码 73,347 条、73,158 条计分。以下 Test 均为 75,443 条九域全量。","",
            "| Qwen3 版本 | Checkpoint | Test Macro WER | Test Micro WER | Δ Macro / Micro vs Base（百分点） | Test 耗时¹ |","|---|---|---:|---:|---:|---:|"]
     for k,label in zip(KEYS,labels):
         m=test[k]; delta=[100*(m[v]-base[v]) for v in (MAC,MIC)]
