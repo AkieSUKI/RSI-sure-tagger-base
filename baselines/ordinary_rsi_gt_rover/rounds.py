@@ -1,4 +1,5 @@
 """Two ordinary RSI training rounds. Keep the five-expert train-only vote separate from evaluation."""
+from collections import Counter
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from multiprocessing import get_context
 from pathlib import Path
@@ -59,9 +60,15 @@ def train_one(root,folder,cfg,ridx,e,labels,dev_audio,dev_rows,model_hash,common
     p,lr,epochs=expert_parameters(e,active_parameters(cfg),cfg)[0]
     seed=int(cfg['seed'])+ridx
     out=folder/'experts'/e
-    expected=[113,225,338,450]
+    receipt=read(labels.parent/'receipt.json')
+    n=receipt['selected_count']
+    batch=opts['batch_size']*opts['grad_accum']
+    check(0<n<=3600 and batch==16 and epochs==2 and opts['checkpoint_schedule']=='epoch_only','invalid epoch budget')
+    updates=(n+batch-1)//batch
+    expected=[updates,2*updates]
+    opts=dict(opts,checkpoint_interval=updates)
     contract=dict(expert=e,round=ridx,seed=seed,parameter_id=p,lr=lr,epochs=epochs,optimizer='AdamW',
-                  base_sha256=model_hash,init='base_restart',training=opts,expected_steps=expected,
+                  base_sha256=model_hash,init='base_restart',training=opts,train_rows=n,expected_steps=expected,
                   labels_sha256=digest(labels),label_receipt_sha256=digest(labels.parent/'receipt.json'),
                   dev_audio_sha256=common['dev_manifest_sha256'],dev_score_sha256=common['dev_scoring_sha256'],
                   candidate_dev_shards=CANDIDATE_DEV_SHARDS,
@@ -76,7 +83,7 @@ def train_one(root,folder,cfg,ridx,e,labels,dev_audio,dev_rows,model_hash,common
     def train(step,directory,prev,scale):
         log(f'R{ridx} {e}: ordinary base_restart train to {step}')
         backend_run(train_cfg,e,'train',dict(manifest=labels,output=directory,adapter='',seed=seed,lr=lr,epochs=epochs,
-                    steps=450,stop_step=step,resume=prev,lr_scale=scale,contract_sha256=binder,**opts),
+                    steps=expected[-1],stop_step=step,resume=prev,lr_scale=scale,contract_sha256=binder,**opts),
                     out/'logs'/f'train_{step:06d}.log')
     def evaluate(adapter):
         log(f'R{ridx} {e}: Dev decode {adapter.parent.name}')
@@ -87,8 +94,8 @@ def train_one(root,folder,cfg,ridx,e,labels,dev_audio,dev_rows,model_hash,common
         check(rep['items']==73158 and rep['reference_words']==1595436 and rep['dataset_count']==9,
               'candidate Dev scoring denominator differs from pinned Base')
         return path,rep
-    s=run_epoch_trial(out,contract_sha256=binder,updates_per_epoch=225,epochs=epochs,
-                      checkpoint_interval=opts['checkpoint_interval'],checkpoint_schedule='half_epoch',
+    s=run_epoch_trial(out,contract_sha256=binder,updates_per_epoch=updates,epochs=epochs,
+                      checkpoint_interval=opts['checkpoint_interval'],checkpoint_schedule=opts['checkpoint_schedule'],
                       plateau_patience=opts['plateau_patience'],plateau_factor=opts['plateau_factor'],
                       min_lr_scale=opts['min_lr_scale'],train=train,evaluate=evaluate,digest=digest)
     check([c['step'] for c in s['checkpoints']]==expected,'checkpoint schedule mismatch')
@@ -126,11 +133,15 @@ def training_round(root,folder,cfg,ridx,models,accepted,dev,devrows,common):
     labels=Path(build_labels(pick,preds,policy,folder/'labels'))
     rows=list(read_rows(labels))
     selected_ids=set(ids)
-    check(len(rows)==len({r['sample_id'] for r in rows})==3600 and
+    receipt=read(labels.parent/'receipt.json')
+    counts=Counter(r['cluster'] for r in rows)
+    check(0<len(rows)==len({r['sample_id'] for r in rows})==receipt['selected_count']<=3600 and
+          all(c in range(12) and n<=300 for c,n in counts.items()) and
+          all(counts[c]==receipt['clusters'][str(c)].get('kept',0) for c in range(12)) and
           all(r['sample_id'] in selected_ids and r['label'].strip() and
               r['train_target_type']=='weighted_rover_pseudo_label' and r['human_gt_used_for_target'] is True
               for r in rows), 'training data incorrect')
-    log(f'R{ridx}: 3600 fused labels sealed; train five experts')
+    log(f'R{ridx}: {len(rows)} fused labels sealed; train five experts')
     def train(e):
         return train_one(root,folder,cfg,ridx,e,labels,dev,devrows,models[e],common)
     with ThreadPoolExecutor(max_workers=5) as pool:
@@ -210,7 +221,7 @@ def advance(root,cfg,dev,devrows,models,common,accepted):
         base_contract_sha256=digest(root/'run_contract.json'),base_states_sha256=digest(root/'base/accepted.json'),
         duration_balanced_shards=dict(base_dev=cfg['eval_decode_shards'],train_proposals=cfg['eval_decode_shards'],
                                       checkpoint_dev=CANDIDATE_DEV_SHARDS,test_extra=cfg['eval_decode_shards']),
-        schedule='two rounds, train restart from original base, only accepted experts vote in subsequent rounds'))
+        schedule='two rounds, up to 300 per cluster; each Base trains two epochs on actual retained rows; Dev once per epoch'))
     states={'R0':accepted[QWEN]}
     for idx in (1,2):
         folder=root/f'round_{idx:02d}'

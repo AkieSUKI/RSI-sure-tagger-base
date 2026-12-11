@@ -75,7 +75,7 @@ def fresh_config(root, shards):
     cluster = REPO/raw['audit_assignments']
     cfg.update(run_root=str(root),cache_root=str(root/'decode_cache'),dev_manifest=str(DEV/'dev_scoring.jsonl'),
                dev_assignments=str(cluster),audit_manifest=str(REPO/raw['audit_manifest']),audit_assignments=str(cluster),
-               train_checkpoint_schedule='half_epoch',legacy_cache_roots=[],reuse_base_cache_any_shards=False,
+               train_checkpoint_schedule='epoch_only',legacy_cache_roots=[],reuse_base_cache_any_shards=False,
                eval_decode_shards=shards,duration_balanced_sharding=True,devices=['0'])
     code = [REPO/'pipeline'/f for f in ('run_openasr_rsi_v1.py','rsi_expert_worker.py','rsi_audio.py','run_rsi_expert.sh')]
     code.extend(sorted((REPO/'experiments/decode_v2').glob('*.py')))
@@ -98,11 +98,28 @@ def stage_inputs(root, cfg):
                   template_sha256=digest(TEMPLATE), train_pool_receipt_sha256=digest(cfg['candidate_receipt']),
                   train_pool_speaker_receipt_sha256=digest(POOL/'speaker_filter_receipt.json'),
                   train_candidates_sha256=digest(cfg['train_candidates']),rounds=2,
-                  protocol='fresh_gt_rover_4800_3600_v1',train_pool_size=960421,proposal_per_cluster=400,
-                  retained_per_cluster=300,shared_prior_run_results=False)
+                  protocol='fresh_gt_rover_capped_epoch_end_v2',train_pool_size=960421,proposal_per_cluster=400,
+                  max_retained_per_cluster=300,shared_prior_run_results=False)
     check(read(cfg['candidate_receipt'])['rows']==960421, 'unexpected training pool size')
-    frozen_json(root/'run_contract.json', common)
+    seal_protocol(root,common)
     return dev,devrows,hs,common
+
+
+def seal_protocol(root, common):
+    path=root/'run_contract.json'
+    old=root/'run_contract.v1.json'
+    # An interrupted R0 is reusable: require every input, model and decoder hash to match.
+    # Preserve the old contract verbatim; never migrate a v1 training round.
+    legacy=dict(common, protocol='fresh_gt_rover_4800_3600_v1',
+                training=dict(common['training'],checkpoint_schedule='half_epoch'))
+    legacy['retained_per_cluster']=legacy.pop('max_retained_per_cluster')
+    if old.exists():
+        check(read(old)==legacy,'prior R0 binding differs')
+    if path.exists() and read(path).get('protocol')==legacy['protocol']:
+        check(read(path)==legacy and not old.exists() and not (root/'rounds_contract.json').exists()
+              and not any(root.glob('round_[0-9][0-9]')), 'unsafe v1 migration beyond R0 or changed inputs')
+        path.rename(old)
+    frozen_json(path,common)
 
 
 def decode(cfg, e, audio, adapter, model_hash, cache):

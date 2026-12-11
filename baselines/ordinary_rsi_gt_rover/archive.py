@@ -34,16 +34,16 @@ def archive(attempt, source, follow):
             for name in ('dev_gate.json','accepted.json'):
                 files[f'R{gate}_{name}'] = (root/f'round_{gate:02d}'/name).read_bytes()
     else:
-        shortages = list(root.glob('round_*/labels/shortfall.json'))
-        if len(shortages)!=1:
-            print('No sealed final report or planned shortfall to archive.',flush=True)
+        # Partial clusters are valid training data; only an entirely empty manifest is terminal.
+        empty = [p for p in root.glob('round_*/labels/receipt.json')
+                 if json.loads(p.read_bytes()).get('status')=='empty_training_set']
+        if len(empty)!=1:
+            print('No sealed terminal report to archive.',flush=True)
             return False
-        report=shortages[0].read_bytes()
-        short=json.loads(report)
-        if short.get('status')!='insufficient_eligible_per_cluster' or not short['additional_eligible_needed_by_cluster']:
-            raise ValueError('invalid shortfall receipt')
-        files[shortages[0].parents[1].name+'_shortfall.json']=report
-        outcome='shortfall'
+        receipt=empty[0].read_bytes()
+        if json.loads(receipt)['selected_count']!=0: raise ValueError('invalid empty-set receipt')
+        files[empty[0].parents[1].name+'_empty_training_set.json']=receipt
+        outcome='empty'
     for name in ('run_contract.json','rounds_contract.json'):
         files[name]=(root/name).read_bytes()
     # Check the code that actually produced the results, independently of the active checkout.

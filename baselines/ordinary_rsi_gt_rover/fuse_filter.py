@@ -188,24 +188,22 @@ def build_labels(preselected_manifest, predictions, reliability, output_dir, *, 
                 stats[c][rec["decision"]] += 1
                 audit.write(json_line(rec))
         short = {c:KEEP-st["kept"] for c, st in stats.items() if st["kept"] < KEEP}
-        report = dict(method=METHOD, status="insufficient_eligible_per_cluster" if short else "complete",
+        report = dict(method=METHOD, status="complete" if families else "empty_training_set",
                       preselection_sha256=sha(pick_path), reliability_sha256=sha(pol_path),
                       predictions_sha256={e:sha(predictions[e]) for e in EXPERTS},
                       code_sha256={p.name:sha(p) for p in (Path(__file__), Path(__file__).with_name("official_gt.py"), ROOT/"docs/support/ordinary_rsi_gt_replay.py", ROOT/"pipeline/rsi_fusion.py")},
-                      offered=len(selected), required_per_cluster=KEEP, tau=tau, cutoff_distance=DROP,
+                      offered=len(selected), max_per_cluster=KEEP, tau=tau, cutoff_distance=DROP,
                       max_gt_weight=MAX_SHARE, gamma=1, selection_rule="hard threshold, original per-cluster Q-MMR rank, no cross-cluster refill",
-                      clusters=stats, additional_eligible_needed_by_cluster=short, official_source_shards_verified=n_shards,
+                      clusters=stats, shortfall_by_cluster=short, official_source_shards_verified=n_shards,
                       selected_count=sum(families.values()), families=families, labels_changed_vs_current_five_expert_rover=n_changed,
                       audio_hours=train_sec/3600, audit_sha256=sha(tmp/"selection_audit.jsonl"))
         install(tmp/"selection_audit.jsonl", out/"selection_audit.jsonl")
-        if short:
-            (tmp/"shortfall.json").write_text(json.dumps(report, indent=2, sort_keys=True)+"\n")
-            install(tmp/"shortfall.json",out/"shortfall.json")
-            raise ValueError(f"training not released: additional eligible samples required by cluster: {short}")
         report["train_sha256"] = sha(tmp/"train.jsonl")
         install(tmp/"train.jsonl", out/"train.jsonl")
         (tmp/"receipt.json").write_text(json.dumps(report, indent=2, sort_keys=True)+"\n")
         install(tmp/"receipt.json", out/"receipt.json")
+    if not families:
+        raise ValueError("empty training set after filtering all clusters; see receipt.json")
     return out/"train.jsonl"
 
 

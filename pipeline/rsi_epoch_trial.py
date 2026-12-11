@@ -71,7 +71,7 @@ def _dev_evaluation(directory, binding, evaluate, digest):
     return prediction, report
 
 
-CHECKPOINT_SCHEDULES = ('interval_and_epoch', 'interval_only', 'half_epoch')
+CHECKPOINT_SCHEDULES = ('interval_and_epoch', 'interval_only', 'half_epoch', 'epoch_only')
 
 
 def run_epoch_trial(output, *, contract_sha256, updates_per_epoch, epochs, checkpoint_interval,
@@ -92,7 +92,9 @@ def run_epoch_trial(output, *, contract_sha256, updates_per_epoch, epochs, check
         raise ValueError('invalid Dev plateau policy')
     epochs = int(epochs)
     total = epochs * updates_per_epoch
-    if checkpoint_schedule == 'half_epoch':
+    if checkpoint_schedule == 'epoch_only':
+        boundaries = set(range(updates_per_epoch, total + 1, updates_per_epoch))
+    elif checkpoint_schedule == 'half_epoch':
         if updates_per_epoch < 2:
             raise ValueError('half_epoch requires at least two updates per epoch')
         # Round each epoch's midpoint up on its own grid (e.g. 113, 225, 338, 450).

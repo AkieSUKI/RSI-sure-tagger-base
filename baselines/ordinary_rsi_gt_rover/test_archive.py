@@ -9,7 +9,7 @@ from unittest.mock import patch
 import archive as ar
 
 class ArchiveTest(unittest.TestCase):
-    def test_verified_shortfall_is_separate_and_idempotent(self):
+    def test_verified_empty_set_is_separate_and_idempotent(self):
         with tempfile.TemporaryDirectory() as tmp:
             repo=Path(tmp)
             def git(*args):
@@ -24,8 +24,8 @@ class ArchiveTest(unittest.TestCase):
             run=repo/'runs/demo'
             wait=run/'fleet_queues/attempt';wait.mkdir(parents=True);(wait/'shutdown.flag').touch()
             problem=run/'round_01/labels';problem.mkdir(parents=True)
-            (problem/'shortfall.json').write_text(json.dumps({'status':'insufficient_eligible_per_cluster',
-                                                           'additional_eligible_needed_by_cluster':{'5':2}}))
+            (problem/'receipt.json').write_text(json.dumps({'status':'empty_training_set',
+                                                           'selected_count':0}))
             (run/'rounds_contract.json').write_text('{"code":{}}')
             contract=run/'run_contract.json'
             contract.write_text(json.dumps({'decode_code':{'code':hashlib.sha256(data).hexdigest()}}))
@@ -33,7 +33,7 @@ class ArchiveTest(unittest.TestCase):
                 for _ in range(2):
                     self.assertTrue(ar.archive('attempt','HEAD',False))
                 self.assertEqual(staged,git('diff','--cached'))
-                path='results/demo-attempt-shortfall:results/demo/round_01_shortfall.json'
-                self.assertEqual(git('show',path),(problem/'shortfall.json').read_bytes())
+                path='results/demo-attempt-empty:results/demo/round_01_empty_training_set.json'
+                self.assertEqual(git('show',path),(problem/'receipt.json').read_bytes())
                 contract.write_text('{"decode_code":{"code":"bad"}}')
                 with self.assertRaisesRegex(ValueError,'Git provenance mismatch'): ar.archive('attempt','HEAD',False)

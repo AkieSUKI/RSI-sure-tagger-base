@@ -44,6 +44,17 @@ class EpochTrialTest(unittest.TestCase):
         prediction.write_text(str(step))
         return prediction, {'macro_wer_9_datasets': self.scores[step]}
 
+    def test_epoch_only_evaluates_each_actual_epoch_once_and_resumes(self):
+        self.scores={224:.3,448:.29}
+        args=dict(self.args, updates_per_epoch=224, checkpoint_schedule='epoch_only')
+        self.interrupt_at=448
+        with self.assertRaisesRegex(RuntimeError,'interrupted'): run_epoch_trial(**args)
+        self.assertEqual(self.events,[('train',0,224,1.),('dev',224),('train',224,448,1.),('dev',448)])
+        self.events.clear()
+        result=run_epoch_trial(**args)
+        self.assertEqual(self.events,[('dev',448)])
+        self.assertEqual((result['best_step'],result['steps']),(448,448))
+
     def test_full_epoch_boundaries_plateau_feedback_and_selection(self):
         result = run_epoch_trial(**self.args)
         self.assertEqual(result['best_step'], 2)

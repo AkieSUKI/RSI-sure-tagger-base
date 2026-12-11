@@ -75,9 +75,15 @@ class SyntheticRound(unittest.TestCase):
                     if row["sample_id"] in ("cluster-0-sample-3","cluster-0-sample-4"):
                         row["prediction"]="foreign exchange"
                 dump(files[e],hyp[e])
-            with self.assertRaisesRegex(ValueError, "additional eligible samples"): build("short")
-            self.assertEqual(json.loads((root/"short/shortfall.json").read_text())["additional_eligible_needed_by_cluster"],{"0":1})
-            self.assertFalse((root/"short/train.jsonl").exists())
+            result=list(ff.rows(build("short")))
+            self.assertEqual([(r["cluster"],r["selection_rank"]) for r in result],[(0,2),(1,2),(1,3)])
+            receipt=json.loads((root/"short/receipt.json").read_text())
+            self.assertEqual((receipt["status"],receipt["selected_count"],receipt["shortfall_by_cluster"]),("complete",3,{"0":1}))
+            for e in ff.EXPERTS:
+                for row in hyp[e]: row["prediction"] = ""
+                dump(files[e],hyp[e])
+            with self.assertRaisesRegex(ValueError,"empty training set"): build("empty")
+            self.assertEqual(json.loads((root/"empty/receipt.json").read_text())["selected_count"],0)
 
 if __name__=="__main__":
     unittest.main()
