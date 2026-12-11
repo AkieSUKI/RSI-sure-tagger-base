@@ -91,6 +91,21 @@ def decisions(groups, cards, pending, quiet_s, capacity):
     # Do not double-count pods already waiting in VC or recently submitted but still starting.
     return retire, max(0, min(capacity, pending-available-local_idle))
 
+def remaining_capacity(jobs, recs):
+    # VC Running rows can describe only the pods placed so far. Count all still
+    # requested pods in this attempt even when --min-task allowed a partial start.
+    reserved=set(jobs)
+    gpus=sum(int(j['GPU']) for j in jobs.values())
+    cpus=sum(int(j['CPU']) for j in jobs.values())
+    for jid,r in recs:
+        row=jobs.get(jid,{})
+        reserved.add(jid)
+        gpus+=max(0,r['cards']-int(row.get('GPU',0)))
+        cpus+=max(0,r.get('cpus',8*r['cards'])-int(row.get('CPU',0)))
+    cpu_free=max(0,256-cpus)
+    return max(0,min(32-gpus,cpu_free//4,max(0,20-len(reserved))*GROUP_SIZE)),cpu_free
+
+
 def manage(attempt):
     run = ROOT/RUN
     cluster = run/'cluster'
@@ -109,7 +124,6 @@ def manage(attempt):
             last_live = time.monotonic()
             jobs = scheduler()
             recs = []
-            reserved = set(jobs)
             for f in sorted(cluster.glob('gtr-*.json')):
                 r = read(f)
                 if r['attempt'] != attempt or r['returncode'] != 0: continue
@@ -117,14 +131,9 @@ def manage(attempt):
                 if not re.fullmatch(r'job-[a-z0-9-]+',jid): continue
                 if jid in jobs or time.time()-r['time'] < 90:
                     recs.append((jid,r))
-                    reserved.add(jid)
             if not any(j in jobs and r['role']=='primary' for j,r in recs):
                 raise ValueError('primary is absent from the VC active list')
-            unlisted = sum(r['cards'] for j,r in recs if j not in jobs)
-            cpu_free = 256-sum(int(x['CPU']) for x in jobs.values())-sum(r.get('cpus',8*r['cards']) for j,r in recs if j not in jobs)
-            free = min(32-sum(int(x['GPU']) for x in jobs.values())-unlisted,
-                       cpu_free//4,
-                       max(0,20-len(reserved))*GROUP_SIZE)
+            free,cpu_free = remaining_capacity(jobs,recs)
             groups = [(r['job_description'].rsplit('-',1)[1],r['cards']) for j,r in recs if r['role']=='aux']
             groups = [(t,s,(q/'drain'/t).exists()) for t,s in groups]
             fleet = info['fleet']

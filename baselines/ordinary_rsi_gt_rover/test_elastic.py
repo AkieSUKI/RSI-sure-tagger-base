@@ -1,8 +1,15 @@
 import unittest
-from elastic import decisions
+from elastic import decisions, remaining_capacity
 
 
 class ElasticTest(unittest.TestCase):
+    def test_partial_vc_allocation_reserves_outstanding_cards_and_cores(self):
+        jobs={'independent':{'GPU':'1','CPU':'12'},'ours':{'GPU':'25','CPU':'200'}}
+        recs=[('ours',{'cards':27,'cpus':216}),('queued',{'cards':4,'cpus':28})]
+        self.assertEqual(remaining_capacity(jobs,recs),(0,0))
+        del jobs['independent']
+        self.assertEqual(remaining_capacity(jobs,recs),(1,12))
+
     def test_pending_work_does_not_double_reserve_starting_pods(self):
         cards = {'n0_g0': {'active_jobs': []}, 'aux_used_gpu': {'active_jobs':['running']}}
         groups = [('used',1,False),('starting',5,False),('retired',5,True)]
