@@ -1,0 +1,146 @@
+{
+  "model": "qwen3_asr_1_7b_hf",
+  "rounds": [
+    {
+      "round": 1,
+      "train_rows": 3206,
+      "steps": 402,
+      "shortfall_by_cluster": {
+        "0": 199,
+        "7": 195
+      },
+      "hours": 4.165763350694451,
+      "families": {
+        "gigaspeech": 2904,
+        "librispeech": 302
+      },
+      "selection": "657df8fc30ab272c33014123201b2519db139cd85197732e08270213291aa6d8",
+      "curve": [
+        {
+          "step": 201,
+          "macro": 0.046378592723052205,
+          "micro": 0.03865651771678714,
+          "wall_seconds": 901.9592227020185
+        },
+        {
+          "step": 402,
+          "macro": 0.046388235871906325,
+          "micro": 0.039214985746842866,
+          "wall_seconds": 957.5238887034357
+        }
+      ],
+      "best_step": 201,
+      "adopted": "R0"
+    },
+    {
+      "round": 2,
+      "train_rows": 3208,
+      "steps": 402,
+      "shortfall_by_cluster": {
+        "0": 198,
+        "7": 194
+      },
+      "hours": 4.153946440972226,
+      "families": {
+        "gigaspeech": 2913,
+        "librispeech": 295
+      },
+      "selection": "285f61560807b1349cb521ef44c7af68f4ef837c80c0f3b352f4d2d1ed9b669a",
+      "curve": [
+        {
+          "step": 201,
+          "macro": 0.04634351563493282,
+          "micro": 0.03867344099042519,
+          "wall_seconds": 939.3482492752373
+        },
+        {
+          "step": 402,
+          "macro": 0.04645860253075241,
+          "micro": 0.039280171689745,
+          "wall_seconds": 958.5338699985296
+        }
+      ],
+      "best_step": 201,
+      "adopted": "R0"
+    }
+  ],
+  "test_timing": {
+    "R0": {
+      "test_report_sha256": "aa374af71add5315467491d32ec568539a21450d4ede0adfa8d9d4ef817e79b8",
+      "reused_dev_rows": 73347,
+      "extra_rows": 2096,
+      "extra_decode_wall_seconds": 388.3555916082114,
+      "merge_and_score_wall_seconds": 83.04844662174582,
+      "total_wall_seconds": 471.4040382299572
+    },
+    "R1_candidate": {
+      "test_report_sha256": "1deb6cf9d9b55f444e8de5a81a08990f5ce991c0a95668c9e8e8d68cb471aa69",
+      "reused_dev_rows": 73347,
+      "extra_rows": 2096,
+      "extra_decode_wall_seconds": 517.9506465848535,
+      "merge_and_score_wall_seconds": 171.46334351971745,
+      "total_wall_seconds": 689.413990104571
+    },
+    "R1_adopted": {
+      "test_report_sha256": "aa374af71add5315467491d32ec568539a21450d4ede0adfa8d9d4ef817e79b8",
+      "reused_dev_rows": 73347,
+      "extra_rows": 2096,
+      "extra_decode_wall_seconds": 388.3555916082114,
+      "merge_and_score_wall_seconds": 83.04844662174582,
+      "total_wall_seconds": 471.4040382299572
+    },
+    "R2_candidate": {
+      "test_report_sha256": "1b20f56715b6f41c725fe55be72460be771ac636480159604441b2af016a53be",
+      "reused_dev_rows": 73347,
+      "extra_rows": 2096,
+      "extra_decode_wall_seconds": 531.9893435221165,
+      "merge_and_score_wall_seconds": 204.9046651367098,
+      "total_wall_seconds": 736.8940086588264
+    },
+    "R2_adopted": {
+      "test_report_sha256": "aa374af71add5315467491d32ec568539a21450d4ede0adfa8d9d4ef817e79b8",
+      "reused_dev_rows": 73347,
+      "extra_rows": 2096,
+      "extra_decode_wall_seconds": 388.3555916082114,
+      "merge_and_score_wall_seconds": 83.04844662174582,
+      "total_wall_seconds": 471.4040382299572
+    }
+  },
+  "results": {
+    "R0": {
+      "checkpoint": "R0",
+      "test_report": "../../runs/ordinary_rsi_gt_rover_fresh_20261211/test/R0/test.json",
+      "macro": 0.049285058932727624,
+      "micro": 0.040865678100812444,
+      "edits": 67613
+    },
+    "R1_candidate": {
+      "checkpoint": "R1:step_000201",
+      "test_report": "../../runs/ordinary_rsi_gt_rover_fresh_20261211/test/R1_step_000201/test.json",
+      "macro": 0.04924018140423351,
+      "micro": 0.04231504281005102,
+      "edits": 70011
+    },
+    "R1_adopted": {
+      "checkpoint": "R0",
+      "test_report": "../../runs/ordinary_rsi_gt_rover_fresh_20261211/test/R0/test.json",
+      "macro": 0.049285058932727624,
+      "micro": 0.040865678100812444,
+      "edits": 67613
+    },
+    "R2_candidate": {
+      "checkpoint": "R2:step_000201",
+      "test_report": "../../runs/ordinary_rsi_gt_rover_fresh_20261211/test/R2_step_000201/test.json",
+      "macro": 0.049279024698776014,
+      "micro": 0.042347680714262405,
+      "edits": 70065
+    },
+    "R2_adopted": {
+      "checkpoint": "R0",
+      "test_report": "../../runs/ordinary_rsi_gt_rover_fresh_20261211/test/R0/test.json",
+      "macro": 0.049285058932727624,
+      "micro": 0.040865678100812444,
+      "edits": 67613
+    }
+  }
+}
