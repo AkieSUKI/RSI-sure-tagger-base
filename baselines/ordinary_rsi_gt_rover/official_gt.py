@@ -4,10 +4,20 @@ from concurrent.futures import ThreadPoolExecutor
 import gzip
 import hashlib
 import json
+import re
 
 FIELDS = ("dataset", "family", "pcm_float32_sha256", "start_sample_16k", "end_sample_16k",
           "audio_format", "audio_byte_offset", "duration_sec", "sample_rate", "channel_policy",
           "preprocessing_id", "source_audio", "audio_container")
+
+
+def train_split(split):
+    """Mirror pipeline/rsi_data.py locally so the validator hash covers the split policy."""
+    value = str(split or '').strip().lower()
+    return value in {'train', 'training', 'ihm/train', 'en/train', 'l/train',
+                     'train-clean-100', 'train-clean-360', 'train-other-500',
+                     'train-xl', 'train-l', 'train-m', 'train-s', 'train-xs',
+                     'train (split_resampled recording ids)'} or bool(re.fullmatch(r'(?:xl|l|m|s|xs)/train', value))
 
 
 def mounted(s):
@@ -18,8 +28,8 @@ def _verify(row, ref, source_sha):
     sid = row["sample_id"]
     if row["source_manifest_sha256"] != source_sha:
         raise ValueError(f"official source digest mismatch: {sid}")
-    if (ref["id"] != sid or row["split"] != "train" or not str(ref["split"]).lower().startswith("train")
-            or (row.get("official_split") and row["official_split"] != ref["split"])):
+    if (ref["id"] != sid or row["split"] != "train" or not train_split(ref["split"])
+            or (row.get("official_split") is not None and row["official_split"] != ref["split"])):
         raise ValueError(f"source split/ID mismatch: {sid}")
     for k in FIELDS:
         if k not in row or k not in ref or mounted(row[k]) != mounted(ref[k]):

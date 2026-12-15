@@ -55,6 +55,26 @@ class EpochTrialTest(unittest.TestCase):
         self.assertEqual(self.events,[('dev',448)])
         self.assertEqual((result['best_step'],result['steps']),(448,448))
 
+    def test_better_macro_cannot_displace_epoch_one_after_spgi_regression(self):
+        def report(vox, spgi):
+            domains = {name: dict(wer=wer, items=100, reference_words=2000)
+                       for name, wer in [('voxpopuli_cleaned_aa', vox), ('spgispeech', spgi)]}
+            return dict(macro_wer_9_datasets=(vox + spgi) / 2, micro_wer=(vox + spgi) / 2,
+                        per_dataset=domains, items=200, reference_words=4000)
+
+        reports = iter([report(.04, .05), report(.03, .052)])
+        def evaluate(adapter):
+            return self.evaluate(adapter)[0], next(reports)
+
+        result = run_epoch_trial(**dict(self.args, checkpoint_schedule='epoch_only', evaluate=evaluate,
+                                        baseline_report=report(.05, .05)))
+        first, second = result['checkpoints']
+        self.assertLess(second['dev_wer'], first['dev_wer'])
+        self.assertTrue(first['acceptance_gate']['accepted'])
+        self.assertFalse(second['acceptance_gate']['accepted'])
+        self.assertIn('spgispeech', second['acceptance_gate']['reasons'][0])
+        self.assertEqual(result['best_step'], first['step'])
+
     def test_full_epoch_boundaries_plateau_feedback_and_selection(self):
         result = run_epoch_trial(**self.args)
         self.assertEqual(result['best_step'], 2)

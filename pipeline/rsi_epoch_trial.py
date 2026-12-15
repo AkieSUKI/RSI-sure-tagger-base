@@ -5,6 +5,8 @@ import json
 import math
 from pathlib import Path
 
+from rsi_gating import evaluate_acceptance_gate
+
 
 _WORKER_FILES = ('adapter.pt', 'optimizer.pt', 'scheduler.pt', 'rng_state.pt', 'summary.json')
 _METRIC = 'macro_wer_9_datasets'
@@ -76,7 +78,7 @@ CHECKPOINT_SCHEDULES = ('interval_and_epoch', 'interval_only', 'half_epoch', 'ep
 
 def run_epoch_trial(output, *, contract_sha256, updates_per_epoch, epochs, checkpoint_interval,
                     train, evaluate, digest, plateau_patience=2, plateau_factor=0.5, min_lr_scale=0.1,
-                    checkpoint_schedule='interval_and_epoch'):
+                    checkpoint_schedule='interval_and_epoch', baseline_report=None, acceptance_gate=None):
     """Resume one immutable candidate, training only up to the next Dev measurement.
 
     ``output`` is the candidate directory. ``train(step, directory, previous, scale)``
@@ -110,6 +112,7 @@ def run_epoch_trial(output, *, contract_sha256, updates_per_epoch, epochs, check
     root.mkdir(parents=True, exist_ok=True)
     previous, previous_receipt = None, None
     best, best_key = None, None
+    lowest_wer = math.inf
     stale = reductions = 0
     scale = 1.0
     curve = []
@@ -141,11 +144,20 @@ def run_epoch_trial(output, *, contract_sha256, updates_per_epoch, epochs, check
         prediction, report = _dev_evaluation(directory, dict(step=step, contract_sha256=contract_sha256,
                                                               adapter_sha256=hashes['adapter.pt']), evaluate, digest)
         key = _report_key(report, step)
-        improved = best_key is None or key[0] < best_key[0]
-        if best_key is None or key < best_key:
-            best_key = key
+        # Keep LR feedback independent of eligibility, including on replay.
+        improved = key[0] < lowest_wer
+        lowest_wer = min(lowest_wer, key[0])
+        decision = None
+        if baseline_report is not None:
+            decision = evaluate_acceptance_gate(report, baseline_report, **(acceptance_gate or {}))
+        # Rejected checkpoints compete only for the reporting fallback.
+        rank = (decision is not None and not decision['accepted'], key)
+        if best_key is None or rank < best_key:
+            best_key = rank
             best = dict(adapter=str(directory / 'adapter.pt'), dev_predictions=str(prediction),
                         checkpoint=str(directory), best_step=step, best_dev_score=key[0], dev_report=report)
+            if decision is not None:
+                best['acceptance_gate'] = decision
             _point(root / 'best_dev', directory)
         stale = 0 if improved else stale + 1
         old_scale = scale
@@ -155,6 +167,8 @@ def run_epoch_trial(output, *, contract_sha256, updates_per_epoch, epochs, check
             stale = 0
         curve.append(dict(step=step, dev_wer=key[0], lr_scale=old_scale, next_lr_scale=scale,
                           reductions=reductions, adapter_sha256=hashes['adapter.pt']))
+        if decision is not None:
+            curve[-1]['acceptance_gate'] = decision
         _point(root / 'last', directory)
         previous = directory
         # Bind the next segment to both its optimizer/RNG inputs and the Dev result

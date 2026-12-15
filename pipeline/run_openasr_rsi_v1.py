@@ -6,7 +6,7 @@ cluster assignments and the full official candidate pool are common. Every
 round recalibrates reliability against filtered Dev GT, decodes the complete
 candidate pool with current checkpoints, selects once, and shares one set of
 pseudo-labels across all configured candidate searches. Each expert accepts
-a checkpoint only when its standalone macro WER on the selection split strictly improves.
+a checkpoint only if its standalone score passes the configured acceptance gate.
 """
 from __future__ import annotations
 import argparse
@@ -27,7 +27,9 @@ import sys
 import uuid
 
 from rsi_fusion import EXPERTS, expert_vote_weights, fuse
-from rsi_metrics import calibrate, score, NORMALIZER_ROOT
+from rsi_metrics import DATASETS, calibrate
+from rsi_gating import (compare_observability, evaluate_acceptance_gate,
+                        format_observability_markdown, score_with_observability)
 from rsi_epoch_trial import CHECKPOINT_SCHEDULES, run_epoch_trial
 
 # Keep the existing IDs for the two-epoch trajectories. Epoch 1 remains a
@@ -210,7 +212,69 @@ def validate_complete_earnings_groups(rows):
             raise ValueError(f'incomplete/duplicate Earnings22 chunks for {parent}: {sorted(indices)}')
 
 
+STUDENT_OPTIONS = ('student_expert', 'rover_mode', 'acoustic_weights_mode', 'total_budget',
+                   'diff_ratio', 'max_gap', 'min_teacher_conf', 'min_anchor_conf', 'gap_eta',
+                   'cluster_quotas_json', 'domain_cap', 'sample_weight_mode', 'crossmodal_scores',
+                   'crossmodal_delta')
+
+
+def build_selection_command(config, merged, policy_path, selection):
+    method = config.get('selection_method', 'quality_top' if float(config['selection_lambda']) == 1.0 else 'q_mmr')
+    command = [sys.executable, str(PIPELINE/'select_rsi_train.py'), '--candidates', str(merged),
+               '--reliability', str(policy_path), '--output-dir', str(selection),
+               '--lambda', str(config['selection_lambda']), '--per-cluster', '300',
+               '--alpha', str(config.get('selection_alpha', 1.0)), '--seed', str(config.get('seed', 20261118)),
+               '--assignments', str(config['train_assignments']), '--workers', str(config.get('selection_workers', 1)),
+               '--batch-size', str(config.get('selection_batch_size', 256)), '--compress-audit']
+    if config.get('selection_work_dir'):
+        command.extend(['--work-dir', str(config['selection_work_dir'])])
+    if method == 'student_error_mmr':
+        command.extend(['--selection-mode', method])
+        options = config.get(method, {})
+        for key in STUDENT_OPTIONS:
+            value = options.get(key)
+            if value is not None:
+                if key == 'cluster_quotas_json' and isinstance(value, (dict, list)):
+                    value = json.dumps(value, sort_keys=True, allow_nan=False)
+                command.extend(['--' + key.replace('_', '-'), str(value)])
+    else:
+        command.extend(['--method', method])
+        if method == 'hybrid_mmr' and float(config.get('selection_alpha', 1.0)) < 1:
+            command.extend(['--target-embeddings', str(config['target_embeddings'])])
+    return command
+
+
+def gate_settings(config):
+    options = config.get('acceptance_gate', {})
+    allowed = {'policy', 'min_macro_gain', 'max_micro_regress', 'max_domain_regress'}
+    if not isinstance(options, dict) or options.keys() - allowed:
+        raise ValueError(f'acceptance_gate must be a mapping with keys in {sorted(allowed)}')
+    options = dict(options)
+    if 'acceptance_gate_policy' in config:
+        options['policy'] = config['acceptance_gate_policy']
+    if options.get('policy', 'dual_domain_guard') not in ('dual_domain_guard', 'macro_only'):
+        raise ValueError('invalid acceptance_gate policy')
+    for key in options.keys() - {'policy'}:
+        value = options[key]
+        if type(value) not in (int, float) or not math.isfinite(value) or value < 0:
+            raise ValueError(f'acceptance_gate.{key} must be finite and nonnegative')
+    options.setdefault('policy', 'dual_domain_guard')
+    options['require_official_domains'] = not config.get('small_iteration')
+    return options
+
+
+def checkpoint_selection_split(config):
+    split = config.get('checkpoint_selection_split', 'dev')
+    if split not in ('dev', 'audit'):
+        raise ValueError('checkpoint_selection_split must be dev or audit')
+    if split != 'dev' and not config.get('small_iteration'):
+        raise ValueError('Formal checkpoint selection must use filtered Dev')
+    return split
+
+
 def validate_config(config, check_inputs=True):
+    checkpoint_selection_split(config)
+    gate_settings(config)
     train_settings(config)
     active_parameters(config)
     for expert in EXPERTS:
@@ -221,8 +285,12 @@ def validate_config(config, check_inputs=True):
         raise ValueError('pre-registered routes are lambda=1 and lambda=0.7')
     selection_method = config.get('selection_method',
                                   'quality_top' if float(config['selection_lambda']) == 1.0 else 'q_mmr')
-    if selection_method not in ('quality_top', 'q_mmr', 'hybrid_mmr'):
-        raise ValueError('selection_method must be quality_top, q_mmr, or hybrid_mmr')
+    if selection_method not in ('quality_top', 'q_mmr', 'hybrid_mmr', 'student_error_mmr'):
+        raise ValueError('selection_method must be quality_top, q_mmr, hybrid_mmr, or student_error_mmr')
+    if selection_method == 'student_error_mmr':
+        options = config.get(selection_method, {})
+        if not isinstance(options, dict) or options.keys() - set(STUDENT_OPTIONS):
+            raise ValueError(f'unsupported student_error_mmr options; expected keys in {STUDENT_OPTIONS}')
     selection_alpha = float(config.get('selection_alpha', 1.0))
     if not 0.0 <= selection_alpha <= 1.0 or not math.isfinite(selection_alpha):
         raise ValueError('selection_alpha must be in [0,1]')
@@ -234,8 +302,6 @@ def validate_config(config, check_inputs=True):
         raise ValueError('max_rounds must be positive')
     if not isinstance(config.get('stop_on_no_updates', True), bool):
         raise ValueError('stop_on_no_updates must be a boolean')
-    if config.get('checkpoint_selection_split', 'audit') not in ('dev', 'audit'):
-        raise ValueError('checkpoint_selection_split must be dev or audit')
     if config.get('selection_metric', 'macro_wer_9_datasets') != 'macro_wer_9_datasets':
         raise ValueError('selection metric is fixed to nine-dataset macro WER')
     trainable = set(config.get('trainable_experts', EXPERTS))
@@ -272,8 +338,8 @@ def validate_config(config, check_inputs=True):
         audit_ids = {row['sample_id'] for row in audit_rows}
         if config.get('small_iteration'):
             expected_rows = int(config.get('small_iteration_rows', 2000))
-            if expected_rows != 2000 or len(dev_rows) != expected_rows or len(audit_rows) != expected_rows:
-                raise ValueError('small iteration requires exactly 2,000 Dev/Audit rows')
+            if expected_rows not in (2000, 5000) or len(dev_rows) != expected_rows or len(audit_rows) != expected_rows:
+                raise ValueError('small iteration requires exactly 2,000 or 5,000 Dev/Audit rows')
             if dev_ids != audit_ids:
                 raise ValueError('small iteration requires the same frozen Dev and Audit view')
             receipt_path = config.get('small_iteration_receipt')
@@ -673,15 +739,15 @@ def cached_decode_dynamic(config, expert, manifest, checkpoint, cache, model_has
 
 def cached_decode_dynamic_fleet(config, manifest, checkpoints, cache, model_hashes,
                                 allocations, devices):
-    """Share all GPU lanes across all experts and reclaim them immediately."""
+    """Share all GPU lanes across the experts with requested allocations."""
     plans = {
         expert: _dynamic_plan(config, expert, manifest, checkpoints.get(expert), cache,
-                              model_hashes[expert], allocations[expert])
-        for expert in EXPERTS
+                              model_hashes[expert], slots)
+        for expert, slots in allocations.items()
     }
     pending = queue.Queue()
-    for expert in EXPERTS:
-        for job in plans[expert]['jobs']:
+    for expert, plan in plans.items():
+        for job in plan['jobs']:
             pending.put((expert, job))
 
     def lane(device):
@@ -695,13 +761,18 @@ def cached_decode_dynamic_fleet(config, manifest, checkpoints, cache, model_hash
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=len(devices)) as pool:
         list(pool.map(lane, range(len(devices))))
-    return {expert: (_finish_dynamic_plan(config, manifest, plans[expert])
-                     if not plans[expert]['complete'] else plans[expert]['output'])
-            for expert in EXPERTS}
+    return {expert: (_finish_dynamic_plan(config, manifest, plan)
+                     if not plan['complete'] else plan['output'])
+            for expert, plan in plans.items()}
 
 
-def cached_decode_experts(config, manifest, checkpoints, cache, model_hashes):
-    """Decode experts with fixed lanes or the opt-in global dynamic fleet."""
+def cached_decode_experts(config, manifest, checkpoints, cache, model_hashes, *, experts=EXPERTS):
+    """Decode only the requested experts, retaining the registered shard layout."""
+    experts = tuple(experts)
+    if len(set(experts)) != len(experts) or not set(experts).issubset(EXPERTS):
+        raise ValueError('decode experts must be a unique subset of EXPERTS')
+    if not experts:
+        return {}
     devices = config.get('devices', ['0'])
     if not devices or len(set(map(str, devices))) != len(devices):
         raise ValueError('decode devices must be a nonempty unique list')
@@ -710,20 +781,23 @@ def cached_decode_experts(config, manifest, checkpoints, cache, model_hashes):
         counts = config['decode_shards']
         if set(counts) != set(EXPERTS) or any(type(n) is not int or n < 1 for n in counts.values()) or sum(counts.values()) > len(devices):
             raise ValueError('decode_shards must allocate exclusive GPUs to all five experts')
-        allocations = {}; offset = 0
+        allocations = {}
+        offset = 0
         for expert in EXPERTS:
-            allocations[expert] = list(range(offset, offset + counts[expert])); offset += counts[expert]
+            if expert in experts:
+                allocations[expert] = list(range(offset, offset + counts[expert]))
+            offset += counts[expert]
         if dynamic:
             return cached_decode_dynamic_fleet(config, manifest, checkpoints, cache,
                                                model_hashes, allocations, list(range(len(devices))))
         def expert_job(expert):
             return cached_decode(config, expert, manifest, checkpoints.get(expert), cache,
                                  model_hashes[expert], gpu_slots=allocations[expert])
-        with concurrent.futures.ThreadPoolExecutor(max_workers=len(EXPERTS)) as pool:
-            return dict(zip(EXPERTS, pool.map(expert_job, EXPERTS)))
-    lanes = min(len(EXPERTS), len(devices))
+        with concurrent.futures.ThreadPoolExecutor(max_workers=len(experts)) as pool:
+            return dict(zip(experts, pool.map(expert_job, experts)))
+    lanes = min(len(experts), len(devices))
     pending = queue.Queue()
-    for expert in EXPERTS:
+    for expert in experts:
         pending.put(expert)
     def lane(device):
         result = {}
@@ -737,7 +811,7 @@ def cached_decode_experts(config, manifest, checkpoints, cache, model_hashes):
     with concurrent.futures.ThreadPoolExecutor(max_workers=lanes) as pool:
         results = list(pool.map(lane, range(lanes)))
     merged = {expert: path for result in results for expert, path in result.items()}
-    return {expert: merged[expert] for expert in EXPERTS}
+    return {expert: merged[expert] for expert in experts}
 
 
 def merged_candidates(config, predictions):
@@ -862,6 +936,64 @@ def validate_predecoded_train_predictions(config, predictions, model_hashes, inp
     return rows
 
 
+def overlay_train_predictions(predecoded, predictions):
+    """Stream current adapter outputs in lockstep with the validated base rows."""
+    streams = [read_rows(predecoded), *(read_rows(path) for path in predictions.values())]
+    for index, entries in enumerate(itertools.zip_longest(*streams), 1):
+        if any(row is None for row in entries):
+            raise ValueError(f'Train prediction row count mismatch at row {index}')
+        base = entries[0]
+        sid = base.get('sample_id')
+        for expert, row in zip(predictions, entries[1:]):
+            if not sid or row.get('sample_id') != sid:
+                raise ValueError(f'Train sample_id mismatch for {expert} at row {index}: expected {sid}')
+            if (row.get('expert', expert) != expert or row.get('status') not in ('ok', 'empty')
+                    or not isinstance(row.get('prediction'), str)):
+                raise ValueError(f'invalid Train prediction for {expert}/{sid}')
+            base['experts'][expert] = row['prediction']
+            base['expert_status'][expert] = row['status']
+        yield base
+
+
+def round_train_predictions(config, iteration, accepted, cache, model_hashes, inputs):
+    """Reuse base votes only for experts still at Base in this frozen round."""
+    predecoded = _predecoded_train_source(config)
+    adapters = {e: accepted[e]['adapter'] for e in EXPERTS}
+    merged = iteration/'train_predictions.jsonl.gz'
+    if predecoded is not None:
+        validate_predecoded_train_predictions(config, predecoded, model_hashes, inputs,
+                                              receipt_path=config.get('predecoded_train_predictions_receipt'))
+        updated = {e: adapter for e, adapter in adapters.items() if adapter}
+        if not updated:
+            return predecoded
+        predictions = cached_decode_experts(config, config['train_candidates'], updated, cache,
+                                            model_hashes, experts=tuple(updated))
+        if predictions.keys() != updated.keys():
+            raise ValueError('Train decode did not cover exactly the updated experts')
+        receipt_path = merged.with_name(merged.name + '.receipt.json')
+        provenance = dict(base_predictions_sha256=digest(predecoded),
+                          updated_experts=sorted(updated),
+                          updated_predictions_sha256={e: digest(predictions[e]) for e in updated})
+        if merged.exists():
+            if not receipt_path.is_file():
+                raise ValueError(f'missing Train predictions receipt for {merged}')
+            receipt = json.loads(receipt_path.read_text())
+            provenance['merged_sha256'] = digest(merged)
+            if receipt != provenance:
+                raise ValueError(f'frozen Train predictions changed: {receipt_path}')
+            print(f'Reusing verified {merged}', flush=True)
+        else:
+            write_rows(merged, overlay_train_predictions(predecoded, predictions))
+            provenance['merged_sha256'] = digest(merged)
+            frozen_json(receipt_path, provenance)
+        return merged
+
+    predictions = cached_decode_experts(config, config['train_candidates'], adapters, cache, model_hashes)
+    if not merged.exists():
+        write_rows(merged, merged_candidates(config, predictions))
+    return merged
+
+
 def rover_predictions(test, maps, reliability):
     result = {}
     for row in test:
@@ -873,8 +1005,67 @@ def rover_predictions(test, maps, reliability):
     return result
 
 
-def choose_winners(accepted, candidates, trainable_experts, parameters, score_key='audit_score'):
-    """Require strict improvement in standalone macro WER on the configured split."""
+def score(rows, predictions, **kwargs):
+    """Keep the formal nine-domain check even though the scorer also supports subsets."""
+    report = score_with_observability(rows, predictions, **kwargs)
+    if 'per_dataset' in report and set(report['per_dataset']) != set(DATASETS):
+        raise ValueError('formal Audit must include all nine frozen datasets')
+    return report
+
+
+def write_observability(path, report, comparison, title, gate=None):
+    payload = dict(report, comparison=comparison)
+    if gate is not None:
+        payload['acceptance_gate'] = gate
+    write_json(path, payload)
+    markdown = path.with_suffix('.md')
+    temp = markdown.with_suffix('.md.tmp')
+    temp.write_text(format_observability_markdown(comparison, title), encoding='utf-8')
+    temp.replace(markdown)
+
+
+def final_audit(run_root, dev, audit, baseline, accepted, base_rover, final_maps, reliability, experts):
+    """Compare frozen checkpoints with Base. Never expose the Test-only partition to selection."""
+    dev_ids = {row['sample_id'] for row in dev}
+    if not dev_ids < {row['sample_id'] for row in audit}:
+        # Small iteration views have no separate Test-only partition.
+        dev_ids = None
+    rover = rover_predictions(audit, final_maps, reliability)
+    final_rover = score(audit, rover, dev_ids=dev_ids) if dev_ids else score(audit, rover)
+    previous_rover = dict(base_rover['report'])
+    output = run_root/'final_audit'
+    hard_key = 'test_only_hard_subset'
+    # The full pass above checks that Dev does not split any Earnings22 parent.
+    # Reuse full expert reports; only realign the small complement for diagnostics.
+    hard = [row for row in audit if row['sample_id'] not in dev_ids] if dev_ids else []
+    if hard:
+        hard_ids = {r['sample_id'] for r in hard}
+        base_maps = {e: {p['sample_id']: p for p in read_rows(baseline[e]['predictions'])
+                         if p['sample_id'] in hard_ids} for e in EXPERTS}
+        base_votes = rover_predictions(hard, base_maps, base_rover['reliability'])
+        previous_rover[hard_key] = score_with_observability(hard, base_votes)
+    comparisons = {'rover': compare_observability(final_rover, previous_rover)}
+    write_observability(output/'rover.json', final_rover, comparisons['rover'], 'Frozen Test — ROVER vs Base')
+    for expert in experts:
+        current = dict(accepted[expert]['audit_report'])
+        previous = dict(baseline[expert]['audit_report'])
+        if hard:
+            previous[hard_key] = score_with_observability(hard, base_maps[expert])
+            current[hard_key] = score_with_observability(hard, {s: final_maps[expert][s] for s in hard_ids})
+        comparisons[expert] = compare_observability(current, previous)
+        write_observability(output/f'{expert}.json', current, comparisons[expert], f'Frozen Test — {expert} vs Base')
+    return final_rover, comparisons
+
+
+def choose_winners(accepted, candidates, trainable_experts, parameters, score_key='audit_score',
+                   acceptance_gate=None):
+    """Gate every trial against the previous checkpoint, then rank eligible trials."""
+    report_key = score_key.removesuffix('_score') + '_report'
+    options = acceptance_gate or {}
+
+    def report(row):
+        return row.get(report_key, {'macro_wer_9_datasets': row[score_key]})
+
     updates = {}
     for expert in trainable_experts:
         trials = [r for r in candidates if r['expert'] == expert]
@@ -884,9 +1075,22 @@ def choose_winners(accepted, candidates, trainable_experts, parameters, score_ke
         current_score = accepted[expert][score_key]
         if not math.isfinite(current_score) or any(not math.isfinite(r[score_key]) for r in trials):
             raise ValueError(f'nonfinite {score_key} for {expert}')
-        winner = min(trials, key=lambda r: (r[score_key], r['parameter_id']))
-        if winner[score_key] < current_score:
-            updates[expert] = winner
+        baseline = report(accepted[expert])
+        eligible = []
+        for trial in trials:
+            candidate = report(trial)
+            settings = options
+            # Only the old scalar-only interface may implicitly select macro_only.
+            if acceptance_gate is None and all(
+                    not {'dev_report', 'audit_report', 'per_dataset', 'micro_wer'}.intersection(row)
+                    for row in (accepted[expert], trial)):
+                settings = dict(options, policy='macro_only')
+            decision = evaluate_acceptance_gate(candidate, baseline, **settings)
+            trial['acceptance_gate'] = decision
+            if decision['accepted']:
+                eligible.append(trial)
+        if eligible:
+            updates[expert] = min(eligible, key=lambda r: (r[score_key], r['parameter_id']))
     return updates
 
 
@@ -903,9 +1107,10 @@ def run(config):
 def _run_locked(config, run_root):
     parameters = active_parameters(config)
     run_contract = run_root/'run_contract.json'
-    split = config.get('checkpoint_selection_split', 'audit')
+    split = checkpoint_selection_split(config)
     score_key = f'{split}_score'
-    selection_rule = f'per-expert {score_key} (standalone {split.title()} macro WER)'
+    gate = gate_settings(config)
+    selection_rule = f'per-expert {score_key} (standalone {split.title()} macro WER; {gate.get("policy", "dual_domain_guard")})'
     audit_purpose = 'report_only' if split == 'dev' else 'audit_selection'
     if run_contract.exists():
         existing_contract = json.loads(run_contract.read_text())
@@ -927,6 +1132,10 @@ def _run_locked(config, run_root):
         inputs['train_metadata'] = digest(config['train_metadata'])
     if config.get('target_embeddings') and Path(config['target_embeddings']).is_file():
         inputs['target_embeddings'] = digest(config['target_embeddings'])
+    if config.get('selection_method') == 'student_error_mmr':
+        options = config.get('student_error_mmr', {})
+        if options.get('crossmodal_scores'):
+            inputs['crossmodal_scores'] = digest(options['crossmodal_scores'])
     model_hashes = {e: digest(config['experts'][e]['model']) for e in EXPERTS}
     predecoded = _predecoded_train_source(config)
     if predecoded is not None:
@@ -954,29 +1163,34 @@ def _run_locked(config, run_root):
                 dev_prediction_sha256=digest(current_dev_paths[e]), predictions=str(current_audit_paths[e]),
                 prediction_sha256=digest(current_audit_paths[e])) for e in EXPERTS}
     accepted = json.loads(baseline_path.read_text()) if baseline_path.is_file() else None
-    required_scores = {'audit_score', 'rover_audit_score', score_key}
-    if (isinstance(accepted, dict) and set(accepted) == set(EXPERTS) and all(
+    required_scores = {'dev_score', 'audit_score', 'rover_audit_score'}
+    base_rover_path = run_root/'baseline'/'rover_audit_report.json'
+    if (base_rover_path.is_file() and isinstance(accepted, dict) and set(accepted) == set(EXPERTS) and all(
             isinstance(accepted[e], dict) and base_inputs[e].items() <= accepted[e].items()
             and all(type(accepted[e].get(k)) in (int, float) and math.isfinite(accepted[e][k])
                     for k in required_scores)
-            and (run_root/'baseline'/e/'audit_report.json').is_file() for e in EXPERTS)):
+            and all(isinstance(accepted[e].get(key), dict) and (run_root/'baseline'/e/f'{key}.json').is_file()
+                    for key in ('audit_report', 'dev_report')) for e in EXPERTS)):
+        base_rover = json.loads(base_rover_path.read_text())
         print(f'Reusing verified {baseline_path}', flush=True)
     else:
         current_dev_maps = {e: load_predictions(current_dev_paths[e]) for e in EXPERTS}
         current_audit_maps = {e: load_predictions(current_audit_paths[e]) for e in EXPERTS}
         baseline_reliability = calibrate(dev, current_dev_maps, EXPERTS)
         baseline_rover = score(audit, rover_predictions(audit, current_audit_maps, baseline_reliability))
+        base_rover = dict(report=baseline_rover, reliability=baseline_reliability)
+        write_json(base_rover_path, base_rover)
         accepted = {}
         for expert in EXPERTS:
             report = score(audit, current_audit_maps[expert])
+            dev_report = score(dev, current_dev_maps[expert])
             write_json(run_root/'baseline'/expert/'audit_report.json', report)
-            accepted[expert] = dict(base_inputs[expert], audit_score=report[metric],
+            write_json(run_root/'baseline'/expert/'dev_report.json', dev_report)
+            accepted[expert] = dict(base_inputs[expert], audit_score=report[metric], audit_report=report,
+                                    dev_score=dev_report[metric], dev_report=dev_report,
                                     rover_audit_score=baseline_rover[metric])
-            if split == 'dev':
-                dev_report = score(dev, current_dev_maps[expert])
-                write_json(run_root/'baseline'/expert/'dev_report.json', dev_report)
-                accepted[expert]['dev_score'] = dev_report[metric]
         write_json(baseline_path, accepted)
+    baseline = accepted  # Accepted states are replaced, never updated in place.
     ledger = run_root/'audit_submission_history.jsonl'
     recorded = set()
     if ledger.exists():
@@ -1032,39 +1246,18 @@ def _run_locked(config, run_root):
             reliability.update(policy_inputs)
             frozen_json(policy_path, reliability)
         current_audit_maps = {e: load_predictions(current_audit_paths[e]) for e in EXPERTS}
-        current_rover_score = score(audit, rover_predictions(audit, current_audit_maps, reliability))[metric]
-        if predecoded is not None:
-            receipt_path = config.get('predecoded_train_predictions_receipt')
-            validate_predecoded_train_predictions(config, predecoded, model_hashes, inputs,
-                                                  receipt_path=receipt_path)
-            merged = predecoded
-            merged_sha = digest(merged)
-        else:
-            train_predictions = cached_decode_experts(config, config['train_candidates'],
-                                                      {e: accepted[e]['adapter'] for e in EXPERTS}, cache, model_hashes)
-            merged = iteration/'train_predictions.jsonl.gz'
-            if not merged.exists():
-                write_rows(merged, merged_candidates(config, train_predictions))
-            merged_sha = digest(merged)
+        current_rover_report = score(audit, rover_predictions(audit, current_audit_maps, reliability))
+        merged = round_train_predictions(config, iteration, accepted, cache, model_hashes, inputs)
+        merged_sha = digest(merged)
         selection = iteration/'selection'
         labels = iteration/'train_rsi.jsonl'
         if not (selection/'selection_contract.json').exists():
-            method = config.get('selection_method', 'quality_top' if float(config['selection_lambda']) == 1.0 else 'q_mmr')
             select_env = os.environ.copy()
             cpu_runtime = REPO_ROOT / 'runtime' / 'rsi_cpu_py311'
-            if cpu_runtime.is_dir():
+            if cpu_runtime.is_dir() and sys.version_info[:2] == (3, 11):
                 select_env['PYTHONPATH'] = os.pathsep.join(filter(None, (
                     str(cpu_runtime), select_env.get('PYTHONPATH'))))
-            subprocess.run([sys.executable, str(PIPELINE/'select_rsi_train.py'), '--candidates', str(merged),
-                '--reliability', str(iteration/'rover_policy.json'), '--output-dir', str(selection),
-                '--method', method, '--lambda', str(config['selection_lambda']), '--per-cluster', '300',
-                '--alpha', str(config.get('selection_alpha', 1.0)),
-                '--seed', str(config.get('seed', 20261118)), '--assignments', config['train_assignments'],
-                '--workers', str(config.get('selection_workers', 1)),
-                '--batch-size', str(config.get('selection_batch_size', 256)),
-                '--compress-audit',
-                *(['--work-dir', config['selection_work_dir']] if config.get('selection_work_dir') else []),
-                *(['--target-embeddings', config['target_embeddings']] if method == 'hybrid_mmr' and float(config.get('selection_alpha', 1.0)) < 1 else [])], env=select_env, check=True)
+            subprocess.run(build_selection_command(config, merged, policy_path, selection), env=select_env, check=True)
         if not labels.exists():
             subprocess.run([sys.executable, str(PIPELINE/'finalize_rsi_train_labels.py'), '--selection', str(selection/'train.jsonl'),
                 '--reliability', str(iteration/'rover_policy.json'), '--output', str(labels)], check=True)
@@ -1124,13 +1317,15 @@ def _run_locked(config, run_root):
                                    checkpoint_schedule=settings.get('checkpoint_schedule', 'interval_and_epoch'),
                                    plateau_patience=settings['plateau_patience'], plateau_factor=settings['plateau_factor'],
                                    min_lr_scale=settings['min_lr_scale'], train=train_segment,
-                                   evaluate=evaluate_dev, digest=digest)
+                                   evaluate=evaluate_dev, digest=digest,
+                                   baseline_report=accepted[expert]['dev_report'], acceptance_gate=gate)
             checkpoint = best['adapter']
             dev_pred = best['dev_predictions']
             return dict(expert=expert, parameter_id=parameter_id, lr_level=policy['lr_level'], adapter=str(checkpoint),
                         adapter_sha256=digest(checkpoint), dev_score=best['best_dev_score'], dev_predictions=str(dev_pred),
                         dev_prediction_sha256=digest(dev_pred), seed=seed, learning_rate=lr, epochs=epochs,
                         steps=best['steps'], best_step=best['best_step'],
+                        dev_report=best.get('dev_report', {metric: best['best_dev_score']}),
                         best_dev_checkpoint=best['checkpoint'], best_dev_score=best['best_dev_score'],
                         best_dev_record=str(output/'training_summary.json'),
                         best_dev_record_sha256=digest(output/'training_summary.json'),
@@ -1146,9 +1341,10 @@ def _run_locked(config, run_root):
             report = score(audit, prediction)
             fixed = dict(current_audit_maps, **{expert: prediction})
             rover_report = score(audit, rover_predictions(audit, fixed, reliability))
-            write_json(output/'audit_report.json', report)
-            write_json(output/'rover_audit_report.json', rover_report)
-            candidate.update(audit_score=report[metric], rover_audit_score=rover_report[metric],
+            write_observability(output/'rover_audit_report.json', rover_report,
+                                compare_observability(rover_report, current_rover_report),
+                                f"{candidate['checkpoint']} — ROVER audit vs previous")
+            candidate.update(audit_report=report, audit_score=report[metric], rover_audit_score=rover_report[metric],
                              predictions=str(audit_pred), prediction_sha256=digest(audit_pred))
 
         jobs = [(expert, index) for expert in trainable_experts for index in range(len(parameters))]
@@ -1175,16 +1371,36 @@ def _run_locked(config, run_root):
         with concurrent.futures.ThreadPoolExecutor(max_workers=lane_count) as pool:
             trial_results = [result for lane in pool.map(trial_lane, range(lane_count)) for result in lane]
         candidates = sorted(trial_results, key=lambda value: (EXPERTS.index(value['expert']), value['parameter_id']))
-        updates = choose_winners(accepted, candidates, trainable_experts, parameters, score_key)
+        updates = choose_winners(accepted, candidates, trainable_experts, parameters, score_key, gate)
+        # Freeze the selection before any report-only Test decoding.
+        selection_path = iteration/f'{split}_selection.json'
+        frozen_json(selection_path, dict(selection=selection_rule,
+                    **{f'{split}_manifest_sha256': inputs[f'{split}_manifest']},
+                    gates={c['checkpoint']: c['acceptance_gate'] for c in candidates},
+                    accepted_updates={e: dict(checkpoint=w['checkpoint'], adapter_sha256=w['adapter_sha256'],
+                                              **{score_key: w[score_key]}) for e, w in updates.items()}))
+        artifacts[str(selection_path)] = digest(selection_path)
         if split == 'dev':
-            # Freeze the Dev decision before decoding Test. Rejected candidates are never tested.
-            frozen_json(iteration/'dev_selection.json', dict(selection=selection_rule,
-                        dev_manifest_sha256=inputs['dev_manifest'],
-                        accepted_updates={e: dict(checkpoint=w['checkpoint'], adapter_sha256=w['adapter_sha256'],
-                                                  dev_score=w['dev_score']) for e, w in updates.items()}))
-            for expert, winner in updates.items():
-                evaluate_audit(winner, trainable_experts.index(expert) % lane_count)
+            # Legacy uncontracted runs reported every trial. Never use those
+            # audit scores for ranking, even when reporting the entire sweep.
+            report_all = 'input_contract' not in config and 'checkpoint_selection_split' not in config
+            for winner in candidates if report_all else updates.values():
+                evaluate_audit(winner, trainable_experts.index(winner['expert']) % lane_count)
         for result in candidates:
+            expert = result['expert']
+            output = iteration/'experts'/expert/'candidates'/result['parameter_id']
+            for view in ('dev', 'audit'):
+                key = f'{view}_report'
+                if key not in result:
+                    continue
+                decision = result['acceptance_gate'] if view == split else None
+                comparison = (decision['comparison'] if decision else
+                              compare_observability(result[key], accepted[expert][key]))
+                path = output/f'{key}.json'
+                write_observability(path, result[key], comparison,
+                                    f"{result['checkpoint']} — {view} vs previous", decision)
+                for artifact in (path, path.with_suffix('.md')):
+                    artifacts[str(artifact)] = digest(artifact)
             if 'predictions' in result:
                 record(dict(result, evaluation_id=result['checkpoint'], purpose=audit_purpose,
                             audit_manifest_sha256=inputs['audit_manifest']))
@@ -1198,11 +1414,10 @@ def _run_locked(config, run_root):
         for expert, winner in updates.items():
             next_accepted[expert] = {k: winner[k] for k in ('adapter', 'audit_score', 'rover_audit_score',
                                                               'dev_predictions', 'dev_prediction_sha256',
+                                                              'dev_score', 'dev_report', 'audit_report',
                                                               'predictions', 'prediction_sha256', 'checkpoint')}
-            if split == 'dev':
-                next_accepted[expert]['dev_score'] = winner['dev_score']
         receipt = dict(iteration=iteration_index, input_checkpoints=accepted, updates=updates,
-                       input_rover_audit_score=current_rover_score, selection=selection_rule,
+                       input_rover_audit_score=current_rover_report[metric], selection=selection_rule,
                        accepted_checkpoints=next_accepted, candidates=candidates, artifacts=artifacts,
                        train_manifest_sha256=train_manifest_hash, train_label_sha256=label_hash,
                        input_pool_sha256=inputs['train_candidates'],
@@ -1215,14 +1430,15 @@ def _run_locked(config, run_root):
     final_dev_maps = {e: load_predictions(accepted[e]['dev_predictions']) for e in EXPERTS}
     final_audit_maps = {e: load_predictions(accepted[e]['predictions']) for e in EXPERTS}
     final_reliability = calibrate(dev, final_dev_maps, EXPERTS)
-    final_rover_report = score(audit, rover_predictions(audit, final_audit_maps, final_reliability))
+    final_rover_report, comparisons = final_audit(run_root, dev, audit, baseline, accepted, base_rover,
+                                                  final_audit_maps, final_reliability, trainable_experts)
     status = dict(status='converged' if stop_on_no_updates and not final['updates'] else 'max_rounds',
                   completed_rounds=final['iteration'], max_rounds=config.get('max_rounds',5),
                   accepted_checkpoints=accepted, selection=selection_rule, selection_metric=metric, selection_lambda=config['selection_lambda'],
                   trainable_experts=list(trainable_experts), frozen_base_experts=list(frozen_base_experts),
                   selection_method=config.get('selection_method', 'quality_top' if float(config['selection_lambda']) == 1.0 else 'q_mmr'),
                   selection_alpha=float(config.get('selection_alpha', 1.0)),
-                  final_rover_report=final_rover_report,
+                  final_rover_report=final_rover_report, final_audit_comparisons=comparisons,
                   protocol=('filtered Dev checkpoint selection and acceptance; full Test reporting only' if split == 'dev' else
                             'small Dev/Audit calibration and evaluation; target-domain overfitting allowed'
                             if config.get('small_iteration') else

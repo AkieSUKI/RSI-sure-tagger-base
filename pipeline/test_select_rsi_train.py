@@ -48,6 +48,36 @@ class SelectionTests(unittest.TestCase):
     def read(self, name, output="out"):
         return list(selector.iter_jsonl(self.root / output / name))
 
+    def test_surface_formatting_changes_only_label_not_quality_or_selection(self):
+        rows = [self.row("a"), self.row("b"), self.row("c", embedding=[-1, 0])]
+        rows[1]["experts"][selector.EXPERTS[0]] = "hello there"
+        self.write(rows)
+        self.run_select("plain", lambda_=0.7)
+        for row in rows:
+            row["experts"][selector.EXPERTS[-1]] = "Hello, world!"
+        self.write(rows)
+        self.run_select("formatted", lambda_=0.7)
+        for name in ("train_selection.jsonl", "train.jsonl"):
+            before = self.read(name, "plain")
+            after = self.read(name, "formatted")
+            self.assertEqual(after, [dict(row, label="Hello, world!") for row in before])
+            for row in after:
+                self.assertEqual(row["rover_proxy"], "hello world")
+                self.assertEqual(selector.normalized_tokens(row["label"]),
+                                 selector.normalized_tokens(row["rover_proxy"]))
+        self.assertEqual([(r["sample_id"], r["selection_rank"]) for r in self.read("train.jsonl", "formatted")],
+                         [("a", 1), ("c", 2)])
+
+    def test_failed_expert_cannot_donate_surface(self):
+        expert = selector.EXPERTS[-1]
+        row = self.row("failed", expert_status={expert: "failed"})
+        row["experts"][expert] = "Hello, world!"
+        self.write([row])
+        self.run_select(lambda_=1)
+        selected, = self.read("train.jsonl")
+        self.assertEqual(selected["label"], "hello world")
+        self.assertNotIn(expert, selected["weights"])
+
     def test_lambda_one_preserves_raw_top_scores_above_clipping_percentile(self):
         # A clipped percentile utility would tie the two best candidates and
         # select a lexical/duration winner. Raw quality must choose the true top.

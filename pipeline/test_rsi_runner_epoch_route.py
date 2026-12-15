@@ -12,6 +12,156 @@ import rsi_metrics
 import run_openasr_rsi_v1 as runner
 
 
+class PredecodedTrainTest(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.base = self.root/'base.jsonl.gz'
+        self.models = {e: 'hash-' + e for e in runner.EXPERTS}
+        self.accepted = {e: dict(adapter=None) for e in runner.EXPERTS}
+        self.config = dict(train_candidates=str(self.root/'candidates.jsonl'),
+                           train_assignments=str(self.root/'assignments.jsonl'),
+                           predecoded_train_predictions=str(self.base),
+                           predecoded_train_source_contract=str(self.root/'contract.json'),
+                           predecoded_train_predictions_receipt=str(self.root/'receipt.json'),
+                           embeddings='catalog.json', _code_sha256={},
+                           experts={e: dict(decode=['fake']) for e in runner.EXPERTS})
+        candidates = [dict(sample_id=sid, audio=sid + '.wav') for sid in ('a', 'b')]
+        assignments = [dict(sample_id=r['sample_id'], cluster=0, distances=[.1]) for r in candidates]
+        runner.write_rows(self.config['train_candidates'], candidates)
+        runner.write_rows(self.config['train_assignments'], assignments)
+        self.inputs = {k: runner.digest(self.config[k]) for k in ('train_candidates', 'train_assignments')}
+        runner.write_json(self.config['predecoded_train_source_contract'],
+                          dict(config=self.config, models=self.models, scope='base-checkpoint Train only'))
+        self.rows = [dict(row, **assignments[i], embedding_ref=dict(catalog='catalog.json', index=i),
+                          experts={e: 'base-' + e for e in runner.EXPERTS},
+                          expert_status=dict.fromkeys(runner.EXPERTS, 'ok'))
+                     for i, row in enumerate(candidates)]
+        runner.write_rows(self.base, self.rows)
+
+    def predictions(self, iteration):
+        return runner.round_train_predictions(self.config, self.root/iteration, self.accepted,
+                                              self.root/'cache', self.models, self.inputs)
+
+    def test_all_base_reuses_source_without_decode_or_copy(self):
+        self.accepted[runner.EXPERTS[0]]['adapter'] = ''
+        with patch.object(runner, 'cached_decode_experts') as decode:
+            for iteration in ('iteration_01', 'iteration_02'):
+                self.assertEqual(self.predictions(iteration), self.base)
+                self.assertFalse((self.root/iteration/'train_predictions.jsonl.gz').exists())
+            decode.assert_not_called()
+        self.assertEqual(json.loads((self.root/'receipt.json').read_text())['rows'], 2)
+
+    def test_updated_adapters_only_in_all_schedulers(self):
+        self.assertEqual(self.predictions('iteration_01'), self.base)
+        updated = (runner.EXPERTS[1], runner.EXPERTS[-1])
+        for expert in updated:
+            adapter = self.root/(expert + '.pt')
+            adapter.write_text(expert)
+            self.accepted[expert]['adapter'] = str(adapter)
+
+        def backend(config, expert, action, values, log, device):
+            self.assertIn(expert, updated)
+            self.assertEqual(values['adapter'], self.accepted[expert]['adapter'])
+            self.assertEqual(values['manifest'], self.config['train_candidates'])
+            runner.write_rows(values['output'], (
+                dict(sample_id=row['sample_id'], expert=expert, prediction='' if i else 'new-' + expert,
+                     status='empty' if i else 'ok') for i, row in enumerate(self.rows)
+                if i % values['shard_count'] == values['shard_rank']))
+
+        self.config.update(devices=list(range(5)), decode_subshards_per_gpu=2)
+        for mode in ('lanes', 'fixed', 'dynamic'):
+            with self.subTest(mode=mode), patch.dict('os.environ', RSI_DYNAMIC_DECODE='0'), \
+                    patch.object(runner, 'backend_run', side_effect=backend) as decode:
+                if mode != 'lanes':
+                    self.config['decode_shards'] = dict.fromkeys(runner.EXPERTS, 1)
+                self.config['dynamic_decode'] = mode == 'dynamic'
+                # Isolate caches so every scheduler actually executes its jobs.
+                self.config['_code_sha256'] = {'scheduler_test': mode}
+                merged = self.predictions(mode + '/iteration_02')
+                self.assertEqual(merged, self.root/mode/'iteration_02/train_predictions.jsonl.gz')
+                self.assertCountEqual([call.args[1] for call in decode.call_args_list],
+                                      updated * (2 if mode == 'dynamic' else 1))
+                expected = list(runner.read_rows(self.base))
+                for expert in updated:
+                    expected[0]['experts'][expert] = 'new-' + expert
+                    expected[1]['experts'][expert] = ''
+                    expected[1]['expert_status'][expert] = 'empty'
+                self.assertEqual(list(runner.read_rows(merged)), expected)
+                self.assertEqual(list(runner.read_rows(self.base)), self.rows)
+                # A retained adapter in the next round reuses its verified cache, not R0.
+                decode.reset_mock()
+                again = self.predictions(mode + '/iteration_03')
+                self.assertEqual(list(runner.read_rows(again)), expected)
+                decode.assert_not_called()
+
+    def test_same_round_resume_requires_verified_overlay(self):
+        expert = runner.EXPERTS[0]
+        self.accepted[expert]['adapter'] = 'updated.pt'
+        updated = self.root/'updated.jsonl'
+        runner.write_rows(updated, (dict(sample_id=row['sample_id'], prediction='new', status='ok')
+                                    for row in self.rows))
+        with patch.object(runner, 'cached_decode_experts', return_value={expert: updated}):
+            merged = self.predictions('iteration_02')
+            receipt = merged.with_name(merged.name + '.receipt.json')
+            self.assertEqual(json.loads(receipt.read_text()), dict(
+                base_predictions_sha256=runner.digest(self.base), updated_experts=[expert],
+                updated_predictions_sha256={expert: runner.digest(updated)},
+                merged_sha256=runner.digest(merged)))
+            with patch.object(runner, 'write_rows') as write_rows, patch.object(runner, 'write_json') as write_json:
+                self.assertEqual(self.predictions('iteration_02'), merged)
+                write_rows.assert_not_called()
+                write_json.assert_not_called()
+
+            original = updated.read_bytes()
+            updated.write_bytes(original + b'\n')
+            with self.assertRaisesRegex(ValueError, 'frozen Train predictions changed'):
+                self.predictions('iteration_02')
+            updated.write_bytes(original)
+            runner.write_rows(merged, self.rows)
+            with self.assertRaisesRegex(ValueError, 'frozen Train predictions changed'):
+                self.predictions('iteration_02')
+            receipt.unlink()
+            with self.assertRaisesRegex(ValueError, 'missing Train predictions receipt'):
+                self.predictions('iteration_02')
+
+    def test_overlay_yields_first_row_before_reading_second(self):
+        expert = runner.EXPERTS[0]
+        updated = self.root/'updated.jsonl'
+        runner.write_rows(updated, [dict(sample_id='a', prediction='new', status='ok'),
+                                    dict(sample_id='wrong', prediction='new', status='ok')])
+        rows = runner.overlay_train_predictions(self.base, {expert: updated})
+        first = next(rows)
+        self.assertEqual(first['sample_id'], 'a')
+        self.assertEqual(first['experts'][expert], 'new')
+        with self.assertRaisesRegex(ValueError, 'sample_id mismatch .*row 2'):
+            next(rows)
+
+    def test_invalid_base_rejected_before_adapter_decode(self):
+        self.accepted[runner.EXPERTS[0]]['adapter'] = 'accepted.pt'
+        runner.write_rows(self.base, reversed(self.rows))
+        with patch.object(runner, 'cached_decode_experts') as decode:
+            with self.assertRaisesRegex(ValueError, 'predecoded Train IDs'):
+                self.predictions('iteration_02')
+            decode.assert_not_called()
+
+    def test_overlay_rejects_misaligned_or_invalid_predictions_before_publication(self):
+        expert = runner.EXPERTS[0]
+        self.accepted[expert]['adapter'] = 'accepted.pt'
+        path = self.root/'updated.jsonl'
+        a, b = [dict(sample_id=sid, prediction='new', status='ok') for sid in ('a', 'b')]
+        for rows, error in (([a], 'row count'), ([a, b, b], 'row count'), ([b, a], 'sample_id'),
+                            ([a, a], 'sample_id'), ([a, dict(b, status='failed')], 'invalid Train'),
+                            ([a, dict(b, prediction=None)], 'invalid Train'),
+                            ([a, dict(b, expert='wrong')], 'invalid Train')):
+            with self.subTest(rows=rows), patch.object(runner, 'cached_decode_experts', return_value={expert: path}):
+                runner.write_rows(path, rows)
+                with self.assertRaisesRegex(ValueError, error):
+                    self.predictions('iteration_02')
+                self.assertFalse((self.root/'iteration_02/train_predictions.jsonl.gz').exists())
+
+
 class EpochRouteTest(unittest.TestCase):
     def test_selected_lr_modes_can_send_epoch_one_checkpoint_to_audit(self):
         low = {'train_02': 1e-6}

@@ -22,7 +22,7 @@ sys.path.insert(0, str(ROOT / "pipeline"))
 sys.path.insert(0, str(ROOT / "docs/support"))
 from ordinary_rsi_gt_replay import DROP, MAX_SHARE, project, vote
 from kaldialign import edit_distance
-from rsi_fusion import EXPERTS, expert_vote_weights, fuse
+from rsi_fusion import EXPERTS, expert_vote_weights, fuse, normalized_tokens, render_training_text
 from official_gt import attach_official
 from normalizer.normalizer import EnglishTextNormalizer
 
@@ -121,11 +121,17 @@ def decision(pick, raw, text_hash, hypotheses, policy, tau, norm):
     record.update(gt_weight=a, fused=fused, conflicts=conflicts, flips=flips, decision="eligible" if fused else "empty_fusion")
     if not fused:
         return record, None
+    # Keep the audit in voted words; only the training surface borrows formatting.
+    surface_weights = {e: (1 - a) * w for e, w in weights.items()}
+    surface_weights["__gt__"] = a
+    rendered = render_training_text(fused, {**hypotheses, "__gt__": raw}, surface_weights)
+    if normalized_tokens(rendered) != normalized_tokens(fused):
+        raise ValueError(f"rendering changed the fused words for {sid}")
     target = {k: pick[k] for k in AUDIO if k in pick}
-    target.update(label=fused, text="language English<asr_text>" + fused,
+    target.update(label=rendered, text="language English<asr_text>" + rendered,
                   train_target_type="weighted_rover_pseudo_label", label_method=METHOD, human_gt_used_for_target=True,
                   selection_rank=pick["selection_rank"], gt_guided_distance=d, gt_vote_weight=a,
-                  official_gt_sha256=text_hash, label_sha256=hashlib.sha256(fused.encode()).hexdigest())
+                  official_gt_sha256=text_hash, label_sha256=hashlib.sha256(rendered.encode()).hexdigest())
     return record, target
 
 
@@ -181,7 +187,7 @@ def build_labels(preselected_manifest, predictions, reliability, output_dir, *, 
                         rec["decision"] = "kept"
                         train.write(json_line(target))
                         families[pick["family"]] += 1
-                        n_changed += target["label"] != rec["five_way_rover"]
+                        n_changed += rec["fused"] != rec["five_way_rover"]
                         train_sec += pick["duration_sec"]
                     else:
                         rec["decision"] = "after_cluster_quota"

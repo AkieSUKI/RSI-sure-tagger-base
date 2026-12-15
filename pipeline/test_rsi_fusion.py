@@ -14,6 +14,36 @@ class FusionTests(unittest.TestCase):
     def test_training_surface_keeps_identical_expert_format(self):
         self.assertEqual(r.render_training_text("hello world", {"a":"Hello, world!"}, {"a":1}),"Hello, world!")
 
+    def test_donor_prefers_format_at_equal_distance_then_weight_and_id(self):
+        label = "don't stop now"
+        texts = {"hojo_asr_v1": label, "__gt__": "DON'T STOP NOW!",
+                 "plain": "Don't stop now", r.TARGET: "Don’t stop, now!"}
+        weights = {"hojo_asr_v1": .5, "__gt__": .35, "plain": .1, r.TARGET: .05}
+        for order in (texts, dict(reversed(list(texts.items())))):
+            rendered = r.render_training_text(label, order, weights)
+            self.assertEqual(rendered, texts[r.TARGET])
+            self.assertEqual(r.normalized_tokens(rendered), r.normalized_tokens(label))
+        texts["a"] = "Don't stop now."
+        for weight, winner in ((.01, r.TARGET), (.05, "a"), (.2, "a")):
+            self.assertEqual(r.render_training_text(label, texts, dict(weights, a=weight)), texts[winner])
+
+    def test_punctuation_only_and_nonexact_donors(self):
+        weights = {"a": .9, "b": .1}
+        self.assertEqual(r.render_training_text("hello world", {"a": "hello world", "b": "hello, world!"},
+                                               weights), "hello, world!")
+        texts = {"a": "we met alice today", "b": "We met Alice yesterday."}
+        self.assertEqual(r.render_training_text(texts["a"], texts, weights), texts["a"])
+        self.assertEqual(r.render_training_text("we met alice again", texts, weights), "We met Alice again.")
+
+    def test_unanimous_roundoff_never_exceeds_unit_interval(self):
+        # The backbone sums .9 first, whereas the expert-ID total sums it last.
+        weights = dict(zip(sorted(r.EXPERTS), (.1, .1, .1, .1, .9)))
+        result = r.fuse(dict.fromkeys(r.EXPERTS, "hello"), weights)
+        for item in [result, *result["slots"]]:
+            self.assertEqual(item["confidence"], 1.0)
+            self.assertEqual(item["margin"], 1.0)
+        self.assertEqual(result["disagreement"], 0.0)
+
     def test_new_consensus_keeps_words_and_proper_name_case(self):
         value=r.render_training_text("we met alice today", {"a":"We met Alice yesterday."}, {"a":1})
         self.assertEqual(value,"We met Alice today.")

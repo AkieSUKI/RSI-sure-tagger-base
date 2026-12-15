@@ -429,7 +429,7 @@ def restore_rng(torch, state):
         torch.cuda.set_rng_state_all(state['cuda'])
 
 
-def main():
+def parse_args(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
     # Decoding is owned by experiments/decode_v2/rsi_expert_worker_batched.py.
     # Keeping this worker limited to train/smoke prevents the former serial
@@ -437,6 +437,11 @@ def main():
     p.add_argument('--action',choices=('train','smoke'),required=True)
     p.add_argument('--train-target-type', choices=(ROVER_TARGET, OFFICIAL_TARGET), default=ROVER_TARGET)
     p.add_argument('--expert',required=True)
+    p.add_argument('--qwen3-train-mode', choices=('projector', 'lora', 'full_kl'), default='projector',
+                   help='Qwen3 HF train only: projector uses the legacy worker; other modes export merged models')
+    p.add_argument('--lora-profile', choices=('default', 'conservative'), default='default')
+    p.add_argument('--kl-weight', type=float, default=0.)
+    p.add_argument('--diff-token-weight', type=float, default=1.)
     p.add_argument('--model',required=True)
     p.add_argument('--manifest',type=Path,required=True)
     p.add_argument('--output',type=Path,required=True)
@@ -457,11 +462,45 @@ def main():
     p.add_argument('--seed',type=int,default=20261118)
     p.add_argument('--shard-rank',type=int,default=0)
     p.add_argument('--shard-count',type=int,default=1)
-    args=p.parse_args()
+    args=p.parse_args(argv)
     if args.action == 'smoke' and args.train_target_type != ROVER_TARGET:
         p.error('smoke uses a generated target; use train for official supervision')
     if not 0 <= args.shard_rank < args.shard_count:
         p.error('invalid decoder shard rank/count')
+    return args
+
+
+def qwen3_train_argv(args):
+    """Translate standalone Qwen training; smoke and projector keep their native path."""
+    if (args.action != 'train' or args.expert != 'qwen3_asr_1_7b_hf'
+            or args.qwen3_train_mode == 'projector'):
+        return None
+    if args.adapter or args.resume or args.stop_step is not None or args.contract_sha256:
+        raise ValueError('Qwen3 merged training starts from base and does not support segmented checkpoints')
+    if args.scheduler != 'cosine' or args.lr_scale != 1.:
+        raise ValueError('Qwen3 merged training supports only cosine scheduling with unscaled lr')
+    argv = ['--backend', 'hf', '--train-mode', args.qwen3_train_mode,
+            '--model', args.model, '--manifest', str(args.manifest), '--output', str(args.output),
+            '--lr', str(args.lr), '--seed', str(args.seed), '--batch-size', str(args.batch_size),
+            '--grad-acc', str(args.grad_accum), '--warmup-ratio', str(args.warmup_ratio),
+            '--weight-decay', str(args.weight_decay), '--lora-profile', args.lora_profile,
+            '--kl-weight', str(args.kl_weight), '--diff-token-weight', str(args.diff_token_weight)]
+    if args.epochs is not None:
+        argv.extend(['--epochs', str(args.epochs)])
+    if args.steps is not None:
+        argv.extend(['--max-steps', str(args.steps)])
+    return argv
+
+
+def main(argv=None):
+    args = parse_args(argv)
+    train_argv = qwen3_train_argv(args)
+    if train_argv is not None:
+        from functools import partial
+        import train_qwen3_lora_rsi as trainer
+        return trainer.train(trainer.parse_args(train_argv),
+                             label_reader=partial(training_label, target_type=args.train_target_type))
+
     segment_started = time.monotonic()
     import torch
     import numpy as np

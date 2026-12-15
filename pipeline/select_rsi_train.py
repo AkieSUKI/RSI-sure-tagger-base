@@ -26,7 +26,7 @@ import tempfile
 from pathlib import Path
 from typing import Any, Iterator, Mapping
 
-from rsi_fusion import EXPERTS, fuse, normalized_tokens, soft_cluster_weights
+from rsi_fusion import EXPERTS, fuse, normalized_tokens, render_training_text, soft_cluster_weights
 
 # An allowlist prevents arbitrary nested input/provenance blobs from carrying
 # human GT into a training manifest. The source manifest hash remains the
@@ -137,7 +137,8 @@ def quality_row(original: Mapping[str, Any], assignment: Mapping[str, Any],
         "expert_vote_weights": weights, "weights": weights,
         "dev_reliability_score": r_dev, "cluster_confidence": cluster_confidence,
         "valid_expert_count": len(valid), "valid_expert_fraction": valid_fraction,
-        "label": rover["label"], "rover_proxy": rover["label"],
+        "label": render_training_text(rover["label"], valid, weights) if valid and rover["label"] else rover["label"],
+        "rover_proxy": rover["label"],
         "label_confidence": rover["confidence"], "label_margin": rover["margin"],
         "label_disagreement": rover["disagreement"], "rover_quality_score": quality,
         "embedding_relevance": None, "eligible": reason is None,
@@ -633,30 +634,50 @@ def select(candidates: Path, reliability: Path, output_dir: Path, *, assignments
     return contract
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+def add_selection_arguments(parser, *, disagreement=False):
+    """Shared runner flags (including the legacy per-cluster budget)."""
+    if disagreement:
+        parser.add_argument('--gap-normalizer', choices=('openasr', 'basic'), default='openasr')
+        parser.add_argument('--min-edit-support', type=float, default=0.)
+        parser.add_argument('--preserve-itn-spans', action='store_true')
+        parser.add_argument('--filter-style-conflicts', action='store_true')
+        parser.add_argument('--filter-rover-repetitions', action='store_true')
     parser.add_argument("--candidates", type=Path, required=True)
-    parser.add_argument("--reliability", type=Path, required=True)
-    parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--assignments", type=Path)
-    parser.add_argument("--method", choices=("quality_top", "q_mmr", "hybrid_mmr"), default="q_mmr")
-    parser.add_argument("--lambda", dest="lambda_", type=float, default=0.7)
+    parser.add_argument("--lambda", "--lambda-mmr", dest="lambda_", type=float, default=0.7)
     parser.add_argument("--alpha", type=float, default=1.0, help="Hybrid-MMR quality weight; registered values are 1.0, 0.5, 0.0")
-    parser.add_argument("--target-embeddings", type=Path,
-                        help="JSONL/JSON frozen target audio embeddings grouped by cluster; required for Hybrid alpha<1")
     parser.add_argument("--tau", type=float, default=1.0)
     parser.add_argument("--per-cluster", type=int, default=300)
     parser.add_argument("--k", type=int, default=12)
     parser.add_argument("--seed", type=int, default=20261118)
     parser.add_argument("--work-dir", type=Path)
     parser.add_argument("--compress-audit", action="store_true")
-    parser.add_argument("--block-size", type=int, default=8192)
     parser.add_argument("--workers", type=int, default=1,
                         help="parallel CPU workers for candidate scoring")
     parser.add_argument("--batch-size", type=int, default=256,
                         help="candidate rows per worker task")
+
+
+def main() -> None:
+    # Dispatch before parsing route-specific required arguments. In particular,
+    # standalone disagreement runs can use a Dev cache instead of --reliability.
+    route = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
+    route.add_argument("--selection-mode", choices=("q_mmr", "student_error_mmr"), default="q_mmr")
+    mode, argv = route.parse_known_args()
+    if mode.selection_mode == "student_error_mmr":
+        from select_rsi_disagreement import main as disagreement_main
+        return disagreement_main(argv)
+    parser = argparse.ArgumentParser(description=__doc__, parents=[route])
+    add_selection_arguments(parser)
+    parser.add_argument("--reliability", type=Path, required=True)
+    parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--method", choices=("quality_top", "q_mmr", "hybrid_mmr"), default="q_mmr")
+    parser.add_argument("--target-embeddings", type=Path,
+                        help="JSONL/JSON frozen target audio embeddings grouped by cluster; required for Hybrid alpha<1")
+    parser.add_argument("--block-size", type=int, default=8192)
     parser.add_argument("--allow-missing-embeddings", action="store_true", help="deprecated; rejected for a diversity route")
     args = parser.parse_args()
+    del args.selection_mode
     print(json.dumps(select(**vars(args)), ensure_ascii=False, allow_nan=False))
 
 
