@@ -1,0 +1,8 @@
+{
+  "at": "2026-12-14T18:29:19.920242+08:00",
+  "command": "sha256sum -c SHA256SUMS --quiet",
+  "exit_code": 0,
+  "files": 2158,
+  "manifest_sha256": "1bff9063b51f7f75d0e4b2ad0186c56051a8ad51bd89b56015679e8457d23a22",
+  "errors": 0
+}

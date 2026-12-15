@@ -1,0 +1,27 @@
+{
+  "N": 2000,
+  "seed": 1214120535,
+  "joint_counts": {
+    "monsoon_en_in": 1591,
+    "voxpopuli_cleaned_aa": 602,
+    "librispeech_test_clean": 2537,
+    "librispeech_test_other": 2457,
+    "gigaspeech_cleaned": 9249,
+    "spgispeech": 31335,
+    "urgent2024": 299
+  },
+  "macro": {
+    "real": 4.783014339554694,
+    "mean": 4.806982556215624,
+    "p025": 4.792847092052082,
+    "p975": 4.8213252254709245,
+    "at_or_better": 0
+  },
+  "micro": {
+    "real": 3.893097566783801,
+    "mean": 3.9011785909854106,
+    "p025": 3.8964217977682924,
+    "p975": 3.9060318473416427,
+    "at_or_better": 0
+  }
+}

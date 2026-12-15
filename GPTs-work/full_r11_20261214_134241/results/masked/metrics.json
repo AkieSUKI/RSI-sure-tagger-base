@@ -1,0 +1,88 @@
+{
+  "items": 75443,
+  "edits": 64812,
+  "reference_words": 1654518,
+  "corpus_wer": 0.03917273792125562,
+  "micro_wer": 0.03917273792125562,
+  "macro_wer_9_datasets": 0.04833518874723162,
+  "per_dataset": {
+    "earnings22_cleaned_aa_chunked": {
+      "edits": 881,
+      "reference_words": 15396,
+      "units": 6,
+      "items": 341,
+      "wer": 0.057222655235126006
+    },
+    "monsoon_en_in": {
+      "edits": 1652,
+      "reference_words": 48869,
+      "units": 2102,
+      "items": 2102,
+      "wer": 0.03380466144181383
+    },
+    "voxpopuli_cleaned_aa": {
+      "edits": 523,
+      "reference_words": 17781,
+      "units": 628,
+      "items": 628,
+      "wer": 0.029413418817839265
+    },
+    "librispeech_test_clean": {
+      "edits": 656,
+      "reference_words": 53000,
+      "units": 2620,
+      "items": 2620,
+      "wer": 0.012377358490566037
+    },
+    "librispeech_test_other": {
+      "edits": 1520,
+      "reference_words": 52841,
+      "units": 2939,
+      "items": 2939,
+      "wer": 0.028765541908745102
+    },
+    "ami_cleaned": {
+      "edits": 6976,
+      "reference_words": 82348,
+      "units": 7715,
+      "items": 7715,
+      "wer": 0.0847136542478263
+    },
+    "gigaspeech_cleaned": {
+      "edits": 28457,
+      "reference_words": 397143,
+      "units": 18757,
+      "items": 18757,
+      "wer": 0.07165429077183785
+    },
+    "spgispeech": {
+      "edits": 22405,
+      "reference_words": 968595,
+      "units": 39341,
+      "items": 39341,
+      "wer": 0.02313144296635849
+    },
+    "urgent2024": {
+      "edits": 1742,
+      "reference_words": 18545,
+      "units": 1000,
+      "items": 1000,
+      "wer": 0.09393367484497168
+    }
+  },
+  "dataset_count": 9,
+  "normalization": "frozen hf_open_asr EnglishTextNormalizer; kaldialign merge_compounds=True",
+  "earnings22": "concatenate by parent_id/chunk_index; count official parent GT once",
+  "score_s": 16.82223153114319,
+  "finished": "2026-12-14T14:20:40.666689+08:00",
+  "method": {
+    "elapsed": 32.524330615997314,
+    "mode": "mask",
+    "routes": {
+      "context": 8056,
+      "consensus": 67387
+    },
+    "matched_5k": 5000
+  },
+  "sha": "dfe3abdf989da321c8d25066af7dd0afbced0b85fc3bf4d60d68c26f8d6358c1"
+}

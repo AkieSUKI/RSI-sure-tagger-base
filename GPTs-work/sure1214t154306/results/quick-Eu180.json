@@ -1,0 +1,76 @@
+{
+  "items": 13372,
+  "edits": 12063,
+  "reference_words": 311649,
+  "corpus_wer": 0.03870700692124794,
+  "micro_wer": 0.03870700692124794,
+  "macro_wer_9_datasets": 0.04469465918232868,
+  "per_dataset": {
+    "earnings22_cleaned_aa_chunked": {
+      "edits": 912,
+      "reference_words": 15396,
+      "units": 6,
+      "items": 341,
+      "wer": 0.059236165237724084
+    },
+    "monsoon_en_in": {
+      "edits": 310,
+      "reference_words": 8018,
+      "units": 355,
+      "items": 355,
+      "wer": 0.038663008231479175
+    },
+    "voxpopuli_cleaned_aa": {
+      "edits": 263,
+      "reference_words": 7865,
+      "units": 216,
+      "items": 216,
+      "wer": 0.03343928798474253
+    },
+    "librispeech_test_clean": {
+      "edits": 227,
+      "reference_words": 18730,
+      "units": 661,
+      "items": 661,
+      "wer": 0.012119594233849439
+    },
+    "librispeech_test_other": {
+      "edits": 436,
+      "reference_words": 16226,
+      "units": 662,
+      "items": 662,
+      "wer": 0.02687045482558856
+    },
+    "ami_cleaned": {
+      "edits": 1208,
+      "reference_words": 15940,
+      "units": 1355,
+      "items": 1355,
+      "wer": 0.07578419071518193
+    },
+    "gigaspeech_cleaned": {
+      "edits": 4795,
+      "reference_words": 69621,
+      "units": 3270,
+      "items": 3270,
+      "wer": 0.06887289754528088
+    },
+    "spgispeech": {
+      "edits": 3735,
+      "reference_words": 157065,
+      "units": 6357,
+      "items": 6357,
+      "wer": 0.02377996370929233
+    },
+    "urgent2024": {
+      "edits": 177,
+      "reference_words": 2788,
+      "units": 155,
+      "items": 155,
+      "wer": 0.06348637015781923
+    }
+  },
+  "dataset_count": 9,
+  "normalization": "frozen hf_open_asr EnglishTextNormalizer; kaldialign merge_compounds=True",
+  "earnings22": "concatenate by parent_id/chunk_index; count official parent GT once"
+}

@@ -1,0 +1,46 @@
+{
+  "start": "2026-12-14T12:14:55.950702+08:00",
+  "end": "2026-12-14T12:15:00.117671+08:00",
+  "contract": {
+    "manifest_sha256": "abc223cdad3a0a10f9853895b511e1d5c52c67f71272af43dcb91b0a07f27690",
+    "world_size": 16,
+    "model": "/hpc_stor01/project/ezkws/ai-aps/qwen3_asr/pretrained_models/Qwen3-ASR-1.7B",
+    "weights": {
+      "model-00001-of-00002.safetensors": [
+        4220320824,
+        1770974918000000000
+      ],
+      "model-00002-of-00002.safetensors": [
+        478200688,
+        1770968626000000000
+      ]
+    },
+    "config_sha256": "2e74a751548b8ad7d7526d29365ad8144c345d8b412b1152d25dc6698452712f",
+    "worker_sha256": "08ad00a4b43a88362fb42135b0c7596b567be24268831759bb4f88477678d8d3",
+    "language": "English",
+    "max_new_tokens": 256,
+    "dtype": "bfloat16",
+    "batch_size": 48,
+    "max_batch_seconds": 560.0
+  },
+  "shards": {
+    "predictions.rank0.jsonl": "3bc8cd4a28114f18191fdcf50720f25fec72c8c2f9a463aa9e31b3a690a37f40",
+    "predictions.rank1.jsonl": "125d7c478e4f1a30f951977363492ec83131cd379f9346cf86bc77b4a16fde53",
+    "predictions.rank2.jsonl": "c9ebfb730b56eac86b5a67c463e4bcaab697848ad565e7920e8873c63ed20329",
+    "predictions.rank3.jsonl": "5c56801743b83ff57360e7d8693ea70e9b519f1612e876d5a6a86a58ad98cbc3",
+    "predictions.rank4.jsonl": "241e9f1755b55a0e99ade28c660125b8aabf9b4ebba7d90b3db11520c76715a0",
+    "predictions.rank5.jsonl": "f8d7231e7c975dc4143b24adc0b7219f6aa4e1531deb8ee8bf6800d78e14f550",
+    "predictions.rank6.jsonl": "ef7ddfac045469e911dee536ef6f19c260d93177d9da2292e93a9593f2d2c2c4",
+    "predictions.rank7.jsonl": "528f9c3f9889a1d1a150164228b6ef50306c592a2518ccd6aee613614b3973cc",
+    "predictions.rank8.jsonl": "d40c81a58e74e53abaeebed677d4219d13a1ed194475ad792b9ab7d33c0696b4",
+    "predictions.rank9.jsonl": "6fce77b0ea224c0d55a22ec3b9ca6391b0141a805771f44b494609d4ac1cfee8",
+    "predictions.rank10.jsonl": "ef290b1573f8a51b409081e3421d7c945106385497c101edb855342e14dfe00a",
+    "predictions.rank11.jsonl": "cd1e670719d41e70c59d012ac5af0e02e5ea1a171b5f9144885220013182536f",
+    "predictions.rank12.jsonl": "d8ca5ccbb6f5fe48723c124a453d453bd952017d3fa1b385f2ad51d239707f02",
+    "predictions.rank13.jsonl": "14ef324baf826cd4d1a228a1f33a33395f5741cf42b4766c59d8389f17f14ca1",
+    "predictions.rank14.jsonl": "4baa7cd015c50759833dc5886e3c9681d05bf90f10c35e1c49248a068a818e59",
+    "predictions.rank15.jsonl": "7f80aee6f443fb40c995bdb604a3d491bee217cb2bfdaceb8ab5306469f4a83f"
+  },
+  "coverage": 5000,
+  "cache": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130"
+}

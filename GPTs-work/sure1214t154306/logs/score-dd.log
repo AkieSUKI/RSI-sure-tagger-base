@@ -1,0 +1,20 @@
+Ds192 dev 63846 4.66824779195166 3.872338851180667 {'macro_wer_9_datasets': 0.1559901712567681, 'micro_wer': -0.013100667102951269}
+ami_cleaned 7.5226 106
+earnings22_cleaned_aa_chunked 6.4237 66
+gigaspeech_cleaned 6.8269 404
+librispeech_test_clean 1.1777 -29
+librispeech_test_other 2.8523 -21
+monsoon_en_in 3.6939 110
+spgispeech 2.4771 -979
+urgent2024 7.7668 82
+voxpopuli_cleaned_aa 3.2732 45
+Du192 dev 64243 4.684080943440208 3.896417392105999 {'macro_wer_9_datasets': 0.171823322745316, 'micro_wer': 0.010977873822380635}
+ami_cleaned 7.5473 126
+earnings22_cleaned_aa_chunked 6.4692 73
+gigaspeech_cleaned 6.8341 432
+librispeech_test_clean 1.1985 -18
+librispeech_test_other 2.8617 -16
+monsoon_en_in 3.6489 88
+spgispeech 2.5122 -639
+urgent2024 7.7836 85
+voxpopuli_cleaned_aa 3.3013 50

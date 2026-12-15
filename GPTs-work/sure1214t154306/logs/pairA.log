@@ -1,0 +1,10 @@
+preliminary monitoring only 2026-12-14T16:39:25.412489+08:00 As384 50363 50112
+ami_cleaned 26 43 54 40799
+gigaspeech_cleaned 3 163 158 284435
+librispeech_test_clean -9 11 6 38021
+librispeech_test_other 5 22 24 36144
+monsoon_en_in -13 43 31 43032
+spgispeech 16 228 244 795031
+urgent2024 -7 16 15 11225
+voxpopuli_cleaned_aa -12 19 9 15152
+edits delta 9

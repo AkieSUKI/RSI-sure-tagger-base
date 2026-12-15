@@ -1,0 +1,9 @@
+earnings22_cleaned_aa_chunked {'delete_inner': 333, 'insert_inner': 89, 'delete_repeat': 58}
+monsoon_en_in {'insert_inner': 335, 'delete_inner': 353, 'delete_end': 19, 'delete_start': 20, 'insert_start': 29, 'delete_repeat': 25, 'insert_repeat': 21, 'insert_end': 5}
+voxpopuli_cleaned_aa {'delete_inner': 139, 'insert_start': 28, 'delete_start': 64, 'insert_inner': 84, 'delete_repeat': 42, 'insert_end': 5, 'delete_end': 10}
+librispeech_test_clean {'delete_inner': 106, 'insert_inner': 67, 'delete_end': 26, 'delete_repeat': 1, 'insert_end': 1, 'insert_start': 1, 'delete_start': 1}
+librispeech_test_other {'insert_inner': 135, 'delete_inner': 183, 'insert_start': 23, 'delete_end': 28, 'delete_start': 3, 'insert_repeat': 3}
+ami_cleaned {'delete_inner': 2133, 'insert_inner': 566, 'delete_start': 499, 'delete_repeat': 179, 'insert_start': 113, 'delete_end': 330, 'insert_end': 79, 'insert_repeat': 33}
+gigaspeech_cleaned {'delete_inner': 4842, 'insert_inner': 5894, 'delete_repeat': 505, 'insert_repeat': 355, 'delete_start': 469, 'insert_start': 391, 'insert_end': 248, 'delete_end': 426}
+spgispeech {'insert_inner': 9122, 'delete_inner': 3302, 'insert_repeat': 3559, 'insert_start': 1649, 'insert_end': 512, 'delete_start': 429, 'delete_end': 397, 'delete_repeat': 21}
+urgent2024 {'delete_inner': 292, 'delete_end': 115, 'delete_start': 126, 'insert_end': 57, 'insert_inner': 98, 'insert_repeat': 4, 'insert_start': 26, 'delete_repeat': 22}

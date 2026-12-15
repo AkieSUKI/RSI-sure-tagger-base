@@ -1,0 +1,99 @@
+{
+  "items": 5000,
+  "edits": 3940,
+  "reference_words": 111818,
+  "corpus_wer": 0.035235829651755535,
+  "micro_wer": 0.035235829651755535,
+  "macro_wer_9_datasets": 0.03679095527161454,
+  "per_dataset": {
+    "earnings22_cleaned_aa_chunked": {
+      "edits": 760,
+      "reference_words": 15396,
+      "units": 6,
+      "items": 341,
+      "wer": 0.049363471031436734
+    },
+    "monsoon_en_in": {
+      "edits": 409,
+      "reference_words": 13462,
+      "units": 582,
+      "items": 582,
+      "wer": 0.030381815480612095
+    },
+    "voxpopuli_cleaned_aa": {
+      "edits": 432,
+      "reference_words": 16463,
+      "units": 582,
+      "items": 582,
+      "wer": 0.02624066087590354
+    },
+    "librispeech_test_clean": {
+      "edits": 112,
+      "reference_words": 11816,
+      "units": 583,
+      "items": 583,
+      "wer": 0.009478672985781991
+    },
+    "librispeech_test_other": {
+      "edits": 227,
+      "reference_words": 10502,
+      "units": 582,
+      "items": 582,
+      "wer": 0.021614930489430584
+    },
+    "ami_cleaned": {
+      "edits": 378,
+      "reference_words": 6514,
+      "units": 583,
+      "items": 583,
+      "wer": 0.05802886091495241
+    },
+    "gigaspeech_cleaned": {
+      "edits": 618,
+      "reference_words": 12351,
+      "units": 583,
+      "items": 583,
+      "wer": 0.050036434296818075
+    },
+    "spgispeech": {
+      "edits": 259,
+      "reference_words": 14345,
+      "units": 582,
+      "items": 582,
+      "wer": 0.018055071453468106
+    },
+    "urgent2024": {
+      "edits": 745,
+      "reference_words": 10969,
+      "units": 582,
+      "items": 582,
+      "wer": 0.06791867991612727
+    }
+  },
+  "dataset_count": 9,
+  "normalization": "frozen hf_open_asr EnglishTextNormalizer; kaldialign merge_compounds=True",
+  "earnings22": "concatenate by parent_id/chunk_index; count official parent GT once",
+  "start": "2026-12-14T12:47:55.238262+08:00",
+  "end": "2026-12-14T12:48:11.803810+08:00",
+  "score_s": 16.565550327301025,
+  "method": {
+    "names": [
+      "R0",
+      "pad",
+      "slow",
+      "fast",
+      "canary",
+      "parakeet",
+      "ark",
+      "hojo"
+    ],
+    "folds": 5,
+    "reg": 18,
+    "steps": 48,
+    "masked": true,
+    "training_pairs": 9174,
+    "training_with_prep_s": 78.47494554519653,
+    "inference_s": 0.4503817558288574
+  },
+  "sha": "8bd6b7a9ef2fcf4fdb4ed837df4b75732709e9d90a719191568715ee7f1a7d3b"
+}

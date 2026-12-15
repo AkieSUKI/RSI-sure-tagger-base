@@ -1,0 +1,12 @@
+75443 4754
+2026-12-14T15:45:03.670455+08:00 100000 Counter({'spgispeech': 86094, 'librispeech': 13906}) Counter()
+2026-12-14T15:45:17.059191+08:00 200000 Counter({'spgispeech': 186094, 'librispeech': 13906}) Counter()
+2026-12-14T15:45:27.282537+08:00 300000 Counter({'spgispeech': 199061, 'gigaspeech': 87033, 'librispeech': 13906}) Counter()
+2026-12-14T15:45:35.790933+08:00 400000 Counter({'spgispeech': 199061, 'gigaspeech': 187033, 'librispeech': 13906}) Counter()
+2026-12-14T15:45:44.527224+08:00 500000 Counter({'gigaspeech': 287033, 'spgispeech': 199061, 'librispeech': 13906}) Counter()
+2026-12-14T15:45:53.514694+08:00 600000 Counter({'gigaspeech': 387033, 'spgispeech': 199061, 'librispeech': 13906}) Counter()
+2026-12-14T15:46:02.387550+08:00 700000 Counter({'gigaspeech': 487033, 'spgispeech': 199061, 'librispeech': 13906}) Counter()
+2026-12-14T15:46:10.828119+08:00 800000 Counter({'gigaspeech': 587033, 'spgispeech': 199061, 'librispeech': 13906}) Counter()
+2026-12-14T15:46:19.553631+08:00 900000 Counter({'gigaspeech': 687033, 'spgispeech': 199061, 'librispeech': 13906}) Counter()
+2026-12-14T15:46:28.142627+08:00 1000000 Counter({'gigaspeech': 777628, 'spgispeech': 199061, 'librispeech': 13906, 'voxpopuli': 9405}) Counter()
+2026-12-14T15:46:31.014702+08:00 282072 271

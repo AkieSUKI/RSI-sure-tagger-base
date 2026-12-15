@@ -1,0 +1,40 @@
+Bs224 dev 59361 4.694004846893276 3.6003180550846663 {'macro_wer_9_datasets': 0.1817472261983838, 'micro_wer': -0.2851214631989521}
+ami_cleaned 7.6731 228
+earnings22_cleaned_aa_chunked 6.6511 101
+gigaspeech_cleaned 6.8231 389
+librispeech_test_clean 1.1871 -24
+librispeech_test_other 2.8978 3
+monsoon_en_in 3.6284 78
+spgispeech 1.9932 -5666
+urgent2024 8.2484 168
+voxpopuli_cleaned_aa 3.1438 22
+Cs224 dev 59692 4.735032455252471 3.620393614395207 {'macro_wer_9_datasets': 0.2227748345575785, 'micro_wer': -0.2650459038884112}
+ami_cleaned 7.6867 239
+earnings22_cleaned_aa_chunked 6.8524 132
+gigaspeech_cleaned 6.8521 503
+librispeech_test_clean 1.1947 -20
+librispeech_test_other 2.911 10
+monsoon_en_in 3.6448 86
+spgispeech 2.0079 -5523
+urgent2024 8.1812 156
+voxpopuli_cleaned_aa 3.2844 47
+Bu224 dev 59446 4.7096528106676905 3.6054734101946235 {'macro_wer_9_datasets': 0.1973951899727988, 'micro_wer': -0.2799661080889949}
+ami_cleaned 7.6892 241
+earnings22_cleaned_aa_chunked 6.6771 105
+gigaspeech_cleaned 6.8358 439
+librispeech_test_clean 1.2003 -17
+librispeech_test_other 2.8845 -4
+monsoon_en_in 3.6243 76
+spgispeech 1.9936 -5662
+urgent2024 8.282 174
+voxpopuli_cleaned_aa 3.2 32
+Cu224 dev 59775 4.733184102951252 3.6254276670319894 {'macro_wer_9_datasets': 0.2209264822563596, 'micro_wer': -0.2600118512516292}
+ami_cleaned 7.6719 227
+earnings22_cleaned_aa_chunked 6.8979 139
+gigaspeech_cleaned 6.8689 569
+librispeech_test_clean 1.1966 -19
+librispeech_test_other 2.9015 5
+monsoon_en_in 3.6346 81
+spgispeech 2.0121 -5483
+urgent2024 8.1252 146
+voxpopuli_cleaned_aa 3.29 48

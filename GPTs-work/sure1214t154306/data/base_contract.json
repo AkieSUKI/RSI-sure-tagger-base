@@ -1,0 +1,276 @@
+{
+  "at": "2026-12-14T15:45:31.983473+08:00",
+  "contract": {
+    "manifest_sha256": "abc223cdad3a0a10f9853895b511e1d5c52c67f71272af43dcb91b0a07f27690",
+    "rank": 0,
+    "world_size": 16,
+    "model": "/hpc_stor01/project/ezkws/ai-aps/qwen3_asr/pretrained_models/Qwen3-ASR-1.7B",
+    "weights": {
+      "model-00001-of-00002.safetensors": [
+        4220320824,
+        1770974918000000000
+      ],
+      "model-00002-of-00002.safetensors": [
+        478200688,
+        1770968626000000000
+      ]
+    },
+    "config_sha256": "2e74a751548b8ad7d7526d29365ad8144c345d8b412b1152d25dc6698452712f",
+    "worker_sha256": "08ad00a4b43a88362fb42135b0c7596b567be24268831759bb4f88477678d8d3",
+    "language": "English",
+    "max_new_tokens": 256,
+    "dtype": "bfloat16",
+    "batch_size": 48,
+    "max_batch_seconds": 560.0
+  },
+  "shards": {
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank0.jsonl": "3bc8cd4a28114f18191fdcf50720f25fec72c8c2f9a463aa9e31b3a690a37f40",
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank1.jsonl": "125d7c478e4f1a30f951977363492ec83131cd379f9346cf86bc77b4a16fde53",
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank2.jsonl": "c9ebfb730b56eac86b5a67c463e4bcaab697848ad565e7920e8873c63ed20329",
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank3.jsonl": "5c56801743b83ff57360e7d8693ea70e9b519f1612e876d5a6a86a58ad98cbc3",
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank4.jsonl": "241e9f1755b55a0e99ade28c660125b8aabf9b4ebba7d90b3db11520c76715a0",
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank5.jsonl": "f8d7231e7c975dc4143b24adc0b7219f6aa4e1531deb8ee8bf6800d78e14f550",
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank6.jsonl": "ef7ddfac045469e911dee536ef6f19c260d93177d9da2292e93a9593f2d2c2c4",
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank7.jsonl": "528f9c3f9889a1d1a150164228b6ef50306c592a2518ccd6aee613614b3973cc",
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank8.jsonl": "d40c81a58e74e53abaeebed677d4219d13a1ed194475ad792b9ab7d33c0696b4",
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank9.jsonl": "6fce77b0ea224c0d55a22ec3b9ca6391b0141a805771f44b494609d4ac1cfee8",
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank10.jsonl": "ef290b1573f8a51b409081e3421d7c945106385497c101edb855342e14dfe00a",
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank11.jsonl": "cd1e670719d41e70c59d012ac5af0e02e5ea1a171b5f9144885220013182536f",
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank12.jsonl": "d8ca5ccbb6f5fe48723c124a453d453bd952017d3fa1b385f2ad51d239707f02",
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank13.jsonl": "14ef324baf826cd4d1a228a1f33a33395f5741cf42b4766c59d8389f17f14ca1",
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank14.jsonl": "4baa7cd015c50759833dc5886e3c9681d05bf90f10c35e1c49248a068a818e59",
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_base_dev74617_8dcu_20261130/predictions.rank15.jsonl": "7f80aee6f443fb40c995bdb604a3d491bee217cb2bfdaceb8ab5306469f4a83f",
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_full_dev_test_gt_8dcu_20261201/eval/base_extra/rank0.jsonl.gz": "bcc0ff3c6dd8d9ea53d754da0a77b3b5ed7c07a3d6345003214b5b9835c24c42",
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_full_dev_test_gt_8dcu_20261201/eval/base_extra/rank1.jsonl.gz": "643fca6ebbc48ae03c1f605e3dd5eb4b9cc688e1e48ebd99294bff7eb8355785",
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_full_dev_test_gt_8dcu_20261201/eval/base_extra/rank2.jsonl.gz": "98d4bfdf2558c905849826e7d12d5db3d68d174387aca478b0e62cf36e12b770",
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_full_dev_test_gt_8dcu_20261201/eval/base_extra/rank3.jsonl.gz": "305f37e9b46bf1b1722b14e6cba940a60ffadd5f3b49379c4bfbe0f450878b95",
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_full_dev_test_gt_8dcu_20261201/eval/base_extra/rank4.jsonl.gz": "b1f168ad29daaef3fe99979b6753319fbf291723bfb15cdc5599be45d09069db",
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_full_dev_test_gt_8dcu_20261201/eval/base_extra/rank5.jsonl.gz": "ecc30d81070aef702af66b674c72058767e9d13a044db9764b4092efc44afd00",
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_full_dev_test_gt_8dcu_20261201/eval/base_extra/rank6.jsonl.gz": "47a793bccfd4da909e136c4659b0b3ee762a864a730a0f27c69f48fd0739e9d4",
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_full_dev_test_gt_8dcu_20261201/eval/base_extra/rank7.jsonl.gz": "072fed84f9a994e10a6f44e45ebd36c8db5e9ffb017be9ab1349e5dca90de32e"
+  },
+  "weights_sha256": {
+    "model-00001-of-00002.safetensors": "a4cd1f1a04d90b757dc7f7dd26254e69a013b19e80efe590a83c6a3bde8608d6",
+    "model-00002-of-00002.safetensors": "6e0b9d9e09e2e0238e7ef3cc8a484ab387e91b90f1900bedf88bc92d7929ccfc"
+  },
+  "generation": {
+    "_from_model_config": true,
+    "eos_token_id": [
+      151643,
+      151645
+    ],
+    "pad_token_id": 151643,
+    "do_sample": false,
+    "temperature": 1e-06
+  },
+  "extra": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_full_dev_test_gt_8dcu_20261201/eval/test_only.jsonl",
+  "cache_sha": "1d6fda9638d375ac801edfc1da6fc03b7dd3133cdaa7ea1f8298ce7a11bba42e",
+  "scores": {
+    "dev": {
+      "items": 74617,
+      "reference_words": 1648771,
+      "edits": 64062,
+      "dataset_count": 9,
+      "micro_wer": 0.038854395182836184,
+      "macro_wer": 0.04512257620694892,
+      "domains": {
+        "ami_cleaned": {
+          "items": 7320,
+          "units": 7320,
+          "edits": 5990,
+          "reference_words": 81036,
+          "wer": 0.07391776494397552
+        },
+        "earnings22_cleaned_aa_chunked": {
+          "items": 341,
+          "units": 6,
+          "edits": 923,
+          "reference_words": 15396,
+          "wer": 0.059950636528968565
+        },
+        "gigaspeech_cleaned": {
+          "items": 18386,
+          "units": 18386,
+          "edits": 26462,
+          "reference_words": 393529,
+          "wer": 0.06724282073239837
+        },
+        "librispeech_test_clean": {
+          "items": 2616,
+          "units": 2616,
+          "edits": 653,
+          "reference_words": 52985,
+          "wer": 0.012324242710201
+        },
+        "librispeech_test_other": {
+          "items": 2928,
+          "units": 2928,
+          "edits": 1526,
+          "reference_words": 52765,
+          "wer": 0.028920686060835782
+        },
+        "monsoon_en_in": {
+          "items": 2101,
+          "units": 2101,
+          "edits": 1695,
+          "reference_words": 48864,
+          "wer": 0.03468811394891945
+        },
+        "spgispeech": {
+          "items": 39338,
+          "units": 39338,
+          "edits": 24971,
+          "reference_words": 968557,
+          "wer": 0.025781652499543135
+        },
+        "urgent2024": {
+          "items": 959,
+          "units": 959,
+          "edits": 1305,
+          "reference_words": 17858,
+          "wer": 0.07307649232836824
+        },
+        "voxpopuli_cleaned_aa": {
+          "items": 628,
+          "units": 628,
+          "edits": 537,
+          "reference_words": 17781,
+          "wer": 0.030200776109330182
+        }
+      }
+    },
+    "test_only": {
+      "items": 826,
+      "reference_words": 5747,
+      "edits": 3607,
+      "dataset_count": 7,
+      "micro_wer": 0.6276318078997738,
+      "macro_wer": 0.5091968283331231,
+      "domains": {
+        "monsoon_en_in": {
+          "items": 1,
+          "units": 1,
+          "edits": 3,
+          "reference_words": 5,
+          "wer": 0.6
+        },
+        "librispeech_test_clean": {
+          "items": 4,
+          "units": 4,
+          "edits": 4,
+          "reference_words": 15,
+          "wer": 0.26666666666666666
+        },
+        "librispeech_test_other": {
+          "items": 11,
+          "units": 11,
+          "edits": 40,
+          "reference_words": 76,
+          "wer": 0.5263157894736842
+        },
+        "ami_cleaned": {
+          "items": 395,
+          "units": 395,
+          "edits": 871,
+          "reference_words": 1312,
+          "wer": 0.6638719512195121
+        },
+        "gigaspeech_cleaned": {
+          "items": 371,
+          "units": 371,
+          "edits": 2189,
+          "reference_words": 3614,
+          "wer": 0.6057000553403431
+        },
+        "spgispeech": {
+          "items": 3,
+          "units": 3,
+          "edits": 7,
+          "reference_words": 38,
+          "wer": 0.18421052631578946
+        },
+        "urgent2024": {
+          "items": 41,
+          "units": 41,
+          "edits": 493,
+          "reference_words": 687,
+          "wer": 0.7176128093158661
+        }
+      }
+    },
+    "test": {
+      "items": 75443,
+      "reference_words": 1654518,
+      "edits": 67669,
+      "dataset_count": 9,
+      "micro_wer": 0.04089952481629091,
+      "macro_wer": 0.049458979661219676,
+      "domains": {
+        "ami_cleaned": {
+          "items": 7715,
+          "units": 7715,
+          "edits": 6861,
+          "reference_words": 82348,
+          "wer": 0.08331714188565599
+        },
+        "earnings22_cleaned_aa_chunked": {
+          "items": 341,
+          "units": 6,
+          "edits": 923,
+          "reference_words": 15396,
+          "wer": 0.059950636528968565
+        },
+        "gigaspeech_cleaned": {
+          "items": 18757,
+          "units": 18757,
+          "edits": 28651,
+          "reference_words": 397143,
+          "wer": 0.07214277980475546
+        },
+        "librispeech_test_clean": {
+          "items": 2620,
+          "units": 2620,
+          "edits": 657,
+          "reference_words": 53000,
+          "wer": 0.012396226415094339
+        },
+        "librispeech_test_other": {
+          "items": 2939,
+          "units": 2939,
+          "edits": 1566,
+          "reference_words": 52841,
+          "wer": 0.029636078045457127
+        },
+        "monsoon_en_in": {
+          "items": 2102,
+          "units": 2102,
+          "edits": 1698,
+          "reference_words": 48869,
+          "wer": 0.034745953467433345
+        },
+        "spgispeech": {
+          "items": 39341,
+          "units": 39341,
+          "edits": 24978,
+          "reference_words": 968595,
+          "wer": 0.02578786799436297
+        },
+        "urgent2024": {
+          "items": 1000,
+          "units": 1000,
+          "edits": 1798,
+          "reference_words": 18545,
+          "wer": 0.09695335669991911
+        },
+        "voxpopuli_cleaned_aa": {
+          "items": 628,
+          "units": 628,
+          "edits": 537,
+          "reference_words": 17781,
+          "wer": 0.030200776109330182
+        }
+      }
+    }
+  },
+  "source": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/qwen3_full_dev_test_gt_8dcu_20261201/eval/comparison.json"
+}

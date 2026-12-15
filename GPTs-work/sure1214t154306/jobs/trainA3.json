@@ -1,0 +1,1 @@
+[{"name": "train-as3", "model": "As", "config": "data/A.json", "type": "train", "weight": "sure"}, {"name": "train-au3", "model": "Au", "config": "data/A.json", "type": "train", "weight": "uniform"}]

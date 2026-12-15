@@ -1,0 +1,68 @@
+[
+  {
+    "type": "decode",
+    "name": "da1-0",
+    "phase": "dev",
+    "lanes": 2,
+    "rank": 0,
+    "tag": "da1",
+    "models": [
+      "As160"
+    ]
+  },
+  {
+    "type": "decode",
+    "name": "da1-1",
+    "phase": "dev",
+    "lanes": 2,
+    "rank": 1,
+    "tag": "da1",
+    "models": [
+      "As160"
+    ]
+  },
+  {
+    "type": "decode",
+    "name": "da1-2",
+    "phase": "dev",
+    "lanes": 2,
+    "rank": 2,
+    "tag": "da1",
+    "models": [
+      "As160"
+    ]
+  },
+  {
+    "type": "decode",
+    "name": "da1-3",
+    "phase": "dev",
+    "lanes": 2,
+    "rank": 3,
+    "tag": "da1",
+    "models": [
+      "As160"
+    ]
+  },
+  {
+    "type": "decode",
+    "name": "da1-4",
+    "phase": "dev",
+    "lanes": 2,
+    "rank": 4,
+    "tag": "da1",
+    "models": [
+      "As160"
+    ]
+  },
+  {
+    "type": "decode",
+    "name": "da1-5",
+    "phase": "dev",
+    "lanes": 2,
+    "rank": 5,
+    "tag": "da1",
+    "models": [
+      "As160"
+    ]
+  }
+]

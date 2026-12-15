@@ -1,0 +1,92 @@
+{
+  "items": 5000,
+  "edits": 4458,
+  "reference_words": 111818,
+  "corpus_wer": 0.03986835750952441,
+  "micro_wer": 0.03986835750952441,
+  "macro_wer_9_datasets": 0.04169076542556017,
+  "per_dataset": {
+    "earnings22_cleaned_aa_chunked": {
+      "edits": 881,
+      "reference_words": 15396,
+      "units": 6,
+      "items": 341,
+      "wer": 0.057222655235126006
+    },
+    "monsoon_en_in": {
+      "edits": 459,
+      "reference_words": 13462,
+      "units": 582,
+      "items": 582,
+      "wer": 0.034095973852325066
+    },
+    "voxpopuli_cleaned_aa": {
+      "edits": 430,
+      "reference_words": 16463,
+      "units": 582,
+      "items": 582,
+      "wer": 0.026119176334811395
+    },
+    "librispeech_test_clean": {
+      "edits": 130,
+      "reference_words": 11816,
+      "units": 583,
+      "items": 583,
+      "wer": 0.011002031144211239
+    },
+    "librispeech_test_other": {
+      "edits": 267,
+      "reference_words": 10502,
+      "units": 582,
+      "items": 582,
+      "wer": 0.025423728813559324
+    },
+    "ami_cleaned": {
+      "edits": 438,
+      "reference_words": 6514,
+      "units": 583,
+      "items": 583,
+      "wer": 0.06723979121891312
+    },
+    "gigaspeech_cleaned": {
+      "edits": 729,
+      "reference_words": 12351,
+      "units": 583,
+      "items": 583,
+      "wer": 0.059023560845275685
+    },
+    "spgispeech": {
+      "edits": 344,
+      "reference_words": 14345,
+      "units": 582,
+      "items": 582,
+      "wer": 0.023980481003834087
+    },
+    "urgent2024": {
+      "edits": 780,
+      "reference_words": 10969,
+      "units": 582,
+      "items": 582,
+      "wer": 0.0711094903819856
+    }
+  },
+  "dataset_count": 9,
+  "normalization": "frozen hf_open_asr EnglishTextNormalizer; kaldialign merge_compounds=True",
+  "earnings22": "concatenate by parent_id/chunk_index; count official parent GT once",
+  "start": "2026-12-14T13:20:29.228433+08:00",
+  "end": "2026-12-14T13:20:45.174144+08:00",
+  "score_s": 15.945664882659912,
+  "method": {
+    "names": [
+      "R0",
+      "pad",
+      "slow",
+      "fast",
+      "context",
+      "joint",
+      "prompt"
+    ],
+    "inference_s": 11.043513536453247
+  },
+  "sha": "3d55b8bdc0bf0032997f6c42f23a58686ab19b2baca96e2d1842f1f38a2c54bc"
+}

@@ -1,0 +1,44 @@
+{
+  "at": "2026-12-14T18:06:58.193677+08:00",
+  "models": [
+    "base",
+    "Fs224",
+    "Fu224"
+  ],
+  "keys": "key,dataset,group,is_dev,items,words,base,winner,control",
+  "units": 75108,
+  "verified_alignments": 225324,
+  "mismatches": 0,
+  "parts": {
+    "base-dev": {
+      "macro": 0.045122576206948914,
+      "micro": 0.038854395182836184,
+      "edits": 64062
+    },
+    "base-test": {
+      "macro": 0.049458979661219676,
+      "micro": 0.04089952481629091,
+      "edits": 67669
+    },
+    "Fs224-dev": {
+      "macro": 0.04498947278481109,
+      "micro": 0.03818055994434642,
+      "edits": 62951
+    },
+    "Fs224-test": {
+      "macro": 0.04924597405174801,
+      "micro": 0.04022319491235514,
+      "edits": 66550
+    },
+    "Fu224-dev": {
+      "macro": 0.04499008906662199,
+      "micro": 0.038216344173933194,
+      "edits": 63010
+    },
+    "Fu224-test": {
+      "macro": 0.049254512891720885,
+      "micro": 0.0402624812785355,
+      "edits": 66615
+    }
+  }
+}

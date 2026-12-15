@@ -1,0 +1,80 @@
+[
+  {
+    "type": "decode",
+    "name": "da2-2",
+    "phase": "dev",
+    "lanes": 2,
+    "rank": 2,
+    "tag": "da2",
+    "models": [
+      "As384",
+      "Au384",
+      "Au160"
+    ]
+  },
+  {
+    "type": "decode",
+    "name": "da2-3",
+    "phase": "dev",
+    "lanes": 2,
+    "rank": 3,
+    "tag": "da2",
+    "models": [
+      "As384",
+      "Au384",
+      "Au160"
+    ]
+  },
+  {
+    "type": "decode",
+    "name": "da2-4",
+    "phase": "dev",
+    "lanes": 2,
+    "rank": 4,
+    "tag": "da2",
+    "models": [
+      "As384",
+      "Au384",
+      "Au160"
+    ]
+  },
+  {
+    "type": "decode",
+    "name": "da2-5",
+    "phase": "dev",
+    "lanes": 2,
+    "rank": 5,
+    "tag": "da2",
+    "models": [
+      "As384",
+      "Au384",
+      "Au160"
+    ]
+  },
+  {
+    "type": "decode",
+    "name": "da2-6",
+    "phase": "dev",
+    "lanes": 2,
+    "rank": 6,
+    "tag": "da2",
+    "models": [
+      "As384",
+      "Au384",
+      "Au160"
+    ]
+  },
+  {
+    "type": "decode",
+    "name": "da2-7",
+    "phase": "dev",
+    "lanes": 2,
+    "rank": 7,
+    "tag": "da2",
+    "models": [
+      "As384",
+      "Au384",
+      "Au160"
+    ]
+  }
+]

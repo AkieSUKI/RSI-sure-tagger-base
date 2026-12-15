@@ -1,0 +1,16 @@
+[
+  {
+    "name": "train-as",
+    "model": "As",
+    "config": "data/A.json",
+    "type": "train",
+    "weight": "sure"
+  },
+  {
+    "name": "train-au",
+    "model": "Au",
+    "config": "data/A.json",
+    "type": "train",
+    "weight": "uniform"
+  }
+]

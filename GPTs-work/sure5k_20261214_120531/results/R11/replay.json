@@ -1,0 +1,10 @@
+{
+  "result": {
+    "routes_changed": 2982,
+    "output_changed": 695,
+    "normalized_changed": 296,
+    "coverage": 5000
+  },
+  "mask": "R10_mask",
+  "elapsed": 23.850239038467407
+}

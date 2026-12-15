@@ -1,0 +1,25 @@
+{
+  "candidate": "R10",
+  "control": "R0",
+  "reps": 2000,
+  "seed": 1214120534,
+  "macro_pp": [
+    -0.22889979358406964,
+    -0.10792557017106347
+  ],
+  "micro_pp": [
+    -0.2376442840295894,
+    -0.11506341972079143
+  ],
+  "groups": {
+    "earnings22_cleaned_aa_chunked": 6,
+    "monsoon_en_in": 582,
+    "voxpopuli_cleaned_aa": 201,
+    "librispeech_test_clean": 85,
+    "librispeech_test_other": 88,
+    "ami_cleaned": 16,
+    "gigaspeech_cleaned": 119,
+    "spgispeech": 417,
+    "urgent2024": 582
+  }
+}

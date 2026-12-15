@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-14T15:49:55+08:00",
+  "metric": "rsi_metrics.score, full filtered Dev 74617 only; all percentages in pp",
+  "official": "identical official R0 16 Dev shards, 8 extra shards, 48/560, BF16 English greedy 256, no context, no correction",
+  "ood": [
+    "ami_cleaned",
+    "earnings22_cleaned_aa_chunked",
+    "librispeech_test_other",
+    "monsoon_en_in",
+    "urgent2024"
+  ],
+  "id": [
+    "librispeech_test_clean",
+    "spgispeech",
+    "voxpopuli_cleaned_aa",
+    "gigaspeech_cleaned"
+  ],
+  "rule": "Rank trained SURE candidates on 74617 only. Prefer macro lower than R0, micro <= R0, SPGI <= R0 +0.02, OOD unweighted mean <= R0 +0.05, any single OOD <= R0+0.30. Minimize macro, then micro, then model ID among passers. Otherwise minimize macro + 2*positive micro delta + 0.5*positive SPGI delta + 1.5*positive OOD mean delta + sum(max(0,OOD delta-0.30)); disclose fallback. Controls never selectable. Additional training/merging uses Dev only; paired control follows same checkpoint and merge. Full test = exact frozen Dev predictions plus 826 held-out rows after lock, independently rescored.",
+  "time": 1797234186
+}

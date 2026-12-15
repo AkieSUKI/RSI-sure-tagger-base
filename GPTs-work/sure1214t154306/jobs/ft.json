@@ -1,0 +1,54 @@
+[
+  {
+    "type": "decode",
+    "name": "ft-0",
+    "phase": "extra",
+    "lanes": 2,
+    "rank": 0,
+    "tag": "ft",
+    "models": [
+      "Fs224",
+      "Fu224",
+      "Es180",
+      "Eu180",
+      "Ds192",
+      "Du192",
+      "Bs224",
+      "Bu224",
+      "Cs224",
+      "Cu224",
+      "Gs32",
+      "Gu32",
+      "As384",
+      "Au384",
+      "As160",
+      "Au160"
+    ]
+  },
+  {
+    "type": "decode",
+    "name": "ft-1",
+    "phase": "extra",
+    "lanes": 2,
+    "rank": 1,
+    "tag": "ft",
+    "models": [
+      "Fs224",
+      "Fu224",
+      "Es180",
+      "Eu180",
+      "Ds192",
+      "Du192",
+      "Bs224",
+      "Bu224",
+      "Cs224",
+      "Cu224",
+      "Gs32",
+      "Gu32",
+      "As384",
+      "Au384",
+      "As160",
+      "Au160"
+    ]
+  }
+]

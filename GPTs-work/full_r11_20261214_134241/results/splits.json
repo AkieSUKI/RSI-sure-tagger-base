@@ -1,0 +1,1622 @@
+{
+  "R0": {
+    "full": {
+      "items": 75443,
+      "words": 1654518,
+      "edits": 67669,
+      "micro": 4.089952481629091,
+      "macro": 4.945897966121968,
+      "domains": 9,
+      "per_domain": {
+        "earnings22_cleaned_aa_chunked": {
+          "edits": 923,
+          "words": 15396,
+          "items": 341,
+          "units": 6,
+          "wer": 5.995063652896857
+        },
+        "monsoon_en_in": {
+          "edits": 1698,
+          "words": 48869,
+          "items": 2102,
+          "units": 2102,
+          "wer": 3.4745953467433344
+        },
+        "voxpopuli_cleaned_aa": {
+          "edits": 537,
+          "words": 17781,
+          "items": 628,
+          "units": 628,
+          "wer": 3.020077610933018
+        },
+        "librispeech_test_clean": {
+          "edits": 657,
+          "words": 53000,
+          "items": 2620,
+          "units": 2620,
+          "wer": 1.2396226415094338
+        },
+        "librispeech_test_other": {
+          "edits": 1566,
+          "words": 52841,
+          "items": 2939,
+          "units": 2939,
+          "wer": 2.963607804545713
+        },
+        "ami_cleaned": {
+          "edits": 6861,
+          "words": 82348,
+          "items": 7715,
+          "units": 7715,
+          "wer": 8.331714188565599
+        },
+        "gigaspeech_cleaned": {
+          "edits": 28651,
+          "words": 397143,
+          "items": 18757,
+          "units": 18757,
+          "wer": 7.214277980475546
+        },
+        "spgispeech": {
+          "edits": 24978,
+          "words": 968595,
+          "items": 39341,
+          "units": 39341,
+          "wer": 2.5787867994362967
+        },
+        "urgent2024": {
+          "edits": 1798,
+          "words": 18545,
+          "items": 1000,
+          "units": 1000,
+          "wer": 9.69533566999191
+        }
+      }
+    },
+    "old5k": {
+      "items": 5000,
+      "words": 111818,
+      "edits": 4665,
+      "micro": 4.171958003183745,
+      "macro": 4.345236228249192,
+      "domains": 9,
+      "per_domain": {
+        "earnings22_cleaned_aa_chunked": {
+          "edits": 923,
+          "words": 15396,
+          "items": 341,
+          "units": 6,
+          "wer": 5.995063652896857
+        },
+        "monsoon_en_in": {
+          "edits": 455,
+          "words": 13462,
+          "items": 582,
+          "units": 582,
+          "wer": 3.3798841182588024
+        },
+        "voxpopuli_cleaned_aa": {
+          "edits": 492,
+          "words": 16463,
+          "items": 582,
+          "units": 582,
+          "wer": 2.9885197108667922
+        },
+        "librispeech_test_clean": {
+          "edits": 141,
+          "words": 11816,
+          "items": 583,
+          "units": 583,
+          "wer": 1.1932972241029114
+        },
+        "librispeech_test_other": {
+          "edits": 275,
+          "words": 10502,
+          "items": 582,
+          "units": 582,
+          "wer": 2.618548847838507
+        },
+        "ami_cleaned": {
+          "edits": 448,
+          "words": 6514,
+          "items": 583,
+          "units": 583,
+          "wer": 6.877494626957323
+        },
+        "gigaspeech_cleaned": {
+          "edits": 739,
+          "words": 12351,
+          "items": 583,
+          "units": 583,
+          "wer": 5.983321188567727
+        },
+        "spgispeech": {
+          "edits": 371,
+          "words": 14345,
+          "items": 582,
+          "units": 582,
+          "wer": 2.5862669919832695
+        },
+        "urgent2024": {
+          "edits": 821,
+          "words": 10969,
+          "items": 582,
+          "units": 582,
+          "wer": 7.484729692770535
+        }
+      }
+    },
+    "outside5k": {
+      "items": 70443,
+      "words": 1542700,
+      "edits": 63004,
+      "micro": 4.084008556427044,
+      "macro": 5.301507608560116,
+      "domains": 8,
+      "per_domain": {
+        "monsoon_en_in": {
+          "edits": 1243,
+          "words": 35407,
+          "items": 1520,
+          "units": 1520,
+          "wer": 3.510605247549919
+        },
+        "voxpopuli_cleaned_aa": {
+          "edits": 45,
+          "words": 1318,
+          "items": 46,
+          "units": 46,
+          "wer": 3.414264036418816
+        },
+        "librispeech_test_clean": {
+          "edits": 516,
+          "words": 41184,
+          "items": 2037,
+          "units": 2037,
+          "wer": 1.252913752913753
+        },
+        "librispeech_test_other": {
+          "edits": 1291,
+          "words": 42339,
+          "items": 2357,
+          "units": 2357,
+          "wer": 3.0491981388318097
+        },
+        "ami_cleaned": {
+          "edits": 6413,
+          "words": 75834,
+          "items": 7132,
+          "units": 7132,
+          "wer": 8.456628952712505
+        },
+        "gigaspeech_cleaned": {
+          "edits": 27912,
+          "words": 384792,
+          "items": 18174,
+          "units": 18174,
+          "wer": 7.253789060063618
+        },
+        "spgispeech": {
+          "edits": 24607,
+          "words": 954250,
+          "items": 38759,
+          "units": 38759,
+          "wer": 2.5786743515850143
+        },
+        "urgent2024": {
+          "edits": 977,
+          "words": 7576,
+          "items": 418,
+          "units": 418,
+          "wer": 12.895987328405493
+        }
+      }
+    },
+    "unseen_group": {
+      "items": 21622,
+      "words": 526870,
+      "edits": 16335,
+      "micro": 3.1003852942851178,
+      "macro": 5.495296557276115,
+      "domains": 7,
+      "per_domain": {
+        "monsoon_en_in": {
+          "edits": 1243,
+          "words": 35407,
+          "items": 1520,
+          "units": 1520,
+          "wer": 3.510605247549919
+        },
+        "voxpopuli_cleaned_aa": {
+          "edits": 3,
+          "words": 45,
+          "items": 2,
+          "units": 2,
+          "wer": 6.666666666666667
+        },
+        "librispeech_test_clean": {
+          "edits": 5,
+          "words": 551,
+          "items": 23,
+          "units": 23,
+          "wer": 0.9074410163339384
+        },
+        "librispeech_test_other": {
+          "edits": 7,
+          "words": 382,
+          "items": 14,
+          "units": 14,
+          "wer": 1.832460732984293
+        },
+        "gigaspeech_cleaned": {
+          "edits": 1448,
+          "words": 14549,
+          "items": 566,
+          "units": 566,
+          "wer": 9.952574060072857
+        },
+        "spgispeech": {
+          "edits": 12652,
+          "words": 468360,
+          "items": 19079,
+          "units": 19079,
+          "wer": 2.7013408489196347
+        },
+        "urgent2024": {
+          "edits": 977,
+          "words": 7576,
+          "items": 418,
+          "units": 418,
+          "wer": 12.895987328405493
+        }
+      }
+    },
+    "dev": {
+      "items": 74617,
+      "words": 1648771,
+      "edits": 64062,
+      "micro": 3.8854395182836186,
+      "macro": 4.512257620694892,
+      "domains": 9,
+      "per_domain": {
+        "earnings22_cleaned_aa_chunked": {
+          "edits": 923,
+          "words": 15396,
+          "items": 341,
+          "units": 6,
+          "wer": 5.995063652896857
+        },
+        "monsoon_en_in": {
+          "edits": 1695,
+          "words": 48864,
+          "items": 2101,
+          "units": 2101,
+          "wer": 3.468811394891945
+        },
+        "voxpopuli_cleaned_aa": {
+          "edits": 537,
+          "words": 17781,
+          "items": 628,
+          "units": 628,
+          "wer": 3.020077610933018
+        },
+        "librispeech_test_clean": {
+          "edits": 653,
+          "words": 52985,
+          "items": 2616,
+          "units": 2616,
+          "wer": 1.2324242710200999
+        },
+        "librispeech_test_other": {
+          "edits": 1526,
+          "words": 52765,
+          "items": 2928,
+          "units": 2928,
+          "wer": 2.892068606083578
+        },
+        "ami_cleaned": {
+          "edits": 5990,
+          "words": 81036,
+          "items": 7320,
+          "units": 7320,
+          "wer": 7.391776494397552
+        },
+        "gigaspeech_cleaned": {
+          "edits": 26462,
+          "words": 393529,
+          "items": 18386,
+          "units": 18386,
+          "wer": 6.724282073239837
+        },
+        "spgispeech": {
+          "edits": 24971,
+          "words": 968557,
+          "items": 39338,
+          "units": 39338,
+          "wer": 2.5781652499543135
+        },
+        "urgent2024": {
+          "edits": 1305,
+          "words": 17858,
+          "items": 959,
+          "units": 959,
+          "wer": 7.307649232836824
+        }
+      }
+    },
+    "extra": {
+      "items": 826,
+      "words": 5747,
+      "edits": 3607,
+      "micro": 62.76318078997738,
+      "macro": 50.91968283331231,
+      "domains": 7,
+      "per_domain": {
+        "monsoon_en_in": {
+          "edits": 3,
+          "words": 5,
+          "items": 1,
+          "units": 1,
+          "wer": 60.0
+        },
+        "librispeech_test_clean": {
+          "edits": 4,
+          "words": 15,
+          "items": 4,
+          "units": 4,
+          "wer": 26.666666666666668
+        },
+        "librispeech_test_other": {
+          "edits": 40,
+          "words": 76,
+          "items": 11,
+          "units": 11,
+          "wer": 52.63157894736842
+        },
+        "ami_cleaned": {
+          "edits": 871,
+          "words": 1312,
+          "items": 395,
+          "units": 395,
+          "wer": 66.38719512195121
+        },
+        "gigaspeech_cleaned": {
+          "edits": 2189,
+          "words": 3614,
+          "items": 371,
+          "units": 371,
+          "wer": 60.57000553403431
+        },
+        "spgispeech": {
+          "edits": 7,
+          "words": 38,
+          "items": 3,
+          "units": 3,
+          "wer": 18.421052631578945
+        },
+        "urgent2024": {
+          "edits": 493,
+          "words": 687,
+          "items": 41,
+          "units": 41,
+          "wer": 71.76128093158661
+        }
+      }
+    }
+  },
+  "R11": {
+    "full": {
+      "items": 75443,
+      "words": 1654518,
+      "edits": 64412,
+      "micro": 3.893097566783801,
+      "macro": 4.783014339554694,
+      "domains": 9,
+      "per_domain": {
+        "earnings22_cleaned_aa_chunked": {
+          "edits": 881,
+          "words": 15396,
+          "items": 341,
+          "units": 6,
+          "wer": 5.7222655235126005
+        },
+        "monsoon_en_in": {
+          "edits": 1662,
+          "words": 48869,
+          "items": 2102,
+          "units": 2102,
+          "wer": 3.4009290143035464
+        },
+        "voxpopuli_cleaned_aa": {
+          "edits": 465,
+          "words": 17781,
+          "items": 628,
+          "units": 628,
+          "wer": 2.6151510038805466
+        },
+        "librispeech_test_clean": {
+          "edits": 632,
+          "words": 53000,
+          "items": 2620,
+          "units": 2620,
+          "wer": 1.1924528301886792
+        },
+        "librispeech_test_other": {
+          "edits": 1494,
+          "words": 52841,
+          "items": 2939,
+          "units": 2939,
+          "wer": 2.8273499744516566
+        },
+        "ami_cleaned": {
+          "edits": 6976,
+          "words": 82348,
+          "items": 7715,
+          "units": 7715,
+          "wer": 8.47136542478263
+        },
+        "gigaspeech_cleaned": {
+          "edits": 28408,
+          "words": 397143,
+          "items": 18757,
+          "units": 18757,
+          "wer": 7.153090952125557
+        },
+        "spgispeech": {
+          "edits": 22155,
+          "words": 968595,
+          "items": 39341,
+          "units": 39341,
+          "wer": 2.287333715329937
+        },
+        "urgent2024": {
+          "edits": 1739,
+          "words": 18545,
+          "items": 1000,
+          "units": 1000,
+          "wer": 9.377190617417092
+        }
+      }
+    },
+    "old5k": {
+      "items": 5000,
+      "words": 111818,
+      "edits": 4452,
+      "micro": 3.981469888568925,
+      "macro": 4.1647371584915405,
+      "domains": 9,
+      "per_domain": {
+        "earnings22_cleaned_aa_chunked": {
+          "edits": 881,
+          "words": 15396,
+          "items": 341,
+          "units": 6,
+          "wer": 5.7222655235126005
+        },
+        "monsoon_en_in": {
+          "edits": 455,
+          "words": 13462,
+          "items": 582,
+          "units": 582,
+          "wer": 3.3798841182588024
+        },
+        "voxpopuli_cleaned_aa": {
+          "edits": 429,
+          "words": 16463,
+          "items": 582,
+          "units": 582,
+          "wer": 2.605843406426532
+        },
+        "librispeech_test_clean": {
+          "edits": 132,
+          "words": 11816,
+          "items": 583,
+          "units": 583,
+          "wer": 1.1171293161814488
+        },
+        "librispeech_test_other": {
+          "edits": 266,
+          "words": 10502,
+          "items": 582,
+          "units": 582,
+          "wer": 2.5328508855456104
+        },
+        "ami_cleaned": {
+          "edits": 438,
+          "words": 6514,
+          "items": 583,
+          "units": 583,
+          "wer": 6.723979121891312
+        },
+        "gigaspeech_cleaned": {
+          "edits": 730,
+          "words": 12351,
+          "items": 583,
+          "units": 583,
+          "wer": 5.910452594931584
+        },
+        "spgispeech": {
+          "edits": 340,
+          "words": 14345,
+          "items": 582,
+          "units": 582,
+          "wer": 2.3701638201463924
+        },
+        "urgent2024": {
+          "edits": 781,
+          "words": 10969,
+          "items": 582,
+          "units": 582,
+          "wer": 7.120065639529584
+        }
+      }
+    },
+    "outside5k": {
+      "items": 70443,
+      "words": 1542700,
+      "edits": 59960,
+      "micro": 3.8866921630906854,
+      "macro": 5.125066012280754,
+      "domains": 8,
+      "per_domain": {
+        "monsoon_en_in": {
+          "edits": 1207,
+          "words": 35407,
+          "items": 1520,
+          "units": 1520,
+          "wer": 3.408930437484113
+        },
+        "voxpopuli_cleaned_aa": {
+          "edits": 36,
+          "words": 1318,
+          "items": 46,
+          "units": 46,
+          "wer": 2.731411229135053
+        },
+        "librispeech_test_clean": {
+          "edits": 500,
+          "words": 41184,
+          "items": 2037,
+          "units": 2037,
+          "wer": 1.214063714063714
+        },
+        "librispeech_test_other": {
+          "edits": 1228,
+          "words": 42339,
+          "items": 2357,
+          "units": 2357,
+          "wer": 2.9003991591676703
+        },
+        "ami_cleaned": {
+          "edits": 6538,
+          "words": 75834,
+          "items": 7132,
+          "units": 7132,
+          "wer": 8.621462668460058
+        },
+        "gigaspeech_cleaned": {
+          "edits": 27678,
+          "words": 384792,
+          "items": 18174,
+          "units": 18174,
+          "wer": 7.192976984968502
+        },
+        "spgispeech": {
+          "edits": 21815,
+          "words": 954250,
+          "items": 38759,
+          "units": 38759,
+          "wer": 2.286088551218234
+        },
+        "urgent2024": {
+          "edits": 958,
+          "words": 7576,
+          "items": 418,
+          "units": 418,
+          "wer": 12.645195353748681
+        }
+      }
+    },
+    "unseen_group": {
+      "items": 21622,
+      "words": 526870,
+      "edits": 14874,
+      "micro": 2.8230872890845937,
+      "macro": 5.169827873217188,
+      "domains": 7,
+      "per_domain": {
+        "monsoon_en_in": {
+          "edits": 1207,
+          "words": 35407,
+          "items": 1520,
+          "units": 1520,
+          "wer": 3.408930437484113
+        },
+        "voxpopuli_cleaned_aa": {
+          "edits": 2,
+          "words": 45,
+          "items": 2,
+          "units": 2,
+          "wer": 4.444444444444445
+        },
+        "librispeech_test_clean": {
+          "edits": 5,
+          "words": 551,
+          "items": 23,
+          "units": 23,
+          "wer": 0.9074410163339384
+        },
+        "librispeech_test_other": {
+          "edits": 9,
+          "words": 382,
+          "items": 14,
+          "units": 14,
+          "wer": 2.356020942408377
+        },
+        "gigaspeech_cleaned": {
+          "edits": 1459,
+          "words": 14549,
+          "items": 566,
+          "units": 566,
+          "wer": 10.028180630971201
+        },
+        "spgispeech": {
+          "edits": 11234,
+          "words": 468360,
+          "items": 19079,
+          "units": 19079,
+          "wer": 2.3985822871295586
+        },
+        "urgent2024": {
+          "edits": 958,
+          "words": 7576,
+          "items": 418,
+          "units": 418,
+          "wer": 12.645195353748681
+        }
+      }
+    },
+    "dev": {
+      "items": 74617,
+      "words": 1648771,
+      "edits": 60740,
+      "micro": 3.683956110339156,
+      "macro": 4.3449461762021935,
+      "domains": 9,
+      "per_domain": {
+        "earnings22_cleaned_aa_chunked": {
+          "edits": 881,
+          "words": 15396,
+          "items": 341,
+          "units": 6,
+          "wer": 5.7222655235126005
+        },
+        "monsoon_en_in": {
+          "edits": 1659,
+          "words": 48864,
+          "items": 2101,
+          "units": 2101,
+          "wer": 3.395137524557957
+        },
+        "voxpopuli_cleaned_aa": {
+          "edits": 465,
+          "words": 17781,
+          "items": 628,
+          "units": 628,
+          "wer": 2.6151510038805466
+        },
+        "librispeech_test_clean": {
+          "edits": 628,
+          "words": 52985,
+          "items": 2616,
+          "units": 2616,
+          "wer": 1.1852411059733887
+        },
+        "librispeech_test_other": {
+          "edits": 1456,
+          "words": 52765,
+          "items": 2928,
+          "units": 2928,
+          "wer": 2.7594049085568084
+        },
+        "ami_cleaned": {
+          "edits": 6007,
+          "words": 81036,
+          "items": 7320,
+          "units": 7320,
+          "wer": 7.412754825016042
+        },
+        "gigaspeech_cleaned": {
+          "edits": 26235,
+          "words": 393529,
+          "items": 18386,
+          "units": 18386,
+          "wer": 6.666598903765669
+        },
+        "spgispeech": {
+          "edits": 22148,
+          "words": 968557,
+          "items": 39338,
+          "units": 39338,
+          "wer": 2.2867007310875866
+        },
+        "urgent2024": {
+          "edits": 1261,
+          "words": 17858,
+          "items": 959,
+          "units": 959,
+          "wer": 7.061261059469145
+        }
+      }
+    },
+    "extra": {
+      "items": 826,
+      "words": 5747,
+      "edits": 3672,
+      "micro": 63.8942056725248,
+      "macro": 51.235654888931656,
+      "domains": 7,
+      "per_domain": {
+        "monsoon_en_in": {
+          "edits": 3,
+          "words": 5,
+          "items": 1,
+          "units": 1,
+          "wer": 60.0
+        },
+        "librispeech_test_clean": {
+          "edits": 4,
+          "words": 15,
+          "items": 4,
+          "units": 4,
+          "wer": 26.666666666666668
+        },
+        "librispeech_test_other": {
+          "edits": 38,
+          "words": 76,
+          "items": 11,
+          "units": 11,
+          "wer": 50.0
+        },
+        "ami_cleaned": {
+          "edits": 969,
+          "words": 1312,
+          "items": 395,
+          "units": 395,
+          "wer": 73.85670731707317
+        },
+        "gigaspeech_cleaned": {
+          "edits": 2173,
+          "words": 3614,
+          "items": 371,
+          "units": 371,
+          "wer": 60.12728278915329
+        },
+        "spgispeech": {
+          "edits": 7,
+          "words": 38,
+          "items": 3,
+          "units": 3,
+          "wer": 18.421052631578945
+        },
+        "urgent2024": {
+          "edits": 478,
+          "words": 687,
+          "items": 41,
+          "units": 41,
+          "wer": 69.5778748180495
+        }
+      }
+    }
+  },
+  "masked": {
+    "full": {
+      "items": 75443,
+      "words": 1654518,
+      "edits": 64812,
+      "micro": 3.917273792125562,
+      "macro": 4.833518874723162,
+      "domains": 9,
+      "per_domain": {
+        "earnings22_cleaned_aa_chunked": {
+          "edits": 881,
+          "words": 15396,
+          "items": 341,
+          "units": 6,
+          "wer": 5.7222655235126005
+        },
+        "monsoon_en_in": {
+          "edits": 1652,
+          "words": 48869,
+          "items": 2102,
+          "units": 2102,
+          "wer": 3.380466144181383
+        },
+        "voxpopuli_cleaned_aa": {
+          "edits": 523,
+          "words": 17781,
+          "items": 628,
+          "units": 628,
+          "wer": 2.9413418817839263
+        },
+        "librispeech_test_clean": {
+          "edits": 656,
+          "words": 53000,
+          "items": 2620,
+          "units": 2620,
+          "wer": 1.2377358490566037
+        },
+        "librispeech_test_other": {
+          "edits": 1520,
+          "words": 52841,
+          "items": 2939,
+          "units": 2939,
+          "wer": 2.87655419087451
+        },
+        "ami_cleaned": {
+          "edits": 6976,
+          "words": 82348,
+          "items": 7715,
+          "units": 7715,
+          "wer": 8.47136542478263
+        },
+        "gigaspeech_cleaned": {
+          "edits": 28457,
+          "words": 397143,
+          "items": 18757,
+          "units": 18757,
+          "wer": 7.165429077183785
+        },
+        "spgispeech": {
+          "edits": 22405,
+          "words": 968595,
+          "items": 39341,
+          "units": 39341,
+          "wer": 2.3131442966358486
+        },
+        "urgent2024": {
+          "edits": 1742,
+          "words": 18545,
+          "items": 1000,
+          "units": 1000,
+          "wer": 9.393367484497169
+        }
+      }
+    },
+    "old5k": {
+      "items": 5000,
+      "words": 111818,
+      "edits": 4524,
+      "micro": 4.045860237171118,
+      "macro": 4.218599108665999,
+      "domains": 9,
+      "per_domain": {
+        "earnings22_cleaned_aa_chunked": {
+          "edits": 881,
+          "words": 15396,
+          "items": 341,
+          "units": 6,
+          "wer": 5.7222655235126005
+        },
+        "monsoon_en_in": {
+          "edits": 458,
+          "words": 13462,
+          "items": 582,
+          "units": 582,
+          "wer": 3.4021690684890804
+        },
+        "voxpopuli_cleaned_aa": {
+          "edits": 481,
+          "words": 16463,
+          "items": 582,
+          "units": 582,
+          "wer": 2.921703213266112
+        },
+        "librispeech_test_clean": {
+          "edits": 139,
+          "words": 11816,
+          "items": 583,
+          "units": 583,
+          "wer": 1.1763710223425863
+        },
+        "librispeech_test_other": {
+          "edits": 270,
+          "words": 10502,
+          "items": 582,
+          "units": 582,
+          "wer": 2.5709388687868975
+        },
+        "ami_cleaned": {
+          "edits": 438,
+          "words": 6514,
+          "items": 583,
+          "units": 583,
+          "wer": 6.723979121891312
+        },
+        "gigaspeech_cleaned": {
+          "edits": 729,
+          "words": 12351,
+          "items": 583,
+          "units": 583,
+          "wer": 5.902356084527568
+        },
+        "spgispeech": {
+          "edits": 343,
+          "words": 14345,
+          "items": 582,
+          "units": 582,
+          "wer": 2.391077030324155
+        },
+        "urgent2024": {
+          "edits": 785,
+          "words": 10969,
+          "items": 582,
+          "units": 582,
+          "wer": 7.1565320448536776
+        }
+      }
+    },
+    "outside5k": {
+      "items": 70443,
+      "words": 1542700,
+      "edits": 60288,
+      "micro": 3.9079535878654306,
+      "macro": 5.192245721497356,
+      "domains": 8,
+      "per_domain": {
+        "monsoon_en_in": {
+          "edits": 1194,
+          "words": 35407,
+          "items": 1520,
+          "units": 1520,
+          "wer": 3.372214533849239
+        },
+        "voxpopuli_cleaned_aa": {
+          "edits": 42,
+          "words": 1318,
+          "items": 46,
+          "units": 46,
+          "wer": 3.1866464339908953
+        },
+        "librispeech_test_clean": {
+          "edits": 517,
+          "words": 41184,
+          "items": 2037,
+          "units": 2037,
+          "wer": 1.2553418803418803
+        },
+        "librispeech_test_other": {
+          "edits": 1250,
+          "words": 42339,
+          "items": 2357,
+          "units": 2357,
+          "wer": 2.952360707621814
+        },
+        "ami_cleaned": {
+          "edits": 6538,
+          "words": 75834,
+          "items": 7132,
+          "units": 7132,
+          "wer": 8.621462668460058
+        },
+        "gigaspeech_cleaned": {
+          "edits": 27728,
+          "words": 384792,
+          "items": 18174,
+          "units": 18174,
+          "wer": 7.205971018108484
+        },
+        "spgispeech": {
+          "edits": 22062,
+          "words": 954250,
+          "items": 38759,
+          "units": 38759,
+          "wer": 2.3119727534713124
+        },
+        "urgent2024": {
+          "edits": 957,
+          "words": 7576,
+          "items": 418,
+          "units": 418,
+          "wer": 12.631995776135163
+        }
+      }
+    },
+    "unseen_group": {
+      "items": 21622,
+      "words": 526870,
+      "edits": 14954,
+      "micro": 2.8382713003207622,
+      "macro": 5.400649525346126,
+      "domains": 7,
+      "per_domain": {
+        "monsoon_en_in": {
+          "edits": 1194,
+          "words": 35407,
+          "items": 1520,
+          "units": 1520,
+          "wer": 3.372214533849239
+        },
+        "voxpopuli_cleaned_aa": {
+          "edits": 3,
+          "words": 45,
+          "items": 2,
+          "units": 2,
+          "wer": 6.666666666666667
+        },
+        "librispeech_test_clean": {
+          "edits": 5,
+          "words": 551,
+          "items": 23,
+          "units": 23,
+          "wer": 0.9074410163339384
+        },
+        "librispeech_test_other": {
+          "edits": 7,
+          "words": 382,
+          "items": 14,
+          "units": 14,
+          "wer": 1.832460732984293
+        },
+        "gigaspeech_cleaned": {
+          "edits": 1451,
+          "words": 14549,
+          "items": 566,
+          "units": 566,
+          "wer": 9.973194033954224
+        },
+        "spgispeech": {
+          "edits": 11337,
+          "words": 468360,
+          "items": 19079,
+          "units": 19079,
+          "wer": 2.4205739174993592
+        },
+        "urgent2024": {
+          "edits": 957,
+          "words": 7576,
+          "items": 418,
+          "units": 418,
+          "wer": 12.631995776135163
+        }
+      }
+    },
+    "dev": {
+      "items": 74617,
+      "words": 1648771,
+      "edits": 61135,
+      "micro": 3.707913348791312,
+      "macro": 4.395035769165611,
+      "domains": 9,
+      "per_domain": {
+        "earnings22_cleaned_aa_chunked": {
+          "edits": 881,
+          "words": 15396,
+          "items": 341,
+          "units": 6,
+          "wer": 5.7222655235126005
+        },
+        "monsoon_en_in": {
+          "edits": 1649,
+          "words": 48864,
+          "items": 2101,
+          "units": 2101,
+          "wer": 3.3746725605762933
+        },
+        "voxpopuli_cleaned_aa": {
+          "edits": 523,
+          "words": 17781,
+          "items": 628,
+          "units": 628,
+          "wer": 2.9413418817839263
+        },
+        "librispeech_test_clean": {
+          "edits": 652,
+          "words": 52985,
+          "items": 2616,
+          "units": 2616,
+          "wer": 1.2305369444182317
+        },
+        "librispeech_test_other": {
+          "edits": 1480,
+          "words": 52765,
+          "items": 2928,
+          "units": 2928,
+          "wer": 2.804889604851701
+        },
+        "ami_cleaned": {
+          "edits": 6007,
+          "words": 81036,
+          "items": 7320,
+          "units": 7320,
+          "wer": 7.412754825016042
+        },
+        "gigaspeech_cleaned": {
+          "edits": 26281,
+          "words": 393529,
+          "items": 18386,
+          "units": 18386,
+          "wer": 6.678288004187747
+        },
+        "spgispeech": {
+          "edits": 22398,
+          "words": 968557,
+          "items": 39338,
+          "units": 39338,
+          "wer": 2.3125123250361104
+        },
+        "urgent2024": {
+          "edits": 1264,
+          "words": 17858,
+          "items": 959,
+          "units": 959,
+          "wer": 7.078060253107851
+        }
+      }
+    },
+    "extra": {
+      "items": 826,
+      "words": 5747,
+      "edits": 3677,
+      "micro": 63.9812075865669,
+      "macro": 51.623453383507886,
+      "domains": 7,
+      "per_domain": {
+        "monsoon_en_in": {
+          "edits": 3,
+          "words": 5,
+          "items": 1,
+          "units": 1,
+          "wer": 60.0
+        },
+        "librispeech_test_clean": {
+          "edits": 4,
+          "words": 15,
+          "items": 4,
+          "units": 4,
+          "wer": 26.666666666666668
+        },
+        "librispeech_test_other": {
+          "edits": 40,
+          "words": 76,
+          "items": 11,
+          "units": 11,
+          "wer": 52.63157894736842
+        },
+        "ami_cleaned": {
+          "edits": 969,
+          "words": 1312,
+          "items": 395,
+          "units": 395,
+          "wer": 73.85670731707317
+        },
+        "gigaspeech_cleaned": {
+          "edits": 2176,
+          "words": 3614,
+          "items": 371,
+          "units": 371,
+          "wer": 60.21029330381849
+        },
+        "spgispeech": {
+          "edits": 7,
+          "words": 38,
+          "items": 3,
+          "units": 3,
+          "wer": 18.421052631578945
+        },
+        "urgent2024": {
+          "edits": 478,
+          "words": 687,
+          "items": 41,
+          "units": 41,
+          "wer": 69.5778748180495
+        }
+      }
+    }
+  },
+  "always": {
+    "full": {
+      "items": 75443,
+      "words": 1654518,
+      "edits": 64543,
+      "micro": 3.9010152805832274,
+      "macro": 4.8336229029425795,
+      "domains": 9,
+      "per_domain": {
+        "earnings22_cleaned_aa_chunked": {
+          "edits": 881,
+          "words": 15396,
+          "items": 341,
+          "units": 6,
+          "wer": 5.7222655235126005
+        },
+        "monsoon_en_in": {
+          "edits": 1680,
+          "words": 48869,
+          "items": 2102,
+          "units": 2102,
+          "wer": 3.4377621805234404
+        },
+        "voxpopuli_cleaned_aa": {
+          "edits": 470,
+          "words": 17781,
+          "items": 628,
+          "units": 628,
+          "wer": 2.6432709071480796
+        },
+        "librispeech_test_clean": {
+          "edits": 632,
+          "words": 53000,
+          "items": 2620,
+          "units": 2620,
+          "wer": 1.1924528301886792
+        },
+        "librispeech_test_other": {
+          "edits": 1497,
+          "words": 52841,
+          "items": 2939,
+          "units": 2939,
+          "wer": 2.833027384038909
+        },
+        "ami_cleaned": {
+          "edits": 6976,
+          "words": 82348,
+          "items": 7715,
+          "units": 7715,
+          "wer": 8.47136542478263
+        },
+        "gigaspeech_cleaned": {
+          "edits": 28469,
+          "words": 397143,
+          "items": 18757,
+          "units": 18757,
+          "wer": 7.168450658830698
+        },
+        "spgispeech": {
+          "edits": 22130,
+          "words": 968595,
+          "items": 39341,
+          "units": 39341,
+          "wer": 2.2847526571993457
+        },
+        "urgent2024": {
+          "edits": 1808,
+          "words": 18545,
+          "items": 1000,
+          "units": 1000,
+          "wer": 9.74925856025883
+        }
+      }
+    },
+    "old5k": {
+      "items": 5000,
+      "words": 111818,
+      "edits": 4510,
+      "micro": 4.03333989160958,
+      "macro": 4.2198875205193485,
+      "domains": 9,
+      "per_domain": {
+        "earnings22_cleaned_aa_chunked": {
+          "edits": 881,
+          "words": 15396,
+          "items": 341,
+          "units": 6,
+          "wer": 5.7222655235126005
+        },
+        "monsoon_en_in": {
+          "edits": 463,
+          "words": 13462,
+          "items": 582,
+          "units": 582,
+          "wer": 3.4393106522062102
+        },
+        "voxpopuli_cleaned_aa": {
+          "edits": 433,
+          "words": 16463,
+          "items": 582,
+          "units": 582,
+          "wer": 2.6301403146449616
+        },
+        "librispeech_test_clean": {
+          "edits": 132,
+          "words": 11816,
+          "items": 583,
+          "units": 583,
+          "wer": 1.1171293161814488
+        },
+        "librispeech_test_other": {
+          "edits": 269,
+          "words": 10502,
+          "items": 582,
+          "units": 582,
+          "wer": 2.561416872976576
+        },
+        "ami_cleaned": {
+          "edits": 438,
+          "words": 6514,
+          "items": 583,
+          "units": 583,
+          "wer": 6.723979121891312
+        },
+        "gigaspeech_cleaned": {
+          "edits": 742,
+          "words": 12351,
+          "items": 583,
+          "units": 583,
+          "wer": 6.007610719779775
+        },
+        "spgispeech": {
+          "edits": 338,
+          "words": 14345,
+          "items": 582,
+          "units": 582,
+          "wer": 2.3562216800278843
+        },
+        "urgent2024": {
+          "edits": 814,
+          "words": 10969,
+          "items": 582,
+          "units": 582,
+          "wer": 7.4209134834533685
+        }
+      }
+    },
+    "outside5k": {
+      "items": 70443,
+      "words": 1542700,
+      "edits": 60033,
+      "micro": 3.8914241265314056,
+      "macro": 5.198769038987884,
+      "domains": 8,
+      "per_domain": {
+        "monsoon_en_in": {
+          "edits": 1217,
+          "words": 35407,
+          "items": 1520,
+          "units": 1520,
+          "wer": 3.43717344028017
+        },
+        "voxpopuli_cleaned_aa": {
+          "edits": 37,
+          "words": 1318,
+          "items": 46,
+          "units": 46,
+          "wer": 2.8072837632776935
+        },
+        "librispeech_test_clean": {
+          "edits": 500,
+          "words": 41184,
+          "items": 2037,
+          "units": 2037,
+          "wer": 1.214063714063714
+        },
+        "librispeech_test_other": {
+          "edits": 1228,
+          "words": 42339,
+          "items": 2357,
+          "units": 2357,
+          "wer": 2.9003991591676703
+        },
+        "ami_cleaned": {
+          "edits": 6538,
+          "words": 75834,
+          "items": 7132,
+          "units": 7132,
+          "wer": 8.621462668460058
+        },
+        "gigaspeech_cleaned": {
+          "edits": 27727,
+          "words": 384792,
+          "items": 18174,
+          "units": 18174,
+          "wer": 7.205711137445685
+        },
+        "spgispeech": {
+          "edits": 21792,
+          "words": 954250,
+          "items": 38759,
+          "units": 38759,
+          "wer": 2.2836782813728056
+        },
+        "urgent2024": {
+          "edits": 994,
+          "words": 7576,
+          "items": 418,
+          "units": 418,
+          "wer": 13.12038014783527
+        }
+      }
+    },
+    "unseen_group": {
+      "items": 21622,
+      "words": 526870,
+      "edits": 14932,
+      "micro": 2.834095697230816,
+      "macro": 5.242112148728076,
+      "domains": 7,
+      "per_domain": {
+        "monsoon_en_in": {
+          "edits": 1217,
+          "words": 35407,
+          "items": 1520,
+          "units": 1520,
+          "wer": 3.43717344028017
+        },
+        "voxpopuli_cleaned_aa": {
+          "edits": 2,
+          "words": 45,
+          "items": 2,
+          "units": 2,
+          "wer": 4.444444444444445
+        },
+        "librispeech_test_clean": {
+          "edits": 5,
+          "words": 551,
+          "items": 23,
+          "units": 23,
+          "wer": 0.9074410163339384
+        },
+        "librispeech_test_other": {
+          "edits": 9,
+          "words": 382,
+          "items": 14,
+          "units": 14,
+          "wer": 2.356020942408377
+        },
+        "gigaspeech_cleaned": {
+          "edits": 1459,
+          "words": 14549,
+          "items": 566,
+          "units": 566,
+          "wer": 10.028180630971201
+        },
+        "spgispeech": {
+          "edits": 11246,
+          "words": 468360,
+          "items": 19079,
+          "units": 19079,
+          "wer": 2.4011444188231272
+        },
+        "urgent2024": {
+          "edits": 994,
+          "words": 7576,
+          "items": 418,
+          "units": 418,
+          "wer": 13.12038014783527
+        }
+      }
+    },
+    "dev": {
+      "items": 74617,
+      "words": 1648771,
+      "edits": 60876,
+      "micro": 3.6922046785150884,
+      "macro": 4.397897249324173,
+      "domains": 9,
+      "per_domain": {
+        "earnings22_cleaned_aa_chunked": {
+          "edits": 881,
+          "words": 15396,
+          "items": 341,
+          "units": 6,
+          "wer": 5.7222655235126005
+        },
+        "monsoon_en_in": {
+          "edits": 1677,
+          "words": 48864,
+          "items": 2101,
+          "units": 2101,
+          "wer": 3.4319744597249504
+        },
+        "voxpopuli_cleaned_aa": {
+          "edits": 470,
+          "words": 17781,
+          "items": 628,
+          "units": 628,
+          "wer": 2.6432709071480796
+        },
+        "librispeech_test_clean": {
+          "edits": 628,
+          "words": 52985,
+          "items": 2616,
+          "units": 2616,
+          "wer": 1.1852411059733887
+        },
+        "librispeech_test_other": {
+          "edits": 1459,
+          "words": 52765,
+          "items": 2928,
+          "units": 2928,
+          "wer": 2.7650904955936704
+        },
+        "ami_cleaned": {
+          "edits": 6007,
+          "words": 81036,
+          "items": 7320,
+          "units": 7320,
+          "wer": 7.412754825016042
+        },
+        "gigaspeech_cleaned": {
+          "edits": 26300,
+          "words": 393529,
+          "items": 18386,
+          "units": 18386,
+          "wer": 6.683116110883823
+        },
+        "spgispeech": {
+          "edits": 22123,
+          "words": 968557,
+          "items": 39338,
+          "units": 39338,
+          "wer": 2.2841195716927345
+        },
+        "urgent2024": {
+          "edits": 1331,
+          "words": 17858,
+          "items": 959,
+          "units": 959,
+          "wer": 7.4532422443722695
+        }
+      }
+    },
+    "extra": {
+      "items": 826,
+      "words": 5747,
+      "edits": 3667,
+      "micro": 63.807203758482686,
+      "macro": 51.19904901839031,
+      "domains": 7,
+      "per_domain": {
+        "monsoon_en_in": {
+          "edits": 3,
+          "words": 5,
+          "items": 1,
+          "units": 1,
+          "wer": 60.0
+        },
+        "librispeech_test_clean": {
+          "edits": 4,
+          "words": 15,
+          "items": 4,
+          "units": 4,
+          "wer": 26.666666666666668
+        },
+        "librispeech_test_other": {
+          "edits": 38,
+          "words": 76,
+          "items": 11,
+          "units": 11,
+          "wer": 50.0
+        },
+        "ami_cleaned": {
+          "edits": 969,
+          "words": 1312,
+          "items": 395,
+          "units": 395,
+          "wer": 73.85670731707317
+        },
+        "gigaspeech_cleaned": {
+          "edits": 2169,
+          "words": 3614,
+          "items": 371,
+          "units": 371,
+          "wer": 60.016602102933035
+        },
+        "spgispeech": {
+          "edits": 7,
+          "words": 38,
+          "items": 3,
+          "units": 3,
+          "wer": 18.421052631578945
+        },
+        "urgent2024": {
+          "edits": 477,
+          "words": 687,
+          "items": 41,
+          "units": 41,
+          "wer": 69.43231441048034
+        }
+      }
+    }
+  }
+}

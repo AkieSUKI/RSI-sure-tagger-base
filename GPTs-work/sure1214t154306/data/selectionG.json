@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-14T17:14:40.784965+08:00",
+  "overlap": {
+    "sample_id": 0,
+    "pcm": 0,
+    "parent": 0
+  },
+  "source": "data/selectionB.json",
+  "quota": {
+    "sp_edit": 208,
+    "giga_know": 304
+  },
+  "n": 512,
+  "hours": 1.1276947222222227,
+  "changed": 512,
+  "missing": 0,
+  "train_sha": "55d90157f53a36efe224e1ee47212264b50d6e0adc438e17ce8dff02a5dbb5cd"
+}

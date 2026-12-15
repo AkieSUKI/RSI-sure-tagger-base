@@ -1,0 +1,98 @@
+[
+  {
+    "type": "decode",
+    "name": "dd-0",
+    "phase": "dev",
+    "lanes": 2,
+    "rank": 0,
+    "tag": "dd",
+    "models": [
+      "Ds192",
+      "Du192"
+    ]
+  },
+  {
+    "type": "decode",
+    "name": "dd-1",
+    "phase": "dev",
+    "lanes": 2,
+    "rank": 1,
+    "tag": "dd",
+    "models": [
+      "Ds192",
+      "Du192"
+    ]
+  },
+  {
+    "type": "decode",
+    "name": "dd-2",
+    "phase": "dev",
+    "lanes": 2,
+    "rank": 2,
+    "tag": "dd",
+    "models": [
+      "Ds192",
+      "Du192"
+    ]
+  },
+  {
+    "type": "decode",
+    "name": "dd-3",
+    "phase": "dev",
+    "lanes": 2,
+    "rank": 3,
+    "tag": "dd",
+    "models": [
+      "Ds192",
+      "Du192"
+    ]
+  },
+  {
+    "type": "decode",
+    "name": "dd-4",
+    "phase": "dev",
+    "lanes": 2,
+    "rank": 4,
+    "tag": "dd",
+    "models": [
+      "Ds192",
+      "Du192"
+    ]
+  },
+  {
+    "type": "decode",
+    "name": "dd-5",
+    "phase": "dev",
+    "lanes": 2,
+    "rank": 5,
+    "tag": "dd",
+    "models": [
+      "Ds192",
+      "Du192"
+    ]
+  },
+  {
+    "type": "decode",
+    "name": "dd-6",
+    "phase": "dev",
+    "lanes": 2,
+    "rank": 6,
+    "tag": "dd",
+    "models": [
+      "Ds192",
+      "Du192"
+    ]
+  },
+  {
+    "type": "decode",
+    "name": "dd-7",
+    "phase": "dev",
+    "lanes": 2,
+    "rank": 7,
+    "tag": "dd",
+    "models": [
+      "Ds192",
+      "Du192"
+    ]
+  }
+]

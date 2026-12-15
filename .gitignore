@@ -1,6 +1,13 @@
 /runs/
 /runtime/
-/GPTs-work/
+/GPTs-work/*/weights/
+/GPTs-work/*/cache/
+/GPTs-work/*/tmp/
+/GPTs-work/*/jobs/*/
+/GPTs-work/**/*.jsonl
+/GPTs-work/**/*.plan
+/GPTs-work/**/*.so
+/GPTs-work/**/*.lock
 __pycache__/
 *.py[cod]
 .pytest_cache/

@@ -1,0 +1,30 @@
+[
+  {
+    "name": "train-bs",
+    "model": "Bs",
+    "config": "data/B.json",
+    "type": "train",
+    "weight": "sure"
+  },
+  {
+    "name": "train-bu",
+    "model": "Bu",
+    "config": "data/B.json",
+    "type": "train",
+    "weight": "uniform"
+  },
+  {
+    "name": "train-cs",
+    "model": "Cs",
+    "config": "data/C.json",
+    "type": "train",
+    "weight": "sure"
+  },
+  {
+    "name": "train-cu",
+    "model": "Cu",
+    "config": "data/C.json",
+    "type": "train",
+    "weight": "uniform"
+  }
+]

@@ -1,0 +1,83 @@
+{
+  "items": 74617,
+  "edits": 59775,
+  "reference_words": 1648771,
+  "corpus_wer": 0.03625427667031989,
+  "micro_wer": 0.03625427667031989,
+  "macro_wer_9_datasets": 0.04733184102951252,
+  "per_dataset": {
+    "earnings22_cleaned_aa_chunked": {
+      "edits": 1062,
+      "reference_words": 15396,
+      "units": 6,
+      "items": 341,
+      "wer": 0.06897895557287607
+    },
+    "monsoon_en_in": {
+      "edits": 1776,
+      "reference_words": 48864,
+      "units": 2101,
+      "items": 2101,
+      "wer": 0.036345776031434185
+    },
+    "voxpopuli_cleaned_aa": {
+      "edits": 585,
+      "reference_words": 17781,
+      "units": 628,
+      "items": 628,
+      "wer": 0.03290028682301333
+    },
+    "librispeech_test_clean": {
+      "edits": 634,
+      "reference_words": 52985,
+      "units": 2616,
+      "items": 2616,
+      "wer": 0.011965650655845993
+    },
+    "librispeech_test_other": {
+      "edits": 1531,
+      "reference_words": 52765,
+      "units": 2928,
+      "items": 2928,
+      "wer": 0.029015445844783473
+    },
+    "ami_cleaned": {
+      "edits": 6217,
+      "reference_words": 81036,
+      "units": 7320,
+      "items": 7320,
+      "wer": 0.07671898909126808
+    },
+    "gigaspeech_cleaned": {
+      "edits": 27031,
+      "reference_words": 393529,
+      "units": 18386,
+      "items": 18386,
+      "wer": 0.0686887116324337
+    },
+    "spgispeech": {
+      "edits": 19488,
+      "reference_words": 968557,
+      "units": 39338,
+      "items": 39338,
+      "wer": 0.020120653714752978
+    },
+    "urgent2024": {
+      "edits": 1451,
+      "reference_words": 17858,
+      "units": 959,
+      "items": 959,
+      "wer": 0.08125209989920484
+    }
+  },
+  "dataset_count": 9,
+  "normalization": "frozen hf_open_asr EnglishTextNormalizer; kaldialign merge_compounds=True",
+  "earnings22": "concatenate by parent_id/chunk_index; count official parent GT once",
+  "delta_pp": {
+    "macro_wer_9_datasets": 0.2209264822563596,
+    "micro_wer": -0.2600118512516292
+  },
+  "delta_edits": -4287,
+  "sha": "a70275fd7be0747d013c989287d897bef7f2211be6d46928ccb2cc573b824345",
+  "time": "2026-12-14T17:39:40.014251+08:00"
+}

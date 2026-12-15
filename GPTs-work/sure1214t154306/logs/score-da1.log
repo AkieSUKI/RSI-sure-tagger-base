@@ -1,0 +1,10 @@
+As160 dev 63192 5.161970682053955 3.8326729424522874 {'macro_wer_9_datasets': 0.6497130613590627, 'micro_wer': -0.05276657583133115}
+ami_cleaned 8.8269 1163
+earnings22_cleaned_aa_chunked 7.5734 243
+gigaspeech_cleaned 7.3004 2267
+librispeech_test_clean 1.2721 21
+librispeech_test_other 3.0854 102
+monsoon_en_in 3.9477 234
+spgispeech 2.0337 -5273
+urgent2024 8.9932 301
+voxpopuli_cleaned_aa 3.425 72

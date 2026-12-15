@@ -1,0 +1,218 @@
+{
+  "start": "2026-12-14T12:13:22.564505+08:00",
+  "end": "2026-12-14T12:13:31.189620+08:00",
+  "seed": 1214120531,
+  "quota": {
+    "monsoon_en_in": 582,
+    "voxpopuli_cleaned_aa": 582,
+    "librispeech_test_clean": 583,
+    "librispeech_test_other": 582,
+    "ami_cleaned": 583,
+    "gigaspeech_cleaned": 583,
+    "spgispeech": 582,
+    "urgent2024": 582,
+    "earnings22_cleaned_aa_chunked": 341
+  },
+  "bins": [
+    2,
+    4,
+    6,
+    10,
+    15,
+    20,
+    30
+  ],
+  "strata": {
+    "earnings22_cleaned_aa_chunked": {
+      "total": {
+        "6": 219,
+        "2": 26,
+        "4": 25,
+        "1": 13,
+        "3": 35,
+        "5": 23
+      },
+      "take": {
+        "6": 219,
+        "2": 26,
+        "4": 25,
+        "1": 13,
+        "3": 35,
+        "5": 23
+      }
+    },
+    "monsoon_en_in": {
+      "total": {
+        "0": 52,
+        "4": 1116,
+        "1": 175,
+        "2": 230,
+        "3": 525,
+        "5": 3
+      },
+      "take": {
+        "0": 14,
+        "4": 309,
+        "1": 49,
+        "2": 64,
+        "3": 145,
+        "5": 1
+      }
+    },
+    "voxpopuli_cleaned_aa": {
+      "total": {
+        "7": 3,
+        "6": 49,
+        "5": 84,
+        "4": 174,
+        "3": 259,
+        "2": 59
+      },
+      "take": {
+        "7": 3,
+        "6": 45,
+        "5": 78,
+        "4": 161,
+        "3": 240,
+        "2": 55
+      }
+    },
+    "librispeech_test_clean": {
+      "total": {
+        "7": 9,
+        "6": 83,
+        "5": 147,
+        "4": 375,
+        "3": 649,
+        "2": 587,
+        "1": 730,
+        "0": 36
+      },
+      "take": {
+        "7": 2,
+        "6": 18,
+        "5": 33,
+        "4": 83,
+        "3": 145,
+        "2": 131,
+        "1": 163,
+        "0": 8
+      }
+    },
+    "librispeech_test_other": {
+      "total": {
+        "7": 7,
+        "6": 39,
+        "5": 126,
+        "4": 317,
+        "3": 742,
+        "2": 686,
+        "1": 963,
+        "0": 48
+      },
+      "take": {
+        "7": 1,
+        "6": 8,
+        "5": 25,
+        "4": 63,
+        "3": 148,
+        "2": 136,
+        "1": 191,
+        "0": 10
+      }
+    },
+    "ami_cleaned": {
+      "total": {
+        "6": 9,
+        "5": 24,
+        "4": 198,
+        "3": 1067,
+        "2": 1396,
+        "1": 2446,
+        "0": 2180
+      },
+      "take": {
+        "6": 1,
+        "5": 2,
+        "4": 16,
+        "3": 85,
+        "2": 111,
+        "1": 195,
+        "0": 173
+      }
+    },
+    "gigaspeech_cleaned": {
+      "total": {
+        "6": 2,
+        "5": 79,
+        "4": 3255,
+        "3": 6936,
+        "2": 3525,
+        "1": 3056,
+        "0": 1533
+      },
+      "take": {
+        "6": 0,
+        "5": 2,
+        "4": 103,
+        "3": 220,
+        "2": 112,
+        "1": 97,
+        "0": 49
+      }
+    },
+    "spgispeech": {
+      "total": {
+        "5": 52,
+        "4": 14265,
+        "3": 19982,
+        "2": 5039
+      },
+      "take": {
+        "5": 1,
+        "4": 211,
+        "3": 296,
+        "2": 74
+      }
+    },
+    "urgent2024": {
+      "total": {
+        "4": 60,
+        "3": 690,
+        "2": 117,
+        "1": 92
+      },
+      "take": {
+        "4": 36,
+        "3": 419,
+        "2": 71,
+        "1": 56
+      }
+    }
+  },
+  "units": 4665,
+  "parents": {
+    "4482968": 66,
+    "4475604": 61,
+    "4483046": 57,
+    "4468919_trimmed": 51,
+    "4471586": 62,
+    "4474955": 44
+  },
+  "sources": {
+    "tags_test": 5000
+  },
+  "hours": 11.893613350694459,
+  "source_hash": {
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/data/dev.jsonl": "abc223cdad3a0a10f9853895b511e1d5c52c67f71272af43dcb91b0a07f27690",
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/evaluator/audit_manifest.jsonl": "a737a5611210845273d44a0f5f2e18097182d3cdb7721c2cf6e8d691d165e350",
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/data/test_metadata.jsonl": "b610cc57cc02a2446c48aa1c0c9021940eae9a627ab5b3d63b23d36f81233188",
+    "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/reference/dev_fit_k12_v2/dev_assignments.jsonl": "bf8cf610203c7f90fe20cb7776f4dbe8b067e84d33d579fa397602cee677022a"
+  },
+  "hashes": {
+    "dev": "0a97c7585894b7cd38f6c98d8765709efe2fc27af0e3f7cd43bee8904871b4a1",
+    "test": "0a97c7585894b7cd38f6c98d8765709efe2fc27af0e3f7cd43bee8904871b4a1",
+    "meta": "b0f8c85a2b68449502778699b035d358d9ddd16417e8d263d43920a5cbb53edf",
+    "tags": "fe6ab2ff3877d7235908f07866de23e6dad964b8a067f486164d4bca944ec7a2"
+  }
+}

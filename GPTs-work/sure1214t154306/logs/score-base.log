@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/GPTs-work/sure1214t154306/code/score.py", line 69, in <module>
+    evaluate(rows,pred,model,phase)
+  File "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/GPTs-work/sure1214t154306/code/score.py", line 19, in evaluate
+    assert len(rows)==len(pred) and set(pred)=={x['sample_id'] for x in rows}
+AssertionError

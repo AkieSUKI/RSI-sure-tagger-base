@@ -1,0 +1,2 @@
+2026-12-14T17:26:27.295178+08:00 Es180 {'n': 461373440, 'vs_base': 93102551, 'uniform_vs_base': 94396337, 'between': 25811847, 'relative_l2': 0.000573680427764249, 'uniform_relative_l2': 0.0005841887465653805, 'cosine': 0.9274206620144019, 'matrices': 80, 'diff_matrices': 80}
+2026-12-14T17:26:43.228345+08:00 Gs32 {'n': 461373440, 'vs_base': 66233976, 'uniform_vs_base': 66214288, 'between': 30815667, 'relative_l2': 0.0003011077395986084, 'uniform_relative_l2': 0.00030454412193813485, 'cosine': 0.8284779391459248, 'matrices': 80, 'diff_matrices': 80}

@@ -1,0 +1,8 @@
+Name                                     | queue      | CreationTime        | Status    | CPU | Mem | GPU | duration   | jobDesc               | reason | project         
+job-179722480445488855581-huifei-wang-sx | pdgpu-k100 | 2026-12-14 13:06:44 | Completed | 12  | 60G | 1   | 0d0h7m56s  | s5k1214120531-prompt  |        | english-curation
+job-179722394631977490367-huifei-wang-sx | pdgpu-k100 | 2026-12-14 12:52:26 | Completed | 12  | 60G | 1   | 0d0h16m32s | s5k1214120531-joint   |        | english-curation
+job-179722348200119355951-huifei-wang-sx | pdgpu-k100 | 2026-12-14 12:44:42 | Completed | 12  | 60G | 1   | 0d0h14m13s | s5k1214120531-beam    |        | english-curation
+job-179722347730751915792-huifei-wang-sx | pdgpu-k100 | 2026-12-14 12:44:37 | Completed | 12  | 60G | 1   | 0d0h9m30s  | s5k1214120531-context |        | english-curation
+job-179722253706967424222-huifei-wang-sx | pdgpu-k100 | 2026-12-14 12:28:57 | Completed | 12  | 60G | 1   | 0d0h9m31s  | s5k1214120531-fast    |        | english-curation
+job-179722252672439914447-huifei-wang-sx | pdgpu-k100 | 2026-12-14 12:28:47 | Completed | 12  | 60G | 1   | 0d0h8m16s  | s5k1214120531-slow    |        | english-curation
+job-179722243754908825437-huifei-wang-sx | pdgpu-k100 | 2026-12-14 12:27:18 | Completed | 12  | 60G | 1   | 0d0h8m31s  | s5k1214120531-pad     |        | english-curation

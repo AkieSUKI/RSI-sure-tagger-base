@@ -1,0 +1,28 @@
+[
+  {
+    "type": "decode",
+    "name": "da2-0",
+    "phase": "dev",
+    "lanes": 2,
+    "rank": 0,
+    "tag": "da2",
+    "models": [
+      "As384",
+      "Au384",
+      "Au160"
+    ]
+  },
+  {
+    "type": "decode",
+    "name": "da2-1",
+    "phase": "dev",
+    "lanes": 2,
+    "rank": 1,
+    "tag": "da2",
+    "models": [
+      "As384",
+      "Au384",
+      "Au160"
+    ]
+  }
+]

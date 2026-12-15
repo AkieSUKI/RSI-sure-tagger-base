@@ -1,0 +1,106 @@
+[
+  {
+    "type": "decode",
+    "name": "de-0",
+    "phase": "dev",
+    "lanes": 2,
+    "rank": 0,
+    "tag": "de",
+    "models": [
+      "Es180",
+      "Gs32",
+      "Eu180"
+    ]
+  },
+  {
+    "type": "decode",
+    "name": "de-1",
+    "phase": "dev",
+    "lanes": 2,
+    "rank": 1,
+    "tag": "de",
+    "models": [
+      "Es180",
+      "Gs32",
+      "Eu180"
+    ]
+  },
+  {
+    "type": "decode",
+    "name": "de-2",
+    "phase": "dev",
+    "lanes": 2,
+    "rank": 2,
+    "tag": "de",
+    "models": [
+      "Es180",
+      "Gs32",
+      "Eu180"
+    ]
+  },
+  {
+    "type": "decode",
+    "name": "de-3",
+    "phase": "dev",
+    "lanes": 2,
+    "rank": 3,
+    "tag": "de",
+    "models": [
+      "Es180",
+      "Gs32",
+      "Eu180"
+    ]
+  },
+  {
+    "type": "decode",
+    "name": "de-4",
+    "phase": "dev",
+    "lanes": 2,
+    "rank": 4,
+    "tag": "de",
+    "models": [
+      "Es180",
+      "Gs32",
+      "Eu180"
+    ]
+  },
+  {
+    "type": "decode",
+    "name": "de-5",
+    "phase": "dev",
+    "lanes": 2,
+    "rank": 5,
+    "tag": "de",
+    "models": [
+      "Es180",
+      "Gs32",
+      "Eu180"
+    ]
+  },
+  {
+    "type": "decode",
+    "name": "de-6",
+    "phase": "dev",
+    "lanes": 2,
+    "rank": 6,
+    "tag": "de",
+    "models": [
+      "Es180",
+      "Gs32",
+      "Eu180"
+    ]
+  },
+  {
+    "type": "decode",
+    "name": "de-7",
+    "phase": "dev",
+    "lanes": 2,
+    "rank": 7,
+    "tag": "de",
+    "models": [
+      "Es180",
+      "Gs32",
+      "Eu180"
+    ]
+  }
+]

@@ -1,0 +1,44 @@
+{
+  "counts": {
+    "count": 75443,
+    "route": 48070,
+    "raw": 9555,
+    "normalized": 3650
+  },
+  "routes": {
+    "earnings22_cleaned_aa_chunked": {
+      "context": 341
+    },
+    "monsoon_en_in": {
+      "consensus": 511,
+      "joint": 1591
+    },
+    "voxpopuli_cleaned_aa": {
+      "joint": 602,
+      "consensus": 26
+    },
+    "librispeech_test_clean": {
+      "joint": 2537,
+      "consensus": 83
+    },
+    "librispeech_test_other": {
+      "joint": 2457,
+      "consensus": 482
+    },
+    "ami_cleaned": {
+      "context": 7715
+    },
+    "gigaspeech_cleaned": {
+      "joint": 9249,
+      "consensus": 9508
+    },
+    "spgispeech": {
+      "joint": 31335,
+      "consensus": 8006
+    },
+    "urgent2024": {
+      "consensus": 701,
+      "joint": 299
+    }
+  }
+}

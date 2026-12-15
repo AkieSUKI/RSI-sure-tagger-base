@@ -1,0 +1,2 @@
+R11_always 4.219887520519349 4.03333989160958 4510 111818
+{'seed': 1214120535, 'reps': 2000, 'within_domain_counts': Counter({'librispeech_test_clean': 567, 'voxpopuli_cleaned_aa': 557, 'librispeech_test_other': 501, 'spgispeech': 467, 'monsoon_en_in': 439, 'gigaspeech_cleaned': 266, 'urgent2024': 185}), 'actual': 4.164737158491541, 'permuted_mean': 4.1946710085345815, 'permuted_p025': 4.174275772548604, 'permuted_p975': 4.214810364088381, 'at_or_better': 1}

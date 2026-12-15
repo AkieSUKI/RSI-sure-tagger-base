@@ -1,0 +1,10 @@
+base test 67669 4.945897966121968 4.089952481629091 {'macro_wer_9_datasets': 0.0, 'micro_wer': 0.0}
+ami_cleaned 8.3317 0
+earnings22_cleaned_aa_chunked 5.9951 0
+gigaspeech_cleaned 7.2143 0
+librispeech_test_clean 1.2396 0
+librispeech_test_other 2.9636 0
+monsoon_en_in 3.4746 0
+spgispeech 2.5788 0
+urgent2024 9.6953 0
+voxpopuli_cleaned_aa 3.0201 0

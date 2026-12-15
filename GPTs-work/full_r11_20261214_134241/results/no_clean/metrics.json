@@ -1,0 +1,84 @@
+{
+  "items": 75443,
+  "edits": 66681,
+  "reference_words": 1654518,
+  "corpus_wer": 0.04030237205034941,
+  "micro_wer": 0.04030237205034941,
+  "macro_wer_9_datasets": 0.048090428768805225,
+  "per_dataset": {
+    "earnings22_cleaned_aa_chunked": {
+      "edits": 881,
+      "reference_words": 15396,
+      "units": 6,
+      "items": 341,
+      "wer": 0.057222655235126006
+    },
+    "monsoon_en_in": {
+      "edits": 1662,
+      "reference_words": 48869,
+      "units": 2102,
+      "items": 2102,
+      "wer": 0.03400929014303546
+    },
+    "voxpopuli_cleaned_aa": {
+      "edits": 465,
+      "reference_words": 17781,
+      "units": 628,
+      "items": 628,
+      "wer": 0.026151510038805465
+    },
+    "librispeech_test_clean": {
+      "edits": 632,
+      "reference_words": 53000,
+      "units": 2620,
+      "items": 2620,
+      "wer": 0.011924528301886792
+    },
+    "librispeech_test_other": {
+      "edits": 1494,
+      "reference_words": 52841,
+      "units": 2939,
+      "items": 2939,
+      "wer": 0.028273499744516567
+    },
+    "ami_cleaned": {
+      "edits": 6976,
+      "reference_words": 82348,
+      "units": 7715,
+      "items": 7715,
+      "wer": 0.0847136542478263
+    },
+    "gigaspeech_cleaned": {
+      "edits": 28408,
+      "reference_words": 397143,
+      "units": 18757,
+      "items": 18757,
+      "wer": 0.07153090952125557
+    },
+    "spgispeech": {
+      "edits": 24424,
+      "reference_words": 968595,
+      "units": 39341,
+      "items": 39341,
+      "wer": 0.025215905512623954
+    },
+    "urgent2024": {
+      "edits": 1739,
+      "reference_words": 18545,
+      "units": 1000,
+      "items": 1000,
+      "wer": 0.09377190617417093
+    }
+  },
+  "dataset_count": 9,
+  "normalization": "frozen hf_open_asr EnglishTextNormalizer; kaldialign merge_compounds=True",
+  "earnings22": "concatenate by parent_id/chunk_index; count official parent GT once",
+  "score_s": 18.16467523574829,
+  "finished": "2026-12-14T14:07:08.973901+08:00",
+  "method": {
+    "elapsed": 14.755822658538818,
+    "changed": 1329,
+    "mode": "SPGISpeech rule disabled"
+  },
+  "sha": "8b258db8b04aaefdb4af939ecac571c07a037b5a1ffc0023ce8f84317d3b9579"
+}

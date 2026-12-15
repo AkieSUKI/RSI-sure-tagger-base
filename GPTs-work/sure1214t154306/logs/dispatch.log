@@ -1,0 +1,27 @@
+2026-12-14T16:15:39.342342+08:00 next [{'name': 'train-bs', 'model': 'Bs', 'config': 'data/B.json', 'type': 'train', 'weight': 'sure'}]
+sure1214t154306-train-bs 0 2026-12-14T16:15:48.692529+08:00
+['job-179723614840836821698-huifei-wang-sx']
+2026-12-14T16:16:23.048556+08:00 next [{'name': 'train-bu', 'model': 'Bu', 'config': 'data/B.json', 'type': 'train', 'weight': 'uniform'}]
+sure1214t154306-train-bu 0 2026-12-14T16:16:31.845411+08:00
+['job-179723619157095023173-huifei-wang-sx']
+2026-12-14T16:16:42.436978+08:00 next [{'name': 'train-cs', 'model': 'Cs', 'config': 'data/C.json', 'type': 'train', 'weight': 'sure'}, {'name': 'train-cu', 'model': 'Cu', 'config': 'data/C.json', 'type': 'train', 'weight': 'uniform'}]
+sure1214t154306-train-cs 0 2026-12-14T16:16:55.876386+08:00
+sure1214t154306-train-cu 0 2026-12-14T16:16:55.913240+08:00
+['job-179723621053972454012-huifei-wang-sx', 'job-179723621063700598554-huifei-wang-sx']
+2026-12-14T16:17:07.125293+08:00 next [{'type': 'decode', 'name': 'da2-2', 'phase': 'dev', 'lanes': 2, 'rank': 2, 'tag': 'da2', 'models': ['As384', 'Au384', 'Au160']}]
+sure1214t154306-da2-2 0 2026-12-14T16:17:16.397683+08:00
+['job-179723623608715800674-huifei-wang-sx']
+2026-12-14T16:17:52.278061+08:00 next [{'type': 'decode', 'name': 'da2-3', 'phase': 'dev', 'lanes': 2, 'rank': 3, 'tag': 'da2', 'models': ['As384', 'Au384', 'Au160']}]
+sure1214t154306-da2-3 0 2026-12-14T16:18:03.567348+08:00
+['job-179723628318559167694-huifei-wang-sx']
+2026-12-14T16:19:57.432467+08:00 next [{'type': 'decode', 'name': 'da2-4', 'phase': 'dev', 'lanes': 2, 'rank': 4, 'tag': 'da2', 'models': ['As384', 'Au384', 'Au160']}]
+sure1214t154306-da2-4 0 2026-12-14T16:20:08.869313+08:00
+['job-179723640603906380780-huifei-wang-sx']
+2026-12-14T16:20:55.720628+08:00 next [{'type': 'decode', 'name': 'da2-5', 'phase': 'dev', 'lanes': 2, 'rank': 5, 'tag': 'da2', 'models': ['As384', 'Au384', 'Au160']}]
+sure1214t154306-da2-5 0 2026-12-14T16:21:03.864152+08:00
+['job-179723646352587615182-huifei-wang-sx']
+2026-12-14T16:21:13.934861+08:00 next [{'type': 'decode', 'name': 'da2-6', 'phase': 'dev', 'lanes': 2, 'rank': 6, 'tag': 'da2', 'models': ['As384', 'Au384', 'Au160']}, {'type': 'decode', 'name': 'da2-7', 'phase': 'dev', 'lanes': 2, 'rank': 7, 'tag': 'da2', 'models': ['As384', 'Au384', 'Au160']}]
+sure1214t154306-da2-6 0 2026-12-14T16:21:21.663706+08:00
+sure1214t154306-da2-7 0 2026-12-14T16:21:21.732723+08:00
+['job-179723648139325563581-huifei-wang-sx', 'job-179723648146132333873-huifei-wang-sx']
+2026-12-14T16:21:21.767296+08:00 scheduled

@@ -1,0 +1,85 @@
+{
+  "items": 5000,
+  "edits": 4638,
+  "reference_words": 111818,
+  "corpus_wer": 0.041478116224579226,
+  "micro_wer": 0.041478116224579226,
+  "macro_wer_9_datasets": 0.04324323018071429,
+  "per_dataset": {
+    "earnings22_cleaned_aa_chunked": {
+      "edits": 923,
+      "reference_words": 15396,
+      "units": 6,
+      "items": 341,
+      "wer": 0.059950636528968565
+    },
+    "monsoon_en_in": {
+      "edits": 455,
+      "reference_words": 13462,
+      "units": 582,
+      "items": 582,
+      "wer": 0.033798841182588024
+    },
+    "voxpopuli_cleaned_aa": {
+      "edits": 492,
+      "reference_words": 16463,
+      "units": 582,
+      "items": 582,
+      "wer": 0.02988519710866792
+    },
+    "librispeech_test_clean": {
+      "edits": 141,
+      "reference_words": 11816,
+      "units": 583,
+      "items": 583,
+      "wer": 0.011932972241029113
+    },
+    "librispeech_test_other": {
+      "edits": 275,
+      "reference_words": 10502,
+      "units": 582,
+      "items": 582,
+      "wer": 0.02618548847838507
+    },
+    "ami_cleaned": {
+      "edits": 448,
+      "reference_words": 6514,
+      "units": 583,
+      "items": 583,
+      "wer": 0.06877494626957323
+    },
+    "gigaspeech_cleaned": {
+      "edits": 739,
+      "reference_words": 12351,
+      "units": 583,
+      "items": 583,
+      "wer": 0.05983321188567727
+    },
+    "spgispeech": {
+      "edits": 344,
+      "reference_words": 14345,
+      "units": 582,
+      "items": 582,
+      "wer": 0.023980481003834087
+    },
+    "urgent2024": {
+      "edits": 821,
+      "reference_words": 10969,
+      "units": 582,
+      "items": 582,
+      "wer": 0.07484729692770535
+    }
+  },
+  "dataset_count": 9,
+  "normalization": "frozen hf_open_asr EnglishTextNormalizer; kaldialign merge_compounds=True",
+  "earnings22": "concatenate by parent_id/chunk_index; count official parent GT once",
+  "start": "2026-12-14T12:19:04.553951+08:00",
+  "end": "2026-12-14T12:19:19.956939+08:00",
+  "score_s": 15.402987241744995,
+  "method": {
+    "mode": "always",
+    "changed": 16,
+    "inference_s": 0.18944215774536133
+  },
+  "sha": "d952098f82a9d312850cef9ad1d2dc962b803c5e61e7d891a884ceb7bc37559f"
+}

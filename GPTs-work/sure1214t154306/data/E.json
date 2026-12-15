@@ -1,0 +1,15 @@
+{
+  "seed": 121415,
+  "batch": 16,
+  "steps": 180,
+  "file": "data/trainE.jsonl",
+  "sha": "68e5be8c66509a77c6a7cf30c9f7da10993e8d6ec8fc87a558fb3a5eef50bdaf",
+  "lr": 1.15e-06,
+  "warmup": 12,
+  "save": [
+    180
+  ],
+  "regex": "thinker\\.model\\.layers\\.(?:[6-9]|1[0-9]|2[0-5])\\.(?:self_attn\\.[qvo]_proj|mlp\\.down_proj)\\.weight",
+  "tensors": 80,
+  "sources": "fe7411b233c7d1a9e96ca96cc38653ec52a76fb5105389ad1b9be3b6e0791ee0"
+}

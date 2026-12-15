@@ -1,0 +1,2 @@
+2026-12-14T16:22:14.451161+08:00 Bs224 {'n': 461373440, 'vs_base': 109540571, 'uniform_vs_base': 110830383, 'between': 38257510, 'relative_l2': 0.0007645202091253586, 'uniform_relative_l2': 0.0007782871884556752, 'cosine': 0.89918581847711, 'matrices': 80, 'diff_matrices': 80}
+2026-12-14T16:22:21.858502+08:00 Cs224 {'n': 226492416, 'vs_base': 83106055, 'uniform_vs_base': 83726029, 'between': 34868436, 'relative_l2': 0.001479963854601493, 'uniform_relative_l2': 0.0014966323586507715, 'cosine': 0.8861531880464302, 'matrices': 72, 'diff_matrices': 72}

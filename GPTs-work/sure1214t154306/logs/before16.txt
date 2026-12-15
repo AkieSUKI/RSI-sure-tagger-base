@@ -1,0 +1,13 @@
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Name                                     | queue      | CreationTime        | Status  | CPU | Mem  | GPU | duration   | jobDesc                 | reason | project         
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+job-179723648146132333873-huifei-wang-sx | pdgpu-k100 | 2026-12-14 16:21:21 | Running | 12  | 60G  | 1   | 0d0h23m3s  | sure1214t154306-da2-7   |        | english-curation
+job-179723648139325563581-huifei-wang-sx | pdgpu-k100 | 2026-12-14 16:21:21 | Running | 12  | 60G  | 1   | 0d0h23m2s  | sure1214t154306-da2-6   |        | english-curation
+job-179723646352587615182-huifei-wang-sx | pdgpu-k100 | 2026-12-14 16:21:04 | Running | 12  | 60G  | 1   | 0d0h23m20s | sure1214t154306-da2-5   |        | english-curation
+job-179723640603906380780-huifei-wang-sx | pdgpu-k100 | 2026-12-14 16:20:09 | Running | 12  | 60G  | 1   | 0d0h24m15s | sure1214t154306-da2-4   |        | english-curation
+job-179723628318559167694-huifei-wang-sx | pdgpu-k100 | 2026-12-14 16:18:03 | Running | 12  | 60G  | 1   | 0d0h26m21s | sure1214t154306-da2-3   |        | english-curation
+job-179723623608715800674-huifei-wang-sx | pdgpu-k100 | 2026-12-14 16:17:16 | Running | 12  | 60G  | 1   | 0d0h27m8s  | sure1214t154306-da2-2   |        | english-curation
+job-179723615927815009320-huifei-wang-sx | pdgpu-k100 | 2026-12-14 16:15:59 | Running | 14  | 112G | 1   | 0d0h28m25s | rsi5k-r1-packed-1gpu-v6 |        | english-curation
+job-179723537717686093213-huifei-wang-sx | pdgpu-k100 | 2026-12-14 16:02:57 | Running | 12  | 60G  | 1   | 0d0h41m27s | sure1214t154306-da2-1   |        | english-curation
+job-179723537708958264123-huifei-wang-sx | pdgpu-k100 | 2026-12-14 16:02:57 | Running | 12  | 60G  | 1   | 0d0h41m27s | sure1214t154306-da2-0   |        | english-curation
+

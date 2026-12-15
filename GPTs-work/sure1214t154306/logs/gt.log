@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/GPTs-work/sure1214t154306/code/gt.py", line 5, in <module>
+    if k!='metadata':assert pool['inputs'][str(P/Path(v['path']).name)]==v['sha256']
+KeyError: '/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/upstream_teachers/stratified_1m_versions/20261210_speaker_filter/before_pool/train_metadata_1m.jsonl.report.json'

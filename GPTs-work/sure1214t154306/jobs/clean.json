@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-14T18:22:25.804993+08:00",
+  "registered": 64,
+  "states": {
+    "Completed": 60,
+    "Terminated": 3,
+    "Canceled": 1
+  },
+  "active": 0,
+  "stop": true,
+  "review_checks": 3,
+  "latest": "clean"
+}

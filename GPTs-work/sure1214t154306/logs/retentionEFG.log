@@ -1,0 +1,12 @@
+Es180 ami_cleaned {'repeat_ref': 887, 'repeat_ref_kept': 882, 'know_ref': 216, 'know_ref_kept': 209, 'repeat_extra': 219, 'repeat_extra_kept': 193, 'know_extra': 14, 'know_extra_kept': 11}
+Es180 spgispeech {'know_ref': 161, 'know_ref_kept': 156, 'repeat_extra': 2742, 'repeat_extra_kept': 2407, 'know_extra': 1396, 'know_extra_kept': 625, 'repeat_ref': 446, 'repeat_ref_kept': 440}
+Es180 gigaspeech_cleaned {'know_ref': 968, 'know_ref_kept': 955, 'repeat_ref': 1958, 'repeat_ref_kept': 1937, 'repeat_extra': 338, 'repeat_extra_kept': 315, 'know_extra': 58, 'know_extra_kept': 56}
+Es180 monsoon_en_in {'repeat_extra': 33, 'repeat_extra_kept': 26, 'repeat_ref': 267, 'repeat_ref_kept': 267, 'know_ref': 45, 'know_ref_kept': 44, 'know_extra': 6, 'know_extra_kept': 6}
+Fs224 ami_cleaned {'repeat_ref': 887, 'repeat_ref_kept': 883, 'know_ref': 216, 'know_ref_kept': 215, 'repeat_extra': 219, 'repeat_extra_kept': 208, 'know_extra': 14, 'know_extra_kept': 13}
+Fs224 spgispeech {'know_ref': 161, 'know_ref_kept': 160, 'repeat_extra': 2742, 'repeat_extra_kept': 2186, 'know_extra': 1396, 'know_extra_kept': 1292, 'repeat_ref': 446, 'repeat_ref_kept': 443}
+Fs224 gigaspeech_cleaned {'know_ref': 968, 'know_ref_kept': 968, 'repeat_ref': 1958, 'repeat_ref_kept': 1945, 'repeat_extra': 338, 'repeat_extra_kept': 328, 'know_extra': 58, 'know_extra_kept': 58}
+Fs224 monsoon_en_in {'repeat_extra': 33, 'repeat_extra_kept': 29, 'repeat_ref': 267, 'repeat_ref_kept': 266, 'know_ref': 45, 'know_ref_kept': 45, 'know_extra': 6, 'know_extra_kept': 6}
+Gs32 ami_cleaned {'repeat_ref': 887, 'repeat_ref_kept': 685, 'know_ref': 216, 'know_ref_kept': 156, 'repeat_extra': 219, 'repeat_extra_kept': 118, 'know_extra': 14, 'know_extra_kept': 8}
+Gs32 spgispeech {'know_ref': 161, 'know_ref_kept': 154, 'repeat_extra': 2742, 'repeat_extra_kept': 177, 'know_extra': 1396, 'know_extra_kept': 46, 'repeat_ref': 446, 'repeat_ref_kept': 408}
+Gs32 gigaspeech_cleaned {'know_ref': 968, 'know_ref_kept': 770, 'repeat_ref': 1958, 'repeat_ref_kept': 1393, 'repeat_extra': 338, 'repeat_extra_kept': 190, 'know_extra': 58, 'know_extra_kept': 42}
+Gs32 monsoon_en_in {'repeat_extra': 33, 'repeat_extra_kept': 18, 'repeat_ref': 267, 'repeat_ref_kept': 246, 'know_ref': 45, 'know_ref_kept': 42, 'know_extra': 6, 'know_extra_kept': 5}

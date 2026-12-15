@@ -1,0 +1,84 @@
+{
+  "items": 5000,
+  "edits": 4510,
+  "reference_words": 111818,
+  "corpus_wer": 0.040333398916095796,
+  "micro_wer": 0.040333398916095796,
+  "macro_wer_9_datasets": 0.04219887520519349,
+  "per_dataset": {
+    "earnings22_cleaned_aa_chunked": {
+      "edits": 881,
+      "reference_words": 15396,
+      "units": 6,
+      "items": 341,
+      "wer": 0.057222655235126006
+    },
+    "monsoon_en_in": {
+      "edits": 463,
+      "reference_words": 13462,
+      "units": 582,
+      "items": 582,
+      "wer": 0.0343931065220621
+    },
+    "voxpopuli_cleaned_aa": {
+      "edits": 433,
+      "reference_words": 16463,
+      "units": 582,
+      "items": 582,
+      "wer": 0.026301403146449614
+    },
+    "librispeech_test_clean": {
+      "edits": 132,
+      "reference_words": 11816,
+      "units": 583,
+      "items": 583,
+      "wer": 0.01117129316181449
+    },
+    "librispeech_test_other": {
+      "edits": 269,
+      "reference_words": 10502,
+      "units": 582,
+      "items": 582,
+      "wer": 0.025614168729765758
+    },
+    "ami_cleaned": {
+      "edits": 438,
+      "reference_words": 6514,
+      "units": 583,
+      "items": 583,
+      "wer": 0.06723979121891312
+    },
+    "gigaspeech_cleaned": {
+      "edits": 742,
+      "reference_words": 12351,
+      "units": 583,
+      "items": 583,
+      "wer": 0.06007610719779775
+    },
+    "spgispeech": {
+      "edits": 338,
+      "reference_words": 14345,
+      "units": 582,
+      "items": 582,
+      "wer": 0.023562216800278844
+    },
+    "urgent2024": {
+      "edits": 814,
+      "reference_words": 10969,
+      "units": 582,
+      "items": 582,
+      "wer": 0.07420913483453369
+    }
+  },
+  "dataset_count": 9,
+  "normalization": "frozen hf_open_asr EnglishTextNormalizer; kaldialign merge_compounds=True",
+  "earnings22": "concatenate by parent_id/chunk_index; count official parent GT once",
+  "start": "2026-12-14T13:11:02.304976+08:00",
+  "end": "2026-12-14T13:11:17.700938+08:00",
+  "score_s": 15.39594316482544,
+  "method": {
+    "view": "joint",
+    "inference_s": 0.39994215965270996
+  },
+  "sha": "f987557b86f6e934eb079171937ee2c95fc51a361f961a7e5df5a673a7f6af82"
+}

@@ -1,0 +1,64 @@
+{
+  "total": {
+    "equal": 73956,
+    "delta": -402,
+    "better": 668,
+    "worse": 484
+  },
+  "domains": {
+    "earnings22_cleaned_aa_chunked": {
+      "equal": 2,
+      "delta": -7,
+      "better": 3,
+      "worse": 1
+    },
+    "monsoon_en_in": {
+      "equal": 2054,
+      "delta": 22,
+      "worse": 23,
+      "better": 25
+    },
+    "voxpopuli_cleaned_aa": {
+      "equal": 603,
+      "delta": -5,
+      "better": 12,
+      "worse": 13
+    },
+    "librispeech_test_clean": {
+      "equal": 2601,
+      "delta": -11,
+      "better": 13,
+      "worse": 6
+    },
+    "librispeech_test_other": {
+      "equal": 2897,
+      "delta": -5,
+      "better": 22,
+      "worse": 20
+    },
+    "ami_cleaned": {
+      "equal": 7575,
+      "delta": -29,
+      "better": 78,
+      "worse": 62
+    },
+    "gigaspeech_cleaned": {
+      "equal": 18446,
+      "delta": -31,
+      "worse": 142,
+      "better": 169
+    },
+    "spgispeech": {
+      "equal": 38819,
+      "delta": -340,
+      "better": 324,
+      "worse": 198
+    },
+    "urgent2024": {
+      "equal": 959,
+      "delta": 4,
+      "better": 22,
+      "worse": 19
+    }
+  }
+}

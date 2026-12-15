@@ -1,0 +1,10 @@
+Dev monitoring only, incomplete, duration biased Fs224 36553 2026-12-14T17:46:12.033426+08:00
+ami_cleaned {'units': 1691, 'edits': 1750, 'words': 24276, 'delta': -19, 'improved': 36, 'worse': 20} -0.078
+earnings22_cleaned_aa_chunked {'units': 6, 'edits': 928, 'words': 15396, 'delta': 5, 'improved': 2, 'worse': 3} 0.032
+gigaspeech_cleaned {'units': 7583, 'edits': 14698, 'words': 216334, 'delta': -37, 'improved': 102, 'worse': 66} -0.017
+librispeech_test_clean {'units': 1099, 'edits': 366, 'words': 32439, 'delta': -9, 'improved': 9, 'worse': 3} -0.028
+librispeech_test_other {'units': 1074, 'edits': 743, 'words': 28890, 'delta': -14, 'improved': 13, 'worse': 9} -0.048
+monsoon_en_in {'units': 1400, 'edits': 1367, 'words': 38964, 'delta': -9, 'improved': 30, 'worse': 19} -0.023
+spgispeech {'units': 22631, 'edits': 16140, 'words': 645266, 'delta': -657, 'improved': 602, 'worse': 150} -0.102
+urgent2024 {'units': 303, 'edits': 500, 'words': 6558, 'delta': 3, 'improved': 6, 'worse': 6} 0.046
+voxpopuli_cleaned_aa {'units': 431, 'edits': 429, 'words': 14023, 'delta': 4, 'improved': 15, 'worse': 17} 0.029

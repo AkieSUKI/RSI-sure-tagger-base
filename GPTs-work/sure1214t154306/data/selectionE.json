@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-14T16:56:24.188886+08:00",
+  "overlap": {
+    "sample_id": 0,
+    "pcm": 0,
+    "parent": 0
+  },
+  "sources_sha": "fe7411b233c7d1a9e96ca96cc38653ec52a76fb5105389ad1b9be3b6e0791ee0",
+  "quota": {
+    "sp_edit": 192,
+    "sp_keep": 256,
+    "giga_know": 384,
+    "giga_rep": 384,
+    "giga_restore": 416,
+    "vox_restore": 416,
+    "libri_keep": 192,
+    "giga_keep": 160,
+    "vox_keep": 160,
+    "long_keep": 320
+  },
+  "n": 2880,
+  "hours": 7.408491475694471,
+  "changed": 2880,
+  "missing": 0,
+  "train_sha": "68e5be8c66509a77c6a7cf30c9f7da10993e8d6ec8fc87a558fb3a5eef50bdaf"
+}

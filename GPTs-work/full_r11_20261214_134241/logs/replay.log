@@ -1,0 +1,3 @@
+R11 {'elapsed': 0.9348337650299072, 'mode': 'main', 'routes': {'context': 924, 'joint': 2982, 'consensus': 1094}, 'matched_5k': 5000} 2026-12-14T13:52:12.143251+08:00
+R10_mask {'elapsed': 2.219222068786621, 'mode': 'mask', 'routes': {'context': 924, 'consensus': 4076}, 'matched_5k': 5000} 2026-12-14T13:52:14.368910+08:00
+R11_always {'elapsed': 0.4087347984313965, 'mode': 'always', 'routes': {'context': 924, 'joint': 4076}, 'matched_5k': 5000} 2026-12-14T13:52:14.782058+08:00

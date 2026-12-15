@@ -1,0 +1,4 @@
+As384 ami_cleaned {'repeat_ref': 887, 'repeat_ref_kept': 645, 'know_ref': 216, 'know_ref_kept': 137, 'repeat_extra': 219, 'repeat_extra_kept': 113, 'know_extra': 14, 'know_extra_kept': 7}
+As384 spgispeech {'know_ref': 161, 'know_ref_kept': 153, 'repeat_extra': 2742, 'repeat_extra_kept': 22, 'know_extra': 1396, 'know_extra_kept': 2, 'repeat_ref': 446, 'repeat_ref_kept': 387}
+As384 gigaspeech_cleaned {'know_ref': 968, 'know_ref_kept': 688, 'repeat_ref': 1958, 'repeat_ref_kept': 1359, 'repeat_extra': 338, 'repeat_extra_kept': 195, 'know_extra': 58, 'know_extra_kept': 31}
+As384 monsoon_en_in {'repeat_extra': 33, 'repeat_extra_kept': 13, 'repeat_ref': 267, 'repeat_ref_kept': 201, 'know_ref': 45, 'know_ref_kept': 30, 'know_extra': 6, 'know_extra_kept': 3}

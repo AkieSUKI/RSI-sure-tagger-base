@@ -1,0 +1,2 @@
+2026-12-14T16:04:07.205326+08:00 As160 {'n': 461373440, 'vs_base': 178010494, 'uniform_vs_base': 179091806, 'between': 75738735, 'relative_l2': 0.0016624029154967874, 'uniform_relative_l2': 0.0016795195103150042, 'cosine': 0.8885633529674091, 'matrices': 80, 'diff_matrices': 80}
+2026-12-14T16:04:23.000138+08:00 As384 {'n': 461373440, 'vs_base': 190693822, 'uniform_vs_base': 191987276, 'between': 83054103, 'relative_l2': 0.0018747356427316819, 'uniform_relative_l2': 0.001896499072799749, 'cosine': 0.8892541455636116, 'matrices': 80, 'diff_matrices': 80}

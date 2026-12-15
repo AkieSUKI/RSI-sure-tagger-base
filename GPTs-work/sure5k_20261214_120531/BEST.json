@@ -1,0 +1,56 @@
+{
+  "single": "R11",
+  "fusion": "F3",
+  "model": "/hpc_stor01/project/ezkws/ai-aps/qwen3_asr/pretrained_models/Qwen3-ASR-1.7B",
+  "policy": {
+    "mask": false,
+    "names": [
+      "R0",
+      "pad",
+      "slow",
+      "fast",
+      "context",
+      "joint"
+    ],
+    "routes": {
+      "context": 924,
+      "joint": 2982,
+      "consensus": 1094
+    },
+    "inference_s": 1.3408701419830322
+  },
+  "entry": "code/replay.py",
+  "scene_policy": "code/scene.py",
+  "acoustic_gate": {
+    "fields": [
+      "dnsmos_sig",
+      "snr_db",
+      "speaker_overlap",
+      "multi_speaker",
+      "any_external_noise"
+    ],
+    "min_sig": 3.25,
+    "min_snr": 10,
+    "require_all_flags_false": true,
+    "missing": "consensus",
+    "consensus_weights": [
+      1.22,
+      1,
+      0.84,
+      0.84
+    ],
+    "scene_override": [
+      "ami_cleaned",
+      "earnings22_cleaned_aa_chunked"
+    ]
+  },
+  "fusion_weights": "cache/F2_models.json",
+  "fusion_scale": 0.2,
+  "control": "R10_mask",
+  "single_prediction_sha256": "f9e337bc2956c4886bbe4185c9ae7dfa5c855b5134e3ef03429de1ea64f32e3a",
+  "fusion_prediction_sha256": "16253b8b4b69e01b3c2be0f20e21655fe1bf1b74a6900284ae6d4aff726a859b",
+  "scorer": "f2afcdde7c4942f427516a0d71a4ea5d0551e9106718810a69e3754fa513a9dc",
+  "kaldialign": "0.12.0",
+  "python": "3.10.12 (main, Dec  2 2026, 15:13:05) [GCC 11.4.0]",
+  "results": "results/R11"
+}

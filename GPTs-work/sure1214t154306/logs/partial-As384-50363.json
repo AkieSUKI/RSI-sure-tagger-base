@@ -1,0 +1,72 @@
+{
+  "at": "2026-12-14T16:39:25.415595+08:00",
+  "coverage": 50363,
+  "units": 50112,
+  "partial": true,
+  "datasets": {
+    "monsoon_en_in": {
+      "sure": 1716,
+      "uniform": 1729,
+      "words": 43032,
+      "changed": 74,
+      "fewer": 43,
+      "more": 31
+    },
+    "voxpopuli_cleaned_aa": {
+      "sure": 561,
+      "uniform": 573,
+      "words": 15152,
+      "changed": 28,
+      "fewer": 19,
+      "more": 9
+    },
+    "librispeech_test_clean": {
+      "sure": 468,
+      "uniform": 477,
+      "words": 38021,
+      "changed": 17,
+      "fewer": 11,
+      "more": 6
+    },
+    "librispeech_test_other": {
+      "sure": 1040,
+      "uniform": 1035,
+      "words": 36144,
+      "changed": 46,
+      "fewer": 22,
+      "more": 24
+    },
+    "ami_cleaned": {
+      "sure": 3563,
+      "uniform": 3537,
+      "words": 40799,
+      "changed": 97,
+      "fewer": 43,
+      "more": 54
+    },
+    "gigaspeech_cleaned": {
+      "sure": 21025,
+      "uniform": 21022,
+      "words": 284435,
+      "changed": 321,
+      "fewer": 163,
+      "more": 158
+    },
+    "spgispeech": {
+      "sure": 15727,
+      "uniform": 15711,
+      "words": 795031,
+      "changed": 472,
+      "fewer": 228,
+      "more": 244
+    },
+    "urgent2024": {
+      "sure": 988,
+      "uniform": 995,
+      "words": 11225,
+      "changed": 31,
+      "fewer": 16,
+      "more": 15
+    }
+  }
+}

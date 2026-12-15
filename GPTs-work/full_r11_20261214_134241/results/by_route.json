@@ -1,0 +1,83 @@
+{
+  "context": {
+    "R0": {
+      "items": 8056,
+      "errors": 7784,
+      "words": 97744
+    },
+    "R11": {
+      "items": 8056,
+      "errors": 7857,
+      "words": 97744
+    },
+    "masked": {
+      "items": 8056,
+      "errors": 7857,
+      "words": 97744
+    },
+    "always": {
+      "items": 8056,
+      "errors": 7857,
+      "words": 97744
+    },
+    "no_clean": {
+      "items": 8056,
+      "errors": 7857,
+      "words": 97744
+    }
+  },
+  "consensus": {
+    "R0": {
+      "items": 19317,
+      "errors": 23415,
+      "words": 412254
+    },
+    "R11": {
+      "items": 19317,
+      "errors": 22610,
+      "words": 412254
+    },
+    "masked": {
+      "items": 19317,
+      "errors": 22610,
+      "words": 412254
+    },
+    "always": {
+      "items": 19317,
+      "errors": 22741,
+      "words": 412254
+    },
+    "no_clean": {
+      "items": 19317,
+      "errors": 23107,
+      "words": 412254
+    }
+  },
+  "joint": {
+    "R0": {
+      "items": 48070,
+      "errors": 36470,
+      "words": 1144520
+    },
+    "R11": {
+      "items": 48070,
+      "errors": 33945,
+      "words": 1144520
+    },
+    "masked": {
+      "items": 48070,
+      "errors": 34345,
+      "words": 1144520
+    },
+    "always": {
+      "items": 48070,
+      "errors": 33945,
+      "words": 1144520
+    },
+    "no_clean": {
+      "items": 48070,
+      "errors": 35717,
+      "words": 1144520
+    }
+  }
+}

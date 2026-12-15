@@ -1,0 +1,177 @@
+2026-12-14T18:03:11.254603+08:00 scored base remaining ['Fs224', 'Fu224', 'Es180', 'Eu180', 'Ds192', 'Du192', 'Bs224', 'Bu224', 'Cs224', 'Cu224', 'Gs32', 'Gu32', 'As384', 'Au384', 'As160', 'Au160']
+Fs224 test 66550 4.924597405174801 4.022319491235514 {'macro_wer_9_datasets': -0.02130056094716698, 'micro_wer': -0.06763299039357698}
+ami_cleaned 8.2831 -40
+earnings22_cleaned_aa_chunked 6.0275 5
+gigaspeech_cleaned 7.2019 -49
+librispeech_test_clean 1.2151 -13
+librispeech_test_other 2.9125 -27
+monsoon_en_in 3.4725 -1
+spgispeech 2.4759 -997
+urgent2024 9.6846 -2
+voxpopuli_cleaned_aa 3.0482 5
+2026-12-14T18:05:31.548454+08:00 scored Fs224 remaining ['Fu224', 'Es180', 'Eu180', 'Ds192', 'Du192', 'Bs224', 'Bu224', 'Cs224', 'Cu224', 'Gs32', 'Gu32', 'As384', 'Au384', 'As160', 'Au160']
+Fu224 test 66615 4.925451289172089 4.026248127853551 {'macro_wer_9_datasets': -0.020446676949879145, 'micro_wer': -0.06370435377554065}
+ami_cleaned 8.2746 -47
+earnings22_cleaned_aa_chunked 6.034 6
+gigaspeech_cleaned 7.204 -41
+librispeech_test_clean 1.2151 -13
+librispeech_test_other 2.9182 -24
+monsoon_en_in 3.4807 3
+spgispeech 2.4818 -939
+urgent2024 9.7061 2
+voxpopuli_cleaned_aa 3.0145 -1
+2026-12-14T18:06:05.553339+08:00 scored Fu224 remaining ['Es180', 'Eu180', 'Ds192', 'Du192', 'Bs224', 'Bu224', 'Cs224', 'Cu224', 'Gs32', 'Gu32', 'As384', 'Au384', 'As160', 'Au160']
+Es180 test 66552 4.992365599086641 4.022440372362223 {'macro_wer_9_datasets': 0.04646763296467307, 'micro_wer': -0.0675121092668679}
+ami_cleaned 8.4143 68
+earnings22_cleaned_aa_chunked 5.9626 -5
+gigaspeech_cleaned 7.2551 162
+librispeech_test_clean 1.1698 -37
+librispeech_test_other 2.9182 -24
+monsoon_en_in 3.6035 63
+spgispeech 2.4314 -1428
+urgent2024 9.9596 49
+voxpopuli_cleaned_aa 3.2169 35
+2026-12-14T18:06:49.339227+08:00 scored Es180 remaining ['Eu180', 'Ds192', 'Du192', 'Bs224', 'Bu224', 'Cs224', 'Cu224', 'Gs32', 'Gu32', 'As384', 'Au384', 'As160', 'Au160']
+Eu180 test 66755 5.002054401388316 4.034709806723166 {'macro_wer_9_datasets': 0.056156435266348226, 'micro_wer': -0.05524267490592469}
+ami_cleaned 8.4361 86
+earnings22_cleaned_aa_chunked 5.9236 -11
+gigaspeech_cleaned 7.2767 248
+librispeech_test_clean 1.1755 -34
+librispeech_test_other 2.9182 -24
+monsoon_en_in 3.626 74
+spgispeech 2.4399 -1345
+urgent2024 9.938 45
+voxpopuli_cleaned_aa 3.2844 47
+2026-12-14T18:08:20.922056+08:00 scored Eu180 remaining ['Ds192', 'Du192', 'Bs224', 'Bu224', 'Cs224', 'Cu224', 'Gs32', 'Gu32', 'As384', 'Au384', 'As160', 'Au160']
+Ds192 test 67536 5.116764454893693 4.081913886702955 {'macro_wer_9_datasets': 0.17086648877172525, 'micro_wer': -0.008038594926135928}
+ami_cleaned 8.5066 144
+earnings22_cleaned_aa_chunked 6.4237 66
+gigaspeech_cleaned 7.3241 436
+librispeech_test_clean 1.1849 -29
+librispeech_test_other 2.9201 -23
+monsoon_en_in 3.6956 108
+spgispeech 2.4774 -982
+urgent2024 10.2453 102
+voxpopuli_cleaned_aa 3.2732 45
+2026-12-14T18:09:33.149351+08:00 scored Ds192 remaining ['Du192', 'Bs224', 'Bu224', 'Cs224', 'Cu224', 'Gs32', 'Gu32', 'As384', 'Au384', 'As160', 'Au160']
+Du192 test 67938 5.129580054443105 4.106210993171425 {'macro_wer_9_datasets': 0.1836820883211375, 'micro_wer': 0.01625851154233443}
+ami_cleaned 8.5418 173
+earnings22_cleaned_aa_chunked 6.4692 73
+gigaspeech_cleaned 7.3319 467
+librispeech_test_clean 1.2057 -18
+librispeech_test_other 2.9295 -18
+monsoon_en_in 3.6506 86
+spgispeech 2.5125 -642
+urgent2024 10.2238 98
+voxpopuli_cleaned_aa 3.3013 50
+2026-12-14T18:11:08.735463+08:00 scored Du192 remaining ['Bs224', 'Bu224', 'Cs224', 'Cu224', 'Gs32', 'Gu32', 'As384', 'Au384', 'As160', 'Au160']
+Bs224 test 63008 5.123095270310881 3.8082390158342188 {'macro_wer_9_datasets': 0.1771973041889141, 'micro_wer': -0.2817134657948722}
+ami_cleaned 8.6657 275
+earnings22_cleaned_aa_chunked 6.6511 101
+gigaspeech_cleaned 7.3147 399
+librispeech_test_clean 1.1943 -24
+librispeech_test_other 2.9674 2
+monsoon_en_in 3.6301 76
+spgispeech 1.9934 -5670
+urgent2024 10.5473 158
+voxpopuli_cleaned_aa 3.1438 22
+2026-12-14T18:12:29.295782+08:00 scored Bs224 remaining ['Bu224', 'Cs224', 'Cu224', 'Gs32', 'Gu32', 'As384', 'Au384', 'As160', 'Au160']
+Bu224 test 63086 5.136014396061117 3.812953379775862 {'macro_wer_9_datasets': 0.19011642993914876, 'micro_wer': -0.2769991018532286}
+ami_cleaned 8.6742 282
+earnings22_cleaned_aa_chunked 6.6771 105
+gigaspeech_cleaned 7.3278 451
+librispeech_test_clean 1.2075 -17
+librispeech_test_other 2.9541 -5
+monsoon_en_in 3.626 74
+spgispeech 1.9938 -5666
+urgent2024 10.5635 161
+voxpopuli_cleaned_aa 3.2 32
+2026-12-14T18:14:29.569513+08:00 scored Bu224 remaining ['Cs224', 'Cu224', 'Gs32', 'Gu32', 'As384', 'Au384', 'As160', 'Au160']
+Cs224 test 63579 5.303636604368139 3.842750577509583 {'macro_wer_9_datasets': 0.357738638246171, 'micro_wer': -0.2472019041195081}
+ami_cleaned 8.6754 283
+earnings22_cleaned_aa_chunked 6.8524 132
+gigaspeech_cleaned 7.3462 524
+librispeech_test_clean 1.2019 -20
+librispeech_test_other 2.9787 8
+monsoon_en_in 3.6465 84
+spgispeech 2.0082 -5527
+urgent2024 11.739 379
+voxpopuli_cleaned_aa 3.2844 47
+2026-12-14T18:15:55.155367+08:00 scored Cs224 remaining ['Cu224', 'Gs32', 'Gu32', 'As384', 'Au384', 'As160', 'Au160']
+Cu224 test 63658 5.302131545351376 3.8475253820145805 {'macro_wer_9_datasets': 0.35623357922940846, 'micro_wer': -0.2424270996145103}
+ami_cleaned 8.6632 273
+earnings22_cleaned_aa_chunked 6.8979 139
+gigaspeech_cleaned 7.3613 584
+librispeech_test_clean 1.2038 -19
+librispeech_test_other 2.9693 3
+monsoon_en_in 3.6363 79
+spgispeech 2.0123 -5487
+urgent2024 11.6851 369
+voxpopuli_cleaned_aa 3.29 48
+2026-12-14T18:17:45.335636+08:00 scored Cu224 remaining ['Gs32', 'Gu32', 'As384', 'Au384', 'As160', 'Au160']
+Gs32 test 66117 5.445274348340254 3.9961487273030576 {'macro_wer_9_datasets': 0.4993763822182862, 'micro_wer': -0.09380375432603352}
+ami_cleaned 9.6578 1092
+earnings22_cleaned_aa_chunked 7.4045 217
+gigaspeech_cleaned 7.6219 1619
+librispeech_test_clean 1.2057 -18
+librispeech_test_other 2.9163 -25
+monsoon_en_in 3.6731 97
+spgispeech 2.0779 -4852
+urgent2024 10.941 231
+voxpopuli_cleaned_aa 3.5094 87
+2026-12-14T18:18:14.253137+08:00 scored Gs32 remaining ['Gu32', 'As384', 'Au384', 'As160', 'Au160']
+Gu32 test 65976 5.420706541066799 3.9876266078700864 {'macro_wer_9_datasets': 0.47480857494483153, 'micro_wer': -0.10232587375900437}
+ami_cleaned 9.5849 1032
+earnings22_cleaned_aa_chunked 7.3526 209
+gigaspeech_cleaned 7.6081 1564
+librispeech_test_clean 1.2038 -19
+librispeech_test_other 2.9125 -27
+monsoon_en_in 3.6772 99
+spgispeech 2.0776 -4854
+urgent2024 10.8547 215
+voxpopuli_cleaned_aa 3.515 88
+2026-12-14T18:18:44.449590+08:00 scored Gu32 remaining ['As384', 'Au384', 'As160', 'Au160']
+As384 test 65629 5.494109879514437 3.9666537323861086 {'macro_wer_9_datasets': 0.5482119133924691, 'micro_wer': -0.1232987492429824}
+ami_cleaned 9.5133 973
+earnings22_cleaned_aa_chunked 7.3136 203
+gigaspeech_cleaned 7.7274 2038
+librispeech_test_clean 1.317 41
+librispeech_test_other 3.0658 54
+monsoon_en_in 3.9166 216
+spgispeech 1.9681 -5915
+urgent2024 11.0596 253
+voxpopuli_cleaned_aa 3.5656 97
+2026-12-14T18:19:34.967137+08:00 scored As384 remaining ['Au384', 'As160', 'Au160']
+Au384 test 65579 5.490278726632352 3.9636317042183884 {'macro_wer_9_datasets': 0.5443807605103844, 'micro_wer': -0.12632077741070238}
+ami_cleaned 9.455 925
+earnings22_cleaned_aa_chunked 7.2486 193
+gigaspeech_cleaned 7.7282 2041
+librispeech_test_clean 1.334 50
+librispeech_test_other 3.0298 35
+monsoon_en_in 3.9411 228
+spgispeech 1.9669 -5927
+urgent2024 11.0758 256
+voxpopuli_cleaned_aa 3.6331 109
+2026-12-14T18:20:43.227570+08:00 scored Au384 remaining ['As160', 'Au160']
+As160 test 66828 5.584885634992794 4.039121967848038 {'macro_wer_9_datasets': 0.6389876688708267, 'micro_wer': -0.050830513781052744}
+ami_cleaned 9.7744 1188
+earnings22_cleaned_aa_chunked 7.5734 243
+gigaspeech_cleaned 7.7891 2283
+librispeech_test_clean 1.2792 21
+librispeech_test_other 3.1547 101
+monsoon_en_in 3.9534 234
+spgispeech 2.034 -5277
+urgent2024 11.2807 294
+voxpopuli_cleaned_aa 3.425 72
+2026-12-14T18:21:33.668529+08:00 scored As160 remaining ['Au160']
+Au160 test 66711 5.569920922008041 4.032050421935573 {'macro_wer_9_datasets': 0.6240229558860735, 'micro_wer': -0.05790205969351814}
+ami_cleaned 9.7124 1137
+earnings22_cleaned_aa_chunked 7.4825 229
+gigaspeech_cleaned 7.7937 2301
+librispeech_test_clean 1.3208 43
+librispeech_test_other 3.1018 73
+monsoon_en_in 3.9166 216
+spgispeech 2.028 -5335
+urgent2024 11.2699 292
+voxpopuli_cleaned_aa 3.5037 86
+2026-12-14T18:22:19.140159+08:00 scored Au160 remaining []

@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/GPTs-work/sure1214t154306/code/selectB.py", line 15, in <module>
+    assert sum(quota.values())==3584
+AssertionError

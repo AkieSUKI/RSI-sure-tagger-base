@@ -1,0 +1,15 @@
+{
+  "seed": 121415,
+  "batch": 16,
+  "steps": 32,
+  "file": "data/trainG.jsonl",
+  "sha": "55d90157f53a36efe224e1ee47212264b50d6e0adc438e17ce8dff02a5dbb5cd",
+  "lr": 2.4e-06,
+  "warmup": 3,
+  "save": [
+    32
+  ],
+  "regex": "thinker\\.model\\.layers\\.(?:[6-9]|1[0-9]|2[0-5])\\.(?:self_attn\\.[qvo]_proj|mlp\\.down_proj)\\.weight",
+  "tensors": 80,
+  "focus": 3
+}

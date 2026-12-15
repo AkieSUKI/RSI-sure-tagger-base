@@ -1,0 +1,118 @@
+{
+  "ark": {
+    "path": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/routes/lambda07_filtered_dev/decode_cache/ark_asr_3b/404b9f0f3f3cbc116246e1863cdef90c78bc8fb78bf68616872c7db81911e28d/predictions.jsonl.receipt.json",
+    "config": {
+      "expert": "ark_asr_3b",
+      "manifest_sha256": "abc223cdad3a0a10f9853895b511e1d5c52c67f71272af43dcb91b0a07f27690",
+      "base_sha256": "8d6ddb7949aef58c92773f502eaf1ecd42fdf0724e93e5ec0d7cf9d23bcd387a",
+      "adapter_sha256": null,
+      "seed": 20261118,
+      "decode_command": [
+        "bash",
+        "pipeline/run_rsi_expert.sh",
+        "{expert}",
+        "--action",
+        "decode",
+        "--model",
+        "{model}",
+        "--manifest",
+        "{manifest}",
+        "--output",
+        "{output}",
+        "--adapter",
+        "{adapter}",
+        "--seed",
+        "{seed}"
+      ]
+    },
+    "sha": "8d03609599f28096950f461ce3f1fcee9be83281f0d1d6ae3e8a902d1eefe6f1",
+    "rows": 5000
+  },
+  "canary": {
+    "path": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/routes/lambda07_filtered_dev/decode_cache/canary_qwen_2_5b/2e51d88541d91393743abed5265dc4b57829e0bbf3c6fab122fb49c25e2a5c07/predictions.jsonl.receipt.json",
+    "config": {
+      "expert": "canary_qwen_2_5b",
+      "manifest_sha256": "abc223cdad3a0a10f9853895b511e1d5c52c67f71272af43dcb91b0a07f27690",
+      "base_sha256": "54f1e2ac6b1d81ebc2628f8c110e78f92232926abb5ea622b5dd4c01f87412ed",
+      "adapter_sha256": null,
+      "seed": 20261118,
+      "decode_command": [
+        "bash",
+        "pipeline/run_rsi_expert.sh",
+        "{expert}",
+        "--action",
+        "decode",
+        "--model",
+        "{model}",
+        "--manifest",
+        "{manifest}",
+        "--output",
+        "{output}",
+        "--adapter",
+        "{adapter}",
+        "--seed",
+        "{seed}"
+      ]
+    },
+    "sha": "24e6def0a1661dd784f56430cc3f26f8e1469a0645a68dd6044adc10047871f7",
+    "rows": 5000
+  },
+  "hojo": {
+    "path": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/routes/lambda07_filtered_dev/decode_cache/hojo_asr_v1/af2dce42d0c5d2e0c5daf9f0a700aefddf791ee6f7d5a26cb30ee5137dc52e74/predictions.jsonl.receipt.json",
+    "config": {
+      "expert": "hojo_asr_v1",
+      "manifest_sha256": "abc223cdad3a0a10f9853895b511e1d5c52c67f71272af43dcb91b0a07f27690",
+      "base_sha256": "93f16011ae6a13a116e06a211278d1d03abc2ed5178afdcea93cd74803c0ce9e",
+      "adapter_sha256": null,
+      "seed": 20261118,
+      "decode_command": [
+        "bash",
+        "pipeline/run_rsi_expert.sh",
+        "{expert}",
+        "--action",
+        "decode",
+        "--model",
+        "{model}",
+        "--manifest",
+        "{manifest}",
+        "--output",
+        "{output}",
+        "--adapter",
+        "{adapter}",
+        "--seed",
+        "{seed}"
+      ]
+    },
+    "sha": "1831ee171025af1a498ab82cb50dd19b4a6ae950fc1b81011f4a3339c6a68bcf",
+    "rows": 5000
+  },
+  "parakeet": {
+    "path": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/routes/lambda07_filtered_dev/decode_cache/parakeet_tdt_0_6b_v2/0780462f5f833a8000eb745fa4e1c1db2d21f289277f897e59d66904096d34da/predictions.jsonl.receipt.json",
+    "config": {
+      "expert": "parakeet_tdt_0_6b_v2",
+      "manifest_sha256": "abc223cdad3a0a10f9853895b511e1d5c52c67f71272af43dcb91b0a07f27690",
+      "base_sha256": "e124ba98623cfd1430787f31fa81ad112912d4f0242274da4a77ec5aac9cf96a",
+      "adapter_sha256": null,
+      "seed": 20261118,
+      "decode_command": [
+        "bash",
+        "pipeline/run_rsi_expert.sh",
+        "{expert}",
+        "--action",
+        "decode",
+        "--model",
+        "{model}",
+        "--manifest",
+        "{manifest}",
+        "--output",
+        "{output}",
+        "--adapter",
+        "{adapter}",
+        "--seed",
+        "{seed}"
+      ]
+    },
+    "sha": "d5d828037c076fdf5f58ae83fe092eeb8ff65a5948eb0a913ee433d8a356b0a7",
+    "rows": 5000
+  }
+}

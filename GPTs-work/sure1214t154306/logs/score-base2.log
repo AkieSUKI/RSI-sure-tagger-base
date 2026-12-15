@@ -1,0 +1,10 @@
+base dev 64062 4.512257620694891 3.8854395182836186 {'macro_wer_9_datasets': -6.938893903907228e-16, 'micro_wer': 0.0}
+ami_cleaned 7.3918 0
+earnings22_cleaned_aa_chunked 5.9951 0
+gigaspeech_cleaned 6.7243 0
+librispeech_test_clean 1.2324 0
+librispeech_test_other 2.8921 0
+monsoon_en_in 3.4688 0
+spgispeech 2.5782 0
+urgent2024 7.3076 0
+voxpopuli_cleaned_aa 3.0201 0

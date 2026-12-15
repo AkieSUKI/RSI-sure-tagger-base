@@ -1,0 +1,293 @@
+{
+  "at": "2026-12-14T18:23:17.833424+08:00",
+  "registered": 64,
+  "train": {
+    "Au": {
+      "id": "job-179723492568286905595-huifei-wang-sx",
+      "code": "trainA",
+      "config": {
+        "seed": 121415,
+        "batch": 16,
+        "steps": 384,
+        "file": "data/train.jsonl",
+        "sha": "8a12637dd1cc5c92f29c1834ccbc906a19c24350feecbbc1d0b30a766c8f1401",
+        "lr": 3.5e-06,
+        "warmup": 24,
+        "save": [
+          160,
+          384
+        ],
+        "regex": "thinker\\.model\\.layers\\.(?:[6-9]|1[0-9]|2[0-5])\\.(?:self_attn\\.[qvo]_proj|mlp\\.down_proj)\\.weight",
+        "tensors": 80
+      },
+      "rows": 6144,
+      "loss_sha": "8e03937eaf3b28ab8fe375bef9c9ceed07f404dd923788cb074fab6b0ef0c906"
+    },
+    "Gu": {
+      "id": "job-179724020351299152538-huifei-wang-sx",
+      "code": "train",
+      "config": {
+        "seed": 121415,
+        "batch": 16,
+        "steps": 32,
+        "file": "data/trainG.jsonl",
+        "sha": "55d90157f53a36efe224e1ee47212264b50d6e0adc438e17ce8dff02a5dbb5cd",
+        "lr": 2.4e-06,
+        "warmup": 3,
+        "save": [
+          32
+        ],
+        "regex": "thinker\\.model\\.layers\\.(?:[6-9]|1[0-9]|2[0-5])\\.(?:self_attn\\.[qvo]_proj|mlp\\.down_proj)\\.weight",
+        "tensors": 80,
+        "focus": 3
+      },
+      "rows": 512,
+      "loss_sha": "c1ef5162b0425ef352cdcf13c3c061874c0f0f6d7792ce94cfc36cbc8e29bfbe"
+    },
+    "Du": {
+      "id": "job-179723831524907255438-huifei-wang-sx",
+      "code": "trainBCD",
+      "config": {
+        "seed": 121415,
+        "batch": 16,
+        "steps": 192,
+        "file": "data/trainD.jsonl",
+        "sha": "fde82a26eb204699efd58d384de9afd0612ac06fbc59134fb0108c6dca72d770",
+        "lr": 1.45e-06,
+        "warmup": 12,
+        "save": [
+          192
+        ],
+        "regex": "thinker\\.model\\.layers\\.(?:[1-9]|1[0-8])\\.self_attn\\.[qkvo]_proj\\.weight",
+        "tensors": 72,
+        "augment": true
+      },
+      "rows": 3072,
+      "loss_sha": "c33cd789d93f8f180b0b5eeb1fe791469d4cf9ee42bf354ce33e8cff1840cdd0"
+    },
+    "Cs": {
+      "id": "job-179723621053972454012-huifei-wang-sx",
+      "code": "trainBCD",
+      "config": {
+        "seed": 121415,
+        "batch": 16,
+        "steps": 224,
+        "file": "data/trainB.jsonl",
+        "sha": "72a7a7ca4742c129e122781d852b647b59230a34f97e145d2eccaf408e1b08d3",
+        "lr": 2.8e-06,
+        "warmup": 14,
+        "save": [
+          224
+        ],
+        "regex": "thinker\\.model\\.layers\\.(?:[1-9]|1[0-8])\\.self_attn\\.[qkvo]_proj\\.weight",
+        "tensors": 72,
+        "augment": true
+      },
+      "rows": 3584,
+      "loss_sha": "eceab3edd375a445f74d934841dab398e7f6c65582c00b4fb5462b9b383498cb"
+    },
+    "Ds": {
+      "id": "job-179723825930544256727-huifei-wang-sx",
+      "code": "trainBCD",
+      "config": {
+        "seed": 121415,
+        "batch": 16,
+        "steps": 192,
+        "file": "data/trainD.jsonl",
+        "sha": "fde82a26eb204699efd58d384de9afd0612ac06fbc59134fb0108c6dca72d770",
+        "lr": 1.45e-06,
+        "warmup": 12,
+        "save": [
+          192
+        ],
+        "regex": "thinker\\.model\\.layers\\.(?:[1-9]|1[0-8])\\.self_attn\\.[qkvo]_proj\\.weight",
+        "tensors": 72,
+        "augment": true
+      },
+      "rows": 3072,
+      "loss_sha": "ee44969082fb90a0fcd678ba2c0164cca6043ebeb3d7984a8f74239b26a33cfb"
+    },
+    "Bs": {
+      "id": "job-179723614840836821698-huifei-wang-sx",
+      "code": "trainBCD",
+      "config": {
+        "seed": 121415,
+        "batch": 16,
+        "steps": 224,
+        "file": "data/trainB.jsonl",
+        "sha": "72a7a7ca4742c129e122781d852b647b59230a34f97e145d2eccaf408e1b08d3",
+        "lr": 1.6e-06,
+        "warmup": 14,
+        "save": [
+          224
+        ],
+        "regex": "thinker\\.model\\.layers\\.(?:[6-9]|1[0-9]|2[0-5])\\.(?:self_attn\\.[qvo]_proj|mlp\\.down_proj)\\.weight",
+        "tensors": 80
+      },
+      "rows": 3584,
+      "loss_sha": "fb25c9fe27d0dc4a3b046dacbe951c04dcf7b95c53556450ce147347e2d76546"
+    },
+    "Es": {
+      "id": "job-179724008346579462288-huifei-wang-sx",
+      "code": "train",
+      "config": {
+        "seed": 121415,
+        "batch": 16,
+        "steps": 180,
+        "file": "data/trainE.jsonl",
+        "sha": "68e5be8c66509a77c6a7cf30c9f7da10993e8d6ec8fc87a558fb3a5eef50bdaf",
+        "lr": 1.15e-06,
+        "warmup": 12,
+        "save": [
+          180
+        ],
+        "regex": "thinker\\.model\\.layers\\.(?:[6-9]|1[0-9]|2[0-5])\\.(?:self_attn\\.[qvo]_proj|mlp\\.down_proj)\\.weight",
+        "tensors": 80,
+        "sources": "fe7411b233c7d1a9e96ca96cc38653ec52a76fb5105389ad1b9be3b6e0791ee0"
+      },
+      "rows": 2880,
+      "loss_sha": "9e321d1c7563309a062783e6b917340f7872fde5efee051a0fca44c64e4d73fb"
+    },
+    "Bu": {
+      "id": "job-179723619157095023173-huifei-wang-sx",
+      "code": "trainBCD",
+      "config": {
+        "seed": 121415,
+        "batch": 16,
+        "steps": 224,
+        "file": "data/trainB.jsonl",
+        "sha": "72a7a7ca4742c129e122781d852b647b59230a34f97e145d2eccaf408e1b08d3",
+        "lr": 1.6e-06,
+        "warmup": 14,
+        "save": [
+          224
+        ],
+        "regex": "thinker\\.model\\.layers\\.(?:[6-9]|1[0-9]|2[0-5])\\.(?:self_attn\\.[qvo]_proj|mlp\\.down_proj)\\.weight",
+        "tensors": 80
+      },
+      "rows": 3584,
+      "loss_sha": "8c4a1b7afddb8c334f77bcdde79ea47aba64fd850c802342dc4ad57b34c5a44d"
+    },
+    "Eu": {
+      "id": "job-179724012664005233979-huifei-wang-sx",
+      "code": "train",
+      "config": {
+        "seed": 121415,
+        "batch": 16,
+        "steps": 180,
+        "file": "data/trainE.jsonl",
+        "sha": "68e5be8c66509a77c6a7cf30c9f7da10993e8d6ec8fc87a558fb3a5eef50bdaf",
+        "lr": 1.15e-06,
+        "warmup": 12,
+        "save": [
+          180
+        ],
+        "regex": "thinker\\.model\\.layers\\.(?:[6-9]|1[0-9]|2[0-5])\\.(?:self_attn\\.[qvo]_proj|mlp\\.down_proj)\\.weight",
+        "tensors": 80,
+        "sources": "fe7411b233c7d1a9e96ca96cc38653ec52a76fb5105389ad1b9be3b6e0791ee0"
+      },
+      "rows": 2880,
+      "loss_sha": "77969356f82d07723f928ce963984e5bff2141e6243cb656040513de318f1f2c"
+    },
+    "Gs": {
+      "id": "job-179724014699865034895-huifei-wang-sx",
+      "code": "train",
+      "config": {
+        "seed": 121415,
+        "batch": 16,
+        "steps": 32,
+        "file": "data/trainG.jsonl",
+        "sha": "55d90157f53a36efe224e1ee47212264b50d6e0adc438e17ce8dff02a5dbb5cd",
+        "lr": 2.4e-06,
+        "warmup": 3,
+        "save": [
+          32
+        ],
+        "regex": "thinker\\.model\\.layers\\.(?:[6-9]|1[0-9]|2[0-5])\\.(?:self_attn\\.[qvo]_proj|mlp\\.down_proj)\\.weight",
+        "tensors": 80,
+        "focus": 3
+      },
+      "rows": 512,
+      "loss_sha": "21eaf89930f036745402dc5a449a88ff15e109eeecb289008b34b7a2acf75a09"
+    },
+    "Cu": {
+      "id": "job-179723621063700598554-huifei-wang-sx",
+      "code": "trainBCD",
+      "config": {
+        "seed": 121415,
+        "batch": 16,
+        "steps": 224,
+        "file": "data/trainB.jsonl",
+        "sha": "72a7a7ca4742c129e122781d852b647b59230a34f97e145d2eccaf408e1b08d3",
+        "lr": 2.8e-06,
+        "warmup": 14,
+        "save": [
+          224
+        ],
+        "regex": "thinker\\.model\\.layers\\.(?:[1-9]|1[0-8])\\.self_attn\\.[qkvo]_proj\\.weight",
+        "tensors": 72,
+        "augment": true
+      },
+      "rows": 3584,
+      "loss_sha": "fe120920377d368db027b66605185ed7e0204ae0236c9f9d8ac35b89fe6abbaa"
+    },
+    "As": {
+      "id": "job-179723492567809309749-huifei-wang-sx",
+      "code": "trainA",
+      "config": {
+        "seed": 121415,
+        "batch": 16,
+        "steps": 384,
+        "file": "data/train.jsonl",
+        "sha": "8a12637dd1cc5c92f29c1834ccbc906a19c24350feecbbc1d0b30a766c8f1401",
+        "lr": 3.5e-06,
+        "warmup": 24,
+        "save": [
+          160,
+          384
+        ],
+        "regex": "thinker\\.model\\.layers\\.(?:[6-9]|1[0-9]|2[0-5])\\.(?:self_attn\\.[qvo]_proj|mlp\\.down_proj)\\.weight",
+        "tensors": 80
+      },
+      "rows": 6144,
+      "loss_sha": "d90e6b64100b61da16c7dc982698f1454f9ae4df7ea13cb6e0d4883afa86c791"
+    }
+  },
+  "rows": {
+    "As160:dev": 74617,
+    "As384:dev": 74617,
+    "Au384:dev": 74617,
+    "Au160:dev": 74617,
+    "Es180:dev": 74617,
+    "Gs32:dev": 74617,
+    "Eu180:dev": 74617,
+    "Bs224:dev": 74617,
+    "Cs224:dev": 74617,
+    "Bu224:dev": 74617,
+    "Cu224:dev": 74617,
+    "Fs224:dev": 74617,
+    "Fu224:dev": 74617,
+    "Gu32:dev": 74617,
+    "Ds192:dev": 74617,
+    "Du192:dev": 74617,
+    "Fs224:extra": 826,
+    "Fu224:extra": 826,
+    "Es180:extra": 826,
+    "Eu180:extra": 826,
+    "Ds192:extra": 826,
+    "Du192:extra": 826,
+    "Bs224:extra": 826,
+    "Bu224:extra": 826,
+    "Cs224:extra": 826,
+    "Cu224:extra": 826,
+    "Gs32:extra": 826,
+    "Gu32:extra": 826,
+    "As384:extra": 826,
+    "Au384:extra": 826,
+    "As160:extra": 826,
+    "Au160:extra": 826
+  },
+  "decoder_sha": "3e0473e4c722fa9736b404efc5cac4123c579b5610e7d1dc5e6371f994bc88cd",
+  "total_eval": 1207088,
+  "bindings": 316
+}

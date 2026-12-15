@@ -1,0 +1,84 @@
+{
+  "items": 5000,
+  "edits": 4797,
+  "reference_words": 111818,
+  "corpus_wer": 0.04290006975621099,
+  "micro_wer": 0.04290006975621099,
+  "macro_wer_9_datasets": 0.04486134790834388,
+  "per_dataset": {
+    "earnings22_cleaned_aa_chunked": {
+      "edits": 931,
+      "reference_words": 15396,
+      "units": 6,
+      "items": 341,
+      "wer": 0.06047025201351
+    },
+    "monsoon_en_in": {
+      "edits": 472,
+      "reference_words": 13462,
+      "units": 582,
+      "items": 582,
+      "wer": 0.035061655028970434
+    },
+    "voxpopuli_cleaned_aa": {
+      "edits": 499,
+      "reference_words": 16463,
+      "units": 582,
+      "items": 582,
+      "wer": 0.030310393002490433
+    },
+    "librispeech_test_clean": {
+      "edits": 145,
+      "reference_words": 11816,
+      "units": 583,
+      "items": 583,
+      "wer": 0.012271496276235612
+    },
+    "librispeech_test_other": {
+      "edits": 294,
+      "reference_words": 10502,
+      "units": 582,
+      "items": 582,
+      "wer": 0.02799466768234622
+    },
+    "ami_cleaned": {
+      "edits": 476,
+      "reference_words": 6514,
+      "units": 583,
+      "items": 583,
+      "wer": 0.07307338041142156
+    },
+    "gigaspeech_cleaned": {
+      "edits": 759,
+      "reference_words": 12351,
+      "units": 583,
+      "items": 583,
+      "wer": 0.061452513966480445
+    },
+    "spgispeech": {
+      "edits": 382,
+      "reference_words": 14345,
+      "units": 582,
+      "items": 582,
+      "wer": 0.026629487626350645
+    },
+    "urgent2024": {
+      "edits": 839,
+      "reference_words": 10969,
+      "units": 582,
+      "items": 582,
+      "wer": 0.07648828516728963
+    }
+  },
+  "dataset_count": 9,
+  "normalization": "frozen hf_open_asr EnglishTextNormalizer; kaldialign merge_compounds=True",
+  "earnings22": "concatenate by parent_id/chunk_index; count official parent GT once",
+  "start": "2026-12-14T12:38:39.017788+08:00",
+  "end": "2026-12-14T12:38:54.356371+08:00",
+  "score_s": 15.338599920272827,
+  "method": {
+    "view": "slow",
+    "elapsed": 493.4083516597748
+  },
+  "sha": "65c2e07ec7cbe23116330c46c986429ed29a636cdca58d0b092c153df55614dd"
+}

@@ -1,0 +1,211 @@
+[
+  {
+    "model": "Fs224",
+    "accepted": true,
+    "macro": -0.01331034221378341,
+    "micro": -0.06738352384897603,
+    "spgi": -0.10273014391512306,
+    "ood": -0.0014359433757796247,
+    "peak": 0.06719677455482159,
+    "rank": [
+      0,
+      -0.01331034221378341,
+      -0.06738352384897603,
+      "Fs224"
+    ],
+    "domains": {
+      "earnings22_cleaned_aa_chunked": 0.03247596778383974,
+      "monsoon_en_in": -0.0020464963981663142,
+      "voxpopuli_cleaned_aa": 0.028119903267533053,
+      "librispeech_test_clean": -0.02453524582428975,
+      "librispeech_test_other": -0.04927508765280031,
+      "ami_cleaned": -0.05553087516659283,
+      "gigaspeech_cleaned": -0.013467876573264315,
+      "spgispeech": -0.10273014391512306,
+      "urgent2024": 0.06719677455482159
+    }
+  },
+  {
+    "model": "Es180",
+    "accepted": false,
+    "macro": 0.04432690082000548,
+    "micro": -0.07168976164670521,
+    "spgi": -0.1474358246339659,
+    "ood": 0.07716541148332708,
+    "peak": 0.29678575428379456,
+    "rank": [
+      1,
+      0.1600750180449961,
+      -0.07168976164670521,
+      "Es180"
+    ],
+    "domains": {
+      "earnings22_cleaned_aa_chunked": -0.03247596778384043,
+      "monsoon_en_in": 0.1330222658808118,
+      "voxpopuli_cleaned_aa": 0.1968393228727293,
+      "librispeech_test_clean": -0.0698310842691327,
+      "librispeech_test_other": -0.04358950061593876,
+      "ami_cleaned": 0.032084505651808204,
+      "gigaspeech_cleaned": 0.03354263599378987,
+      "spgispeech": -0.1474358246339659,
+      "urgent2024": 0.29678575428379456
+    }
+  },
+  {
+    "model": "Ds192",
+    "accepted": false,
+    "macro": 0.1559901712567681,
+    "micro": -0.013100667102951269,
+    "spgi": -0.10107820190241763,
+    "ood": 0.2407964580496857,
+    "peak": 0.45917795945794593,
+    "rank": [
+      1,
+      0.8050455925359299,
+      -0.013100667102951269,
+      "Ds192"
+    ],
+    "domains": {
+      "earnings22_cleaned_aa_chunked": 0.4286827747466873,
+      "monsoon_en_in": 0.22511460379829734,
+      "voxpopuli_cleaned_aa": 0.2530791294077947,
+      "librispeech_test_clean": -0.05473247145418511,
+      "librispeech_test_other": -0.03979910925803083,
+      "ami_cleaned": 0.13080606150352864,
+      "gigaspeech_cleaned": 0.10266079501129594,
+      "spgispeech": -0.10107820190241763,
+      "urgent2024": 0.45917795945794593
+    }
+  },
+  {
+    "model": "Bs224",
+    "accepted": false,
+    "macro": 0.1817472261983838,
+    "micro": -0.2851214631989521,
+    "spgi": -0.584993965249335,
+    "ood": 0.408687626654461,
+    "peak": 0.9407548437674982,
+    "rank": [
+      1,
+      1.791548059181141,
+      -0.2851214631989521,
+      "Bs224"
+    ],
+    "domains": {
+      "earnings22_cleaned_aa_chunked": 0.6560145492335676,
+      "monsoon_en_in": 0.1596267190569746,
+      "voxpopuli_cleaned_aa": 0.12372757437714432,
+      "librispeech_test_clean": -0.04529583844484278,
+      "librispeech_test_other": 0.005685587036861547,
+      "ami_cleaned": 0.281356434177403,
+      "gigaspeech_cleaned": 0.09884913183018235,
+      "spgispeech": -0.584993965249335,
+      "urgent2024": 0.9407548437674982
+    }
+  },
+  {
+    "model": "Cs224",
+    "accepted": false,
+    "macro": 0.2227748345575785,
+    "micro": -0.2650459038884112,
+    "spgi": -0.5702297335107794,
+    "ood": 0.4441609827689821,
+    "peak": 0.8735580692126779,
+    "rank": [
+      1,
+      2.019939927417104,
+      -0.2650459038884112,
+      "Cs224"
+    ],
+    "domains": {
+      "earnings22_cleaned_aa_chunked": 0.8573655494933746,
+      "monsoon_en_in": 0.1759986902423051,
+      "voxpopuli_cleaned_aa": 0.2643270907148082,
+      "librispeech_test_clean": -0.03774653203736898,
+      "librispeech_test_other": 0.018951956789538607,
+      "ami_cleaned": 0.2949306481070141,
+      "gigaspeech_cleaned": 0.1278177720066373,
+      "spgispeech": -0.5702297335107794,
+      "urgent2024": 0.8735580692126779
+    }
+  },
+  {
+    "model": "Gs32",
+    "accepted": false,
+    "macro": 0.5045598986874545,
+    "micro": -0.09085555240843021,
+    "spgi": -0.5005384298497663,
+    "ood": 0.832836982085381,
+    "peak": 1.4094570018186536,
+    "rank": [
+      1,
+      4.864974827915188,
+      -0.09085555240843021,
+      "Gs32"
+    ],
+    "domains": {
+      "earnings22_cleaned_aa_chunked": 1.4094570018186536,
+      "monsoon_en_in": 0.19851015062213526,
+      "voxpopuli_cleaned_aa": 0.48928631685506985,
+      "librispeech_test_clean": -0.033971878833632084,
+      "librispeech_test_other": -0.04548469629489238,
+      "ami_cleaned": 1.3697615874426181,
+      "gigaspeech_cleaned": 0.42207816958851896,
+      "spgispeech": -0.5005384298497663,
+      "urgent2024": 1.2319408668383907
+    }
+  },
+  {
+    "model": "As384",
+    "accepted": false,
+    "macro": 0.5584365259171581,
+    "micro": -0.126154572102493,
+    "spgi": -0.610289327318888,
+    "ood": 0.8998998699385227,
+    "peak": 1.4839287714189715,
+    "rank": [
+      1,
+      5.101654722496139,
+      -0.126154572102493,
+      "As384"
+    ],
+    "domains": {
+      "earnings22_cleaned_aa_chunked": 1.3185242920239024,
+      "monsoon_en_in": 0.4420432220039294,
+      "voxpopuli_cleaned_aa": 0.545526123390136,
+      "librispeech_test_clean": 0.07738039067660668,
+      "librispeech_test_other": 0.10613095802141578,
+      "ami_cleaned": 1.148872106224394,
+      "gigaspeech_cleaned": 0.5138121968139577,
+      "spgispeech": -0.610289327318888,
+      "urgent2024": 1.4839287714189715
+    }
+  },
+  {
+    "model": "As160",
+    "accepted": false,
+    "macro": 0.6497130613590627,
+    "micro": -0.05276657583133115,
+    "spgi": -0.5444181395622558,
+    "ood": 1.0742411727993315,
+    "peak": 1.6855190950834362,
+    "rank": [
+      1,
+      6.2389707253014235,
+      -0.05276657583133115,
+      "As160"
+    ],
+    "domains": {
+      "earnings22_cleaned_aa_chunked": 1.5783320342946217,
+      "monsoon_en_in": 0.4788801571709231,
+      "voxpopuli_cleaned_aa": 0.4049266070524721,
+      "librispeech_test_clean": 0.03963385863923752,
+      "librispeech_test_other": 0.19330995925329297,
+      "ami_cleaned": 1.4351646181943831,
+      "gigaspeech_cleaned": 0.5760693621054608,
+      "spgispeech": -0.5444181395622558,
+      "urgent2024": 1.6855190950834362
+    }
+  }
+]
+locked Fs224 Fu224 2026-12-14T17:54:54.257283+08:00

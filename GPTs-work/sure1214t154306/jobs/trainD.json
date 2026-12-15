@@ -1,0 +1,16 @@
+[
+  {
+    "name": "train-ds",
+    "model": "Ds",
+    "config": "data/D.json",
+    "type": "train",
+    "weight": "sure"
+  },
+  {
+    "name": "train-du",
+    "model": "Du",
+    "config": "data/D.json",
+    "type": "train",
+    "weight": "uniform"
+  }
+]

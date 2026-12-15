@@ -1,0 +1,108 @@
+{
+  "directory": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/upstream_teachers/stratified_1m_versions/20261210_speaker_filter/before_pool",
+  "receipt": {
+    "protocol": "openasr_rsi_stratified_train_subset_v1",
+    "status": "stratified_subset_prepared",
+    "pool_type": "stratified_subset",
+    "stratification": "frozen_train_assignment_cluster",
+    "seed": 20261118,
+    "target_rows": 1000000,
+    "rows": 1000000,
+    "original_order_preserved": true,
+    "selection": "smallest SHA256(seed, cluster, sample_id) per cluster",
+    "parent_candidates": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/upstream_teachers/train_candidates.jsonl.gz",
+    "parent_candidates_sha256": "586b50780b209e553ea8b3926387242f4226bae8e0443ae04693ec90723d442e",
+    "parent_assignments": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/reference/dev_fit_k12_v2/train_assignments.jsonl.gz",
+    "parent_assignments_sha256": "2c0ea161fc406917d2cb6633e924a23e0cd48fca8ed1cf4b7ebb4813b55ad5c7",
+    "parent_predictions": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/routes/lambda07_filtered_dev/rounds/iteration_01/train_predictions.jsonl.gz",
+    "parent_predictions_sha256": "433afed785b14ed14e61e8a22994f3cdf8246e7550196483b5a07ef174e77575",
+    "parent_rows": 9465602,
+    "parent_clusters": {
+      "0": 337256,
+      "1": 1563382,
+      "2": 216215,
+      "3": 637537,
+      "4": 608531,
+      "5": 204859,
+      "6": 1465814,
+      "7": 383870,
+      "8": 2999067,
+      "9": 417674,
+      "10": 109700,
+      "11": 521697
+    },
+    "parent_families": {
+      "gigaspeech": 7360102,
+      "librispeech": 131027,
+      "spgispeech": 1884708,
+      "voxpopuli": 89765
+    },
+    "quotas": {
+      "0": 35630,
+      "1": 165165,
+      "2": 22842,
+      "3": 67353,
+      "4": 64289,
+      "5": 21642,
+      "6": 154857,
+      "7": 40554,
+      "8": 316839,
+      "9": 44125,
+      "10": 11589,
+      "11": 55115
+    },
+    "subset_clusters": {
+      "0": 35630,
+      "1": 165165,
+      "2": 22842,
+      "3": 67353,
+      "4": 64289,
+      "5": 21642,
+      "6": 154857,
+      "7": 40554,
+      "8": 316839,
+      "9": 44125,
+      "10": 11589,
+      "11": 55115
+    },
+    "subset_families": {
+      "librispeech": 13906,
+      "spgispeech": 199061,
+      "gigaspeech": 777628,
+      "voxpopuli": 9405
+    },
+    "artifacts": {
+      "candidates": {
+        "path": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/upstream_teachers/stratified_1m/train_candidates_1m.jsonl.gz",
+        "sha256": "eb790e8b753938a989e9a4a231c7c339056e8d0fce388cbdb119b9d4c1075601"
+      },
+      "assignments": {
+        "path": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/upstream_teachers/stratified_1m/train_assignments_1m.jsonl.gz",
+        "sha256": "744e64b6a02ed9d10e4a655df3b8bc193d1be58edcab389334d2d83bfd3b1ec2"
+      },
+      "predictions": {
+        "path": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/upstream_teachers/stratified_1m/train_predictions_1m.jsonl.gz",
+        "sha256": "6ef85a4ffd5393ad1fa0d6be8ac443c3f23d4651125ec0e70597cdf8d9b23407"
+      },
+      "metadata": {
+        "path": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/upstream_teachers/stratified_1m/train_metadata_1m.jsonl",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "metadata_report": {
+        "path": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/upstream_teachers/stratified_1m/train_metadata_1m.jsonl.report.json",
+        "sha256": "73acbc868f06ab205359eb10a6efaffdd54596349662e64d9d352fcbc64ce850"
+      }
+    },
+    "full_pool": false,
+    "parent_full_pool": true,
+    "sampling": {
+      "method": "smallest SHA256(seed, cluster, sample_id) per cluster",
+      "seed": 20261118,
+      "target_rows": 1000000,
+      "stratification": "frozen_train_assignment_cluster"
+    },
+    "parent_candidate_receipt": "/aistor/hpc_stor01/home/huifei.wang_sx/RSI-sure-tagger-base/runs/openasr_rsi_upstream_train_v1/upstream_teachers/train_candidates.jsonl.gz.receipt.json",
+    "parent_candidate_receipt_sha256": "c47cef15611980b5f13dd8dd45ddbe6a14df55b9eedc1dfd31f638b35080104d"
+  },
+  "verified": "2026-12-14T12:21:26.481615+08:00"
+}

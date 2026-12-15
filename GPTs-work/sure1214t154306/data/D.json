@@ -1,0 +1,15 @@
+{
+  "seed": 121415,
+  "batch": 16,
+  "steps": 192,
+  "file": "data/trainD.jsonl",
+  "sha": "fde82a26eb204699efd58d384de9afd0612ac06fbc59134fb0108c6dca72d770",
+  "lr": 1.45e-06,
+  "warmup": 12,
+  "save": [
+    192
+  ],
+  "regex": "thinker\\.model\\.layers\\.(?:[1-9]|1[0-8])\\.self_attn\\.[qkvo]_proj\\.weight",
+  "tensors": 72,
+  "augment": true
+}

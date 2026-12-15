@@ -1,0 +1,25 @@
+{
+  "base": "R0",
+  "candidate": "R11",
+  "seed": 1214134241,
+  "N": 2000,
+  "groups": {
+    "earnings22_cleaned_aa_chunked": 6,
+    "monsoon_en_in": 2102,
+    "voxpopuli_cleaned_aa": 203,
+    "librispeech_test_clean": 87,
+    "librispeech_test_other": 90,
+    "ami_cleaned": 16,
+    "gigaspeech_cleaned": 131,
+    "spgispeech": 1114,
+    "urgent2024": 1000
+  },
+  "macro": [
+    -0.206154851568623,
+    -0.11529377282725445
+  ],
+  "micro": [
+    -0.21835353749105677,
+    -0.17679057388617442
+  ]
+}
