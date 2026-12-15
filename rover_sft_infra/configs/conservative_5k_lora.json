@@ -1,0 +1,33 @@
+{
+  "name": "conservative_5k_lora",
+  "pool": {
+    "pool_name": "960k"
+  },
+  "selection": {
+    "selection_mode": "student_error_mmr",
+    "total_budget": 20000,
+    "preserve_itn_spans": true,
+    "filter_style_conflicts": true,
+    "filter_rover_repetitions": true,
+    "diff_ratio": 0.6,
+    "min_edit_support": 0.8
+  },
+  "cluster": {
+    "nnodes": 1,
+    "gpus_per_node": 4
+  },
+  "train": {
+    "train_mode": "lora",
+    "lora_profile": "conservative",
+    "batch_size": 8,
+    "grad_acc": 2,
+    "global_batch": 64,
+    "lr": 1.5e-05,
+    "kl_weight": 0.15,
+    "diff_token_weight": 1.0,
+    "epochs": 1.5
+  },
+  "eval": {
+    "eval_set": "5k"
+  }
+}

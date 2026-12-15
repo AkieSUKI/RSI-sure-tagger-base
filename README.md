@@ -18,6 +18,11 @@ RSI-sure-tagger-base/
 │   ├── README.md               # 两个 Baseline 设置与全量测试集（75,443 条）对比总览
 │   ├── upperbound/             # 全量测试集（75,443 条 / 9 域真 GT）同集拟合上限 Baseline
 │   └── full_train_baseline/    # 全量训练集（四域 9,465,602 条真 GT）监督微调 Baseline
+├── rover_sft_infra/            # 独立配置驱动的格式修复版 ROVER + Qwen3 SFT/LoRA 训练基础设施（以后标准训练统一入口）
+│   ├── README.md               # 快速上手与子命令索引
+│   ├── configs/                # 3 套开箱即用预设（quick_5k_lora / conservative_5k_lora / full_60k_lora）
+│   ├── scripts/                # 本地多卡（run_local.sh）与 pdgpu-k100 VC 集群（submit_vc.sh）启动脚本
+│   └── tests/                  # 30 项 CPU 单元测试与全链路 Dry-Run 回归套件
 ├── pipeline/                   # OpenASR RSI 核心数据构建、声学聚类、Q-MMR 选样、多专家解码/ROVER、训练与官方计分代码
 ├── experiments/                # 专项模块与扩展 RSI 实验代码
 │   ├── decode_v2/              # 批处理加速解码与分片 Worker
@@ -68,8 +73,9 @@ RSI-sure-tagger-base/
 
 ## 快速导航
 
+- **格式修复版 ROVER + SFT 标准训练基础设施（推荐主入口）**：[`rover_sft_infra/README.md`](./rover_sft_infra/README.md) · [`docs/ROVER_SFT_训练基础设施使用手册.md`](./docs/ROVER_SFT_训练基础设施使用手册.md) · [`docs/RSI问题诊断与下一代架构改造方案_20261214.md`](./docs/RSI问题诊断与下一代架构改造方案_20261214.md)
 - **上游 SURE-Tagger 工具链**：[`sure-tagger-upstream/README.zh-CN.md`](./sure-tagger-upstream/README.zh-CN.md) · [`sure-tagger-upstream/README.md`](./sure-tagger-upstream/README.md)
-- **两个 Baseline 代码与结果**：[`baselines/README.md`](./baselines/README.md)
+- **官方标签 Baseline**：[普通 RSI 固定 R1 选样对照](./baselines/ordinary_rsi_gt/PLAN.md) · [本次作业与进度](./baselines/ordinary_rsi_gt/STATUS.md) · [两个已完成的全参数基准](./baselines/README.md)
 - **当前有效实验汇总大表**：[`results/Qwen3-ASR-1.7B_OpenASR四组实验汇总大表_20261208.md`](./results/Qwen3-ASR-1.7B_OpenASR四组实验汇总大表_20261208.md)
 - **RSI 主流水线与脚本手册**：[`pipeline/README.md`](./pipeline/README.md) · [`docs/RSI脚本使用文档.md`](./docs/RSI脚本使用文档.md)
 - **READ / SONAR 奖励路由 RSI 说明**：[`experiments/rover_read_rsi/README.md`](./experiments/rover_read_rsi/README.md)
