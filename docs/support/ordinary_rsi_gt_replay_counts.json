@@ -1,0 +1,161 @@
+{
+  "current_pool_rows": 960421,
+  "curves": {
+    "fast": 2.0,
+    "five_only": null,
+    "fixed_sixth": null,
+    "linear": 1.0,
+    "slow": 0.5
+  },
+  "drop": 0.4,
+  "example": {
+    "alpha": 0.3774193548387097,
+    "d": 0.06451612903225806,
+    "family": "voxpopuli",
+    "five": "we immediately deployed eight eu humanitarian epidemiology and hydrology experts to the ground to conduct assessment and support the response in the three countries including the recent cholera outbreak unfortunately",
+    "flipped": [
+      {
+        "gt": "assessments",
+        "old": "assessment",
+        "p_gt": 0.19895990875066813,
+        "p_old": 0.8010400912493318,
+        "slot": 15
+      }
+    ],
+    "fused": "we immediately deployed eight eu humanitarian epidemiology and hydrology experts to the ground to conduct assessments and support the response in the three countries including the recent cholera outbreak unfortunately",
+    "gt": "we immediately deployed eight eu humanitarian epidemiology and hydrology experts to the ground to conduct assessments and support the response in the three countries including to the recent cholera outbreak unfortunately",
+    "kept_conflicts": [
+      {
+        "gt": "to",
+        "old": null,
+        "p_gt": 0,
+        "p_old": 1.0,
+        "slot": 25
+      }
+    ],
+    "sample_id": "ds202506041408M15U__v1.0.1__20190416-0900-PLENARY-en_20190416-15:00:51_11__0000000000_0000334399"
+  },
+  "groups": {
+    "all": {
+      "changed": 62,
+      "changed_at_zero_distance": 20,
+      "d_zero": 3054,
+      "delete": 12,
+      "distance_rejected": 43,
+      "duration_sec": 19798.542999999925,
+      "flipped_slots": 73,
+      "insert": 18,
+      "mixed": 18,
+      "passed_distance": 3557,
+      "substitute": 43,
+      "unanimous_retained": 3369,
+      "zero_to_positive": 2
+    },
+    "gigaspeech": {
+      "changed": 18,
+      "changed_at_zero_distance": 8,
+      "d_zero": 2392,
+      "delete": 6,
+      "distance_rejected": 42,
+      "duration_sec": 9179.44199999998,
+      "flipped_slots": 19,
+      "insert": 7,
+      "mixed": 7,
+      "passed_distance": 2702,
+      "substitute": 6,
+      "unanimous_retained": 2642,
+      "zero_to_positive": 1
+    },
+    "librispeech": {
+      "changed": 17,
+      "changed_at_zero_distance": 4,
+      "d_zero": 186,
+      "delete": 1,
+      "duration_sec": 2922.835125,
+      "flipped_slots": 24,
+      "insert": 5,
+      "mixed": 3,
+      "passed_distance": 212,
+      "substitute": 18,
+      "unanimous_retained": 153,
+      "zero_to_positive": 0
+    },
+    "spgispeech": {
+      "changed": 21,
+      "changed_at_zero_distance": 8,
+      "d_zero": 458,
+      "delete": 3,
+      "duration_sec": 7138.470124999998,
+      "flipped_slots": 23,
+      "insert": 3,
+      "mixed": 5,
+      "passed_distance": 607,
+      "substitute": 17,
+      "unanimous_retained": 553,
+      "zero_to_positive": 1
+    },
+    "voxpopuli": {
+      "changed": 6,
+      "changed_at_zero_distance": 0,
+      "d_zero": 18,
+      "delete": 2,
+      "distance_rejected": 1,
+      "duration_sec": 557.79575,
+      "flipped_slots": 7,
+      "insert": 3,
+      "mixed": 3,
+      "passed_distance": 36,
+      "substitute": 2,
+      "unanimous_retained": 21,
+      "zero_to_positive": 0
+    }
+  },
+  "max_share": 0.45,
+  "policy_sha256": "a6374e27c293387368bb534684479bfb401cf5f13307139bea17c22ddda1caef",
+  "predictions_sha256": "1a8b711a0de9a210c7ed2d1999d6a986790f3b52c781ae6b045ee37f756ad2a1",
+  "round": "R1 (five Base experts)",
+  "rows": 3600,
+  "selection_sha256": "7c999754ebd8dda534fa9411c3d12a0f03e330c5d5bbad921abe6e380d3ad237",
+  "variants": {
+    "fast": {
+      "changed_equal_to_gt": 40,
+      "changed_sentences": 53,
+      "disputed_slots": 820,
+      "flipped_slots": 61,
+      "mixed_sentences": 13,
+      "retained": 3557
+    },
+    "five_only": {
+      "changed_equal_to_gt": 0,
+      "changed_sentences": 0,
+      "disputed_slots": 820,
+      "flipped_slots": 0,
+      "mixed_sentences": 0,
+      "retained": 3557
+    },
+    "fixed_sixth": {
+      "changed_equal_to_gt": 7,
+      "changed_sentences": 11,
+      "disputed_slots": 820,
+      "flipped_slots": 11,
+      "mixed_sentences": 4,
+      "retained": 3557
+    },
+    "linear": {
+      "changed_equal_to_gt": 44,
+      "changed_sentences": 62,
+      "disputed_slots": 820,
+      "flipped_slots": 73,
+      "mixed_sentences": 18,
+      "retained": 3557
+    },
+    "slow": {
+      "changed_equal_to_gt": 44,
+      "changed_sentences": 66,
+      "disputed_slots": 820,
+      "flipped_slots": 79,
+      "mixed_sentences": 22,
+      "retained": 3557
+    }
+  }
+}

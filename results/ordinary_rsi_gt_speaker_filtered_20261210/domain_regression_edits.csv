@@ -1,0 +1,5 @@
+dataset,split,scoring_units,reference_words,base_subs,candidate_subs,base_insertions,candidate_insertions,base_deletions,candidate_deletions,base_edits,candidate_edits,delta_edits,base_wer_pct,candidate_wer_pct,delta_pp
+spgispeech,dev,39010,958226,10473,10761,10279,12171,3510,3278,24262,26210,1948,2.53197054,2.73526287,0.20329233
+earnings22_cleaned_aa_chunked,dev,2,5569,162,169,23,29,117,122,302,320,18,5.42287664,5.74609445,0.32321781
+spgispeech,test,39341,968595,10698,10988,10622,12540,3642,3398,24962,26926,1964,2.57713492,2.77990285,0.20276793
+earnings22_cleaned_aa_chunked,test,6,15396,509,532,71,83,314,312,894,927,33,5.80670304,6.02104443,0.21434139

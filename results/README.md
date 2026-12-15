@@ -4,6 +4,10 @@
 
 ---
 
+**2026-12-11｜[Qwen3 普通 RSI 官方标签对照：四个 checkpoint 与全量 Test](./ordinary_rsi_gt_speaker_filtered_20261210/README.md)**。从过滤多说话人后的 960,421 条候选中重选 3,600 条，以官方转写训练。最佳候选为第 225 步；指定 Dev 的九域 Macro WER 为 4.6102%，同解码器 Base 为 4.6086%，最终采用 Base。 全量 75,443 条 Test：第 225 步候选 **4.9131% / 4.1872%**，最终 Base **4.9278% / 4.0864%**（Macro / Micro WER）。
+
+[SPGISpeech 与 Earnings22 退化分析](ordinary_rsi_gt_speaker_filtered_20261210/domain_regression_analysis.md)：第 225 步候选相对 Base 的重复插词、逐会差值与训练选样证据。
+
 ## 目录索引
 
 1. **主汇总表**：

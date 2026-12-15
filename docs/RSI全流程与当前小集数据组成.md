@@ -1,5 +1,8 @@
 # OpenASR RSI 全流程与当前小集数据组成
 
+<!-- ordinary-rsi-speaker-filter-20261210 -->
+> **2026-12-10 数据更新：** 普通 RSI 的原 1M 训练候选目录现有 **960,421 条**（1,485.22 小时）。下方 100 万条的语料、簇分布及 2,000 条小 Dev 均为历史小集实验口径。[当前训练池组成与核验](RSI训练候选1M分层子集说明.md) · [原 1M 备份](../runs/openasr_rsi_upstream_train_v1/upstream_teachers/stratified_1m_versions/20261210_speaker_filter/before_pool)。
+
 RSI 每轮用五个语音识别专家给训练音频生成加权 ROVER 伪标签，从 100 万条候选音频的 12 个声学簇各选 300 条，再用这 3,600 条训练各专家的适配层。Dev 决定怎样给专家投票、何时降低学习率以及保留哪个 checkpoint。Audit 决定每个专家的新 checkpoint 能否进入下一轮。
 
 本文以小集 `lambda07_1m` 配置和现行训练代码为准。**每个候选训练 2 个 epoch**，指同一专家按同一档学习率遍历本轮训练清单两次。**外层最多 2 轮 RSI**，指最多执行两次选样、训练和接受流程。[小集配置](../runs/openasr_rsi_small_v1/config/openasr_rsi_lambda07_1m.json) · [训练主程序](../pipeline/run_openasr_rsi_v1.py)
@@ -13,11 +16,11 @@ RSI 每轮用五个语音识别专家给训练音频生成加权 ROVER 伪标签
 | 小 Dev，2,000 条 | `dev_manifest` | [runs/openasr_rsi_small_v1/data/dev_small.jsonl](../runs/openasr_rsi_small_v1/data/dev_small.jsonl) |
 | 小 Audit，2,000 条 | `audit_manifest` | [runs/openasr_rsi_small_v1/evaluator/audit_small.jsonl](../runs/openasr_rsi_small_v1/evaluator/audit_small.jsonl) |
 | 评测录音和分块索引 | `test_metadata` | [runs/openasr_rsi_small_v1/data/test_metadata_small.jsonl](../runs/openasr_rsi_small_v1/data/test_metadata_small.jsonl) |
-| 1M 训练候选，1,000,000 条 | `train_candidates` | [runs/openasr_rsi_upstream_train_v1/upstream_teachers/stratified_1m/train_candidates_1m.jsonl.gz](../runs/openasr_rsi_upstream_train_v1/upstream_teachers/stratified_1m/train_candidates_1m.jsonl.gz) |
-| 1M 候选的声学簇和距离 | `train_assignments` | [runs/openasr_rsi_upstream_train_v1/upstream_teachers/stratified_1m/train_assignments_1m.jsonl.gz](../runs/openasr_rsi_upstream_train_v1/upstream_teachers/stratified_1m/train_assignments_1m.jsonl.gz) |
-| 1M 候选的五专家转写 | `predecoded_train_predictions` | [runs/openasr_rsi_upstream_train_v1/upstream_teachers/stratified_1m/train_predictions_1m.jsonl.gz](../runs/openasr_rsi_upstream_train_v1/upstream_teachers/stratified_1m/train_predictions_1m.jsonl.gz) |
+| 当前训练候选，960,421 条 | `train_candidates` | [runs/openasr_rsi_upstream_train_v1/upstream_teachers/stratified_1m/train_candidates_1m.jsonl.gz](../runs/openasr_rsi_upstream_train_v1/upstream_teachers/stratified_1m/train_candidates_1m.jsonl.gz) |
+| 当前候选的声学簇和距离 | `train_assignments` | [runs/openasr_rsi_upstream_train_v1/upstream_teachers/stratified_1m/train_assignments_1m.jsonl.gz](../runs/openasr_rsi_upstream_train_v1/upstream_teachers/stratified_1m/train_assignments_1m.jsonl.gz) |
+| 当前候选的五专家转写 | `predecoded_train_predictions` | [runs/openasr_rsi_upstream_train_v1/upstream_teachers/stratified_1m/train_predictions_1m.jsonl.gz](../runs/openasr_rsi_upstream_train_v1/upstream_teachers/stratified_1m/train_predictions_1m.jsonl.gz) |
 
-查找一条音频时，可在小 Dev 或小 Audit 清单按下表的 `dataset` 值筛选，在 1M 训练候选清单按 `family` 筛选。读取选中行的 `audio` 即可得到音频文件路径或 `.ark:字节偏移` 定位符。评测片段的 `start`、`end` 和训练片段的 `start_sample_16k`、`end_sample_16k` 均按 16 kHz 采样点计数。需要查 Earnings22 的父录音时，用 `sample_id` 关联上表的评测录音索引，读取 `parent_id` 和 `chunk_index`。[音频读取实现](../pipeline/rsi_audio.py)
+查找一条音频时，可在小 Dev 或小 Audit 清单按下表的 `dataset` 值筛选，在训练候选清单按 `family` 筛选。读取选中行的 `audio` 即可得到音频文件路径或 `.ark:字节偏移` 定位符。评测片段的 `start`、`end` 和训练片段的 `start_sample_16k`、`end_sample_16k` 均按 16 kHz 采样点计数。需要查 Earnings22 的父录音时，用 `sample_id` 关联上表的评测录音索引，读取 `parent_id` 和 `chunk_index`。[音频读取实现](../pipeline/rsi_audio.py)
 
 每轮实际用于训练的 3,600 条音频和伪标签，在该轮选样完成后写入 `<run_root>/rounds/iteration_XX/train_rsi.jsonl`。`run_root` 取运行配置中的值，或启动时指定的 `--run-root`。
 
@@ -42,9 +45,9 @@ RSI 每轮用五个语音识别专家给训练音频生成加权 ROVER 伪标签
 
 **计分单位。** Earnings22 的 240 行覆盖 4 段完整录音，各有 51、62、61、66 个分块。评分先按录音和分块顺序拼接预测，再与该录音的参考文本比较一次。因此每份小集有 1,764 个 WER 计分单元。主指标先对每个数据集汇总编辑错误数并除以参考词数，再对九个 WER 等权取均值。SPGISpeech 虽占 932 行，在 macro WER 中仍只占九分之一。报告另存按全部参考词汇总的 micro WER。[小集录音元数据](../runs/openasr_rsi_small_v1/data/test_metadata_small.jsonl) · [评分实现](../pipeline/rsi_metrics.py)
 
-## 二、100 万条训练候选池的组成
+## 二、筛选前的 100 万条训练候选池（历史小集）
 
-本次 RSI 使用事先抽好的 **1,000,000 条训练音频**作为候选池。GigaSpeech 占 77.7628%，SPGISpeech 占 19.9061%，其余样本来自 LibriSpeech 和 VoxPopuli。四个语料都使用官方训练划分。下表按音频条数统计。[1M 候选清单](../runs/openasr_rsi_upstream_train_v1/upstream_teachers/stratified_1m/train_candidates_1m.jsonl.gz) · [分层抽样回执](../runs/openasr_rsi_upstream_train_v1/upstream_teachers/stratified_1m/subset_receipt.json)
+本次 RSI 使用事先抽好的 **1,000,000 条训练音频**作为候选池。GigaSpeech 占 77.7628%，SPGISpeech 占 19.9061%，其余样本来自 LibriSpeech 和 VoxPopuli。四个语料都使用官方训练划分。下表按音频条数统计。[1M 候选清单](../runs/openasr_rsi_upstream_train_v1/upstream_teachers/stratified_1m_versions/20261210_speaker_filter/before_pool/train_candidates_1m.jsonl.gz) · [分层抽样回执](../runs/openasr_rsi_upstream_train_v1/upstream_teachers/stratified_1m_versions/20261210_speaker_filter/before_pool/subset_receipt.json)
 
 | 训练语料 | 清单中的 `family` | 音频条数 | 占候选池比例 |
 |---|---|---:|---:|

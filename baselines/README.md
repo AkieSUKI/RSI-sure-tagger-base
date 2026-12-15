@@ -1,6 +1,6 @@
 # Qwen3-ASR-1.7B OpenASR 监督微调 Baselines
 
-本目录统一维护围绕 **`Qwen3-ASR-1.7B`** 的两个真值（Ground-Truth, GT）监督微调基线实验代码及其抛出的完整评测结果（含全量 75,443 条测试集逐条压缩预测分片、OpenASR 官方九域评分 JSON/Markdown 与分域对比详表）。
+本目录维护 **`Qwen3-ASR-1.7B`** 的官方标签监督实验。下表是两个已完成的全参数基准；[普通 RSI 第一轮 GT 对照](ordinary_rsi_gt/PLAN.md)固定普通 RSI 的 3,600 条训练音频和五专家配置，每个 epoch 解码两次，使用指定的 `dev_without_multispeaker` 选模。作业与产物见[运行记录](ordinary_rsi_gt/STATUS.md)。
 
 ---
 
@@ -19,6 +19,7 @@
 ```text
 baselines/
 ├── README.md
+├── ordinary_rsi_gt/                         # 固定普通 RSI R1 选样、官方转写、2 epoch 接口层训练
 ├── upperbound/                              # 全量测试集（75,443 GT）训练上限 Baseline
 │   ├── README.md                            # 代码说明与复现指南
 │   ├── prepare_qwen3_full_gt.py             # 75,443 条真 GT 训练清单准备（含 Earnings22 切片对齐）
